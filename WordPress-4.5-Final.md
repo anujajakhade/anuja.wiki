@@ -31,7 +31,7 @@ sudo zypper install -y apache2 apache2-devel tar wget git-core mariadb gcc libto
 
 * SLES11
 ```
-sudo zypper install -y apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
+sudo zypper install -y apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
 ```
 
 Build and Install PHP (for SLES11 and Sles12)
