@@ -15,7 +15,7 @@ _iii) For convenience vi has been used in the instructions below when editing fi
 
 * RHEL6
 ```
-sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server mysql-server 
+sudo yum install -y httpd php* --skip-broken git mysql mysql-server 
 ```
 
 * RHEL7:
