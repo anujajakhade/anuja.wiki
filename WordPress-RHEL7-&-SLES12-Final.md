@@ -116,7 +116,7 @@ sudo /usr/bin/mysql_install_db --user=mysql
 5 .Create database and Grant privileges to root user	
 ```
 mkdir -p  /var/log/mysql(For SLES11 and SLES12)
-sudo /usr/bin/mysqld_safe --user=mysql 
+sudo /usr/bin/mysqld_safe --user=mysql& 
 /usr/bin/mysql -e "create database WORDPRESS" && /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
 /usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
 ```
