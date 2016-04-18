@@ -129,8 +129,8 @@ sudo /usr/bin/mysql_install_db --user=mysql
 ```
 sudo mkdir -p  /var/log/mysql(For SLES11 and SLES12)
 sudo /usr/bin/mysqld_safe --user=mysql& 
-/usr/bin/mysql -e "create database WORDPRESS" && /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
-/usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
+sudo /usr/bin/mysql -e "create database WORDPRESS" && sudo /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
+sudo /usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
 ```
 
 6 . Start htttpd and mariadb server
