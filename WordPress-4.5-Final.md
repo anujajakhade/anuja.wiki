@@ -94,15 +94,17 @@ LoadModule php5_module /usr/lib64/apache2/libphp5.so
 RHEL 6 and RHEL 7:
 ```
 cd /var/www/html
-sudo git clone -b 4.5 https://github.com/WordPress/WordPress.git
+sudo git clone https://github.com/WordPress/WordPress.git
 cd WordPress
+sudo git checkout 4.5
 ```
 
 SLES11 and SlES12:
 ```	
 cd /srv/www/htdocs
-sudo git clone -b 4.5 https://github.com/WordPress/WordPress.git
+sudo git clone https://github.com/WordPress/WordPress.git
 cd WordPress
+sudo git checkout 4.5
 ```
 
 2 . Copy wp-config-sample.php into wp-config.php 
