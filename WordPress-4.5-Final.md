@@ -20,7 +20,7 @@ sudo yum install -y httpd php* --skip-broken git mysql mysql-server
 
 * RHEL7:
 ```
-sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server 
+sudo yum install -y httpd php* --skip-broken git mariadb mariadb-server 
 ```
  	 
 * SLES12
