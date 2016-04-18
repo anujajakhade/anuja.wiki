@@ -11,15 +11,22 @@ _When following the steps below please use a standard permission user unless oth
 
   * RHEL7.1:
  ```
-  sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server
+ sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server
  ```
 	 
   * SLES12
 ```
 sudo zypper install -y apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 
-Build and install php
+```
 
+  * SLES11
+```
+sudo zypper install -y apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
+```
+
+Build and Install PHP (for SLES11 and Sles12)
+```
 wget http://www.php.net/distributions/php-5.6.8.tar.gz 
 tar xvzf php-5.6.8.tar.gz && cd php-5.6.8
 ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs2 --with-config-file-path=/usr/local/php --with-mysql 
@@ -48,18 +55,19 @@ DirectoryIndex index.php
 </Directory>
 ```
 * SLES12:
-	
-1 .Replace /srv/www/htdocs by /srv/www/htdocs/WordPress
-     
-2 .Comment out the below line in /etc/apache2/httpd.conf  	 
+
+1 . Replace /srv/www/htdocs by /srv/www/htdocs/WordPress in /etc/apache2/default-server.conf 
+
+2 .Edit configuration file /etc/apache2/httpd.conf as follows.
+	    
+ * Comment out the below line in /etc/apache2/httpd.conf  	 
    
- ```
-/Include/etc/apache2/sysconfig.d/include.conf 
- ```
-3 .Enable php module by following the steps below
-  	    
-Add the following lines in the  /etc/apache2/httpd.conf file
-```
+  ```
+    /Include/etc/apache2/sysconfig.d/include.conf 
+    
+  ```
+ * Enable php module by adding the following lines in the  /etc/apache2/httpd.conf file
+  ```
 AddType application/x-httpd-php .php
 
 <Directory /> 
@@ -69,7 +77,7 @@ DirectoryIndex index.php
 LoadModule php5_module /usr/lib64/apache2/libphp5.so
 ```
 
-### Section 2: Download WordPress source code and configure
+### Section 3: Download WordPress source code and configure
 
 1 .Download and install WordPress
 
@@ -80,7 +88,7 @@ sudo git clone -b 4.5 https://github.com/WordPress/WordPress.git
 cd WordPress
 ```
 
-SLES12:
+SLES11 and SlES12:
 ```	
 cd /srv/www/htdocs
 sudo git clone -b 4.5 https://github.com/WordPress/WordPress.git
@@ -107,7 +115,7 @@ sudo /usr/bin/mysql_install_db --user=mysql
 
 5 .Create database and Grant privileges to root user	
 ```
-mkdir -p  /var/log/mysql(For SLES12)
+mkdir -p  /var/log/mysql(For SLES11 and SLES12)
 sudo /usr/bin/mysqld_safe --user=mysql 
 /usr/bin/mysql -e "create database WORDPRESS" && /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
 /usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
@@ -116,7 +124,7 @@ sudo /usr/bin/mysqld_safe --user=mysql
 6 . Start htttpd and mariadb server
  ```
  sudo /usr/sbin/httpd -D BACKGROUND(For RHEL7)
- sudo /usr/sbin/httpd2 -D BACKGROUND (For SLES12)
+ sudo /usr/sbin/httpd2 -D BACKGROUND (For SLES11 and SLES 12)
  ```
 
 7 . After starting WordPress, direct your Web browser to the WordPress Admin Console at: 
