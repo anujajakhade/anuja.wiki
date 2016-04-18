@@ -15,12 +15,12 @@ _iii) For convenience vi has been used in the instructions below when editing fi
 
 * RHEL6
 ```
-sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server mysql-server
+sudo yum install -y httpd php* --skip-broken git wget tar mysql mariadb mariadb-server mysql-server make gcc 
 ```
 
 * RHEL7:
 ```
-sudo yum install -y httpd php* --skip-broken git mysql mariadb mariadb-server
+sudo yum install -y httpd php* --skip-broken git wget tar mysql mariadb mariadb-server make gcc
 ```
  	 
 * SLES12
