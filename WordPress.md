@@ -112,7 +112,7 @@ sudo git checkout 4.5
  sudo mv wp-config-sample.php wp-config.php 
  ```
 
-3 . Make the following changes in the wp-config.php file ( You may require root permissions to do the changes.) 
+3 . Make the following changes in the wp-config.php file ( You must be root to do the below changes.) 
 ```
      * Change the localhost to 127.0.0.1
      * Change database_name_here to WORDPRESS
