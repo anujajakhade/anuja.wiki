@@ -7,7 +7,7 @@ _**General Notes:**_
 
 _i) When following the steps below please use a standard permission user unless otherwise specified._
 
-_ii) A directory /<source_root>/ will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 _iii) For convenience vi has been used in the instructions below when editing files, replace with your desired editing program if required._	
 
@@ -15,22 +15,22 @@ _iii) For convenience vi has been used in the instructions below when editing fi
 
 * RHEL6
 ```
-sudo yum install -y httpd php* --skip-broken git mysql mysql-server 
+sudo yum install httpd php php-mysql git mysql mysql-server 
 ```
 
-* RHEL7:
+* RHEL7
 ```
-sudo yum install -y httpd php* --skip-broken git mariadb mariadb-server 
+sudo yum install httpd php php-mysql git mariadb mariadb-server 
 ```
  
 * SLES11
 ```
-sudo zypper install -y apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
+sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
 ```
 	 
 * SLES12
 ```
-sudo zypper install -y apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
+sudo zypper install apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 
 ```
 Build and Install PHP (for SLES11 and Sles12)
@@ -45,9 +45,9 @@ sudo make install
 
 
 ###Section 2: Make Changes in the configuration file 
-( You may require root permissions to do the changes.) 
+( You should be root to do the below changes.) 
 
-* RHEL 6 and RHEL 7:
+* RHEL 6 and RHEL 7
 
   1 . Edit configuration file /etc/httpd/conf/httpd.conf as follows.
        
@@ -62,10 +62,10 @@ sudo make install
 	
       ```
       <Directory />
-      DirectoryIndex index.php 
+          DirectoryIndex index.php 
       </Directory>
       ```
-* SLES 11 and SLES 12:
+* SLES 11 and SLES 12
 
   1 . Replace /srv/www/htdocs by /srv/www/htdocs/WordPress in /etc/apache2/default-server.conf 
 
@@ -73,25 +73,25 @@ sudo make install
 	    
    * Comment out the below line in /etc/apache2/httpd.conf  	 
    
-    ```
-     Include /etc/apache2/sysconfig.d/include.conf 
-    ```
+      ```
+       Include /etc/apache2/sysconfig.d/include.conf 
+      ```
    * Enable php module by adding the following lines in the  /etc/apache2/httpd.conf file
-    ```
-     AddType application/x-httpd-php .php
+      ```
+       AddType application/x-httpd-php .php
 
-     <Directory /> 
-     DirectoryIndex index.php 
-     </Directory>
+       <Directory /> 
+             DirectoryIndex index.php 
+       </Directory>
 
-     LoadModule php5_module /usr/lib64/apache2/libphp5.so
-     ```
+       LoadModule php5_module /usr/lib64/apache2/libphp5.so
+       ```
 
 ### Section 3: Download WordPress source code and configure
 
 1 . Download and install WordPress
 
-RHEL 6 and RHEL 7:
+RHEL 6 and RHEL 7
 ```
 cd /var/www/html
 sudo git clone https://github.com/WordPress/WordPress.git
@@ -99,7 +99,7 @@ cd WordPress
 sudo git checkout 4.5
 ```
 
-SLES11 and SlES12:
+SLES11 and SlES12
 ```	
 cd /srv/www/htdocs
 sudo git clone https://github.com/WordPress/WordPress.git
@@ -129,8 +129,8 @@ sudo /usr/bin/mysql_install_db --user=mysql
 ```
 sudo mkdir -p  /var/log/mysql(For SLES11 and SLES12)
 sudo /usr/bin/mysqld_safe --user=mysql & 
-sudo /usr/bin/mysql -e "create database WORDPRESS" && sudo /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
-sudo /usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
+sudo /usr/bin/mysql  -h <DB_HOST> -uroot -p -e "create database WORDPRESS" && sudo /usr/bin/mysql -e "create user 'Wordpress'@'localhost' identified by 'password'" 
+sudo /usr/bin/mysql  -h <DB_HOST> -uroot -p -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
 ```
 
 6 . Start htttpd and mariadb server
@@ -139,7 +139,7 @@ sudo /usr/bin/mysql -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'loca
  sudo /usr/sbin/httpd2 -D BACKGROUND  (For SLES11 and SLES 12)
  ```
 
-7 . After starting WordPress, direct your Web browser to the WordPress Admin Console at: 
+7 . After starting WordPress, direct your Web browser to the WordPress Admin Console at
  ```
  http://localhost:<port_exposed>
  ```
