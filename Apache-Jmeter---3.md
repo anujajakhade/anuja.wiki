@@ -99,9 +99,8 @@ Ubuntu16.04:
       ant
       ```
 
-3. Make the following changes in the below mentioned files to successfully pass the test cases
-  
-	  
+3. Make the following changes in the below mentioned files to successfully pass the test cases 
+   (for RHEL6.6, RHEL7.1, SLES11, SLES12)  
    * Bug52310.xml
   
      ``` 
