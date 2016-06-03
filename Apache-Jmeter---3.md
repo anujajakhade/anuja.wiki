@@ -28,7 +28,7 @@ RHEL7.1:
 
 SLES11:
 ```
-	
+	sudo zypper refresh
 	sudo zypper -y update
 	sudo zypper install -y  git openssl libtool autoconf make pcre pcre-devel libxml2-devel tar java-1_7_0-ibm-devel subversion
 ```
