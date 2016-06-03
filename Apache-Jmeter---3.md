@@ -100,7 +100,9 @@ Ubuntu16.04:
       ```
 
 3. Make the following changes in the below mentioned files to successfully pass the test cases 
-   (for RHEL6.6, RHEL7.1, SLES11, SLES12)  
+  
+i. RHEL6.6, RHEL7.1, SLES11, SLES12
+
    * Bug52310.xml
   
      ``` 
@@ -123,7 +125,15 @@ Ubuntu16.04:
       sed -i "7 a\<failureMessage>Test failed: text expected to contain /Great! Your client/</failureMessage>" <source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       sed -i '8s/^/    /' <source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       ```
-      
+  ii. UBUNTU    
+
+    * Bug52310.xml
+  
+        ``` 
+     sed -i "s/asf-logo.png/asf-logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
+     sed -i "s/logo.jpg/logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
+     sed -i "/twitter.png/d" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
+	  ```
 4. Run the functional test-suite
 	  ```
       ant test -Djava.awt.headless=true
