@@ -59,7 +59,7 @@ SLES12:
 Ubuntu16.04:
 ```
 	sudo apt-get update
-	sudo apt-get install -y subversion openjdk-7-jdk ant openssl
+	sudo apt-get install -y subversion openjdk-8-jdk ant openssl
 ```
 
 ##### Set environment variables:
@@ -80,7 +80,7 @@ RHEL6.6:
 
 Ubuntu16.04:
 ```
-	export JAVA_HOME=/usr/lib/jvm/java-7-openjdk-s390x
+	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
 	export PATH=$PATH:$JAVA_HOME/bin
 ```
 
