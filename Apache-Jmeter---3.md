@@ -99,45 +99,41 @@ Ubuntu16.04:
       ant
       ```
 
-3. Make the following changes in the below mentioned files to successfully pass the test cases 
-  
-    i. RHEL6.6, RHEL7.1, SLES11, SLES12
+3. Make the following changes in the below mentioned files to successfully pass the test cases
 
-     * Bug52310.xml
+ 
+      (For RHEL6.6, RHEL7.1, SLES11, SLES12, UBUNTU)
+     * Bug52310.xml 
   
         ``` 
      sed -i "s/asf-logo.png/asf-logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
      sed -i "s/logo.jpg/logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
      sed -i "/twitter.png/d" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
 	  ```
-	  
-    * TEST_HTTPS.csv
+
+      (For RHEL6.6, RHEL7.1, SLES11, SLES12)
+     * TEST_HTTPS.csv 
        ```
        sed -i "0,/true,1,1,1,0/s//false,1,1,1,1/" /<source_root>/v3_0/bin/testfiles/TEST_HTTPS.csv
        ```
-       
-    * TEST_HTTPS.xml
 
-      ```
+       (For RHEL6.6, RHEL7.1, SLES11, SLES12)
+     * TEST_HTTPS.xml 
+
+        ```
       sed -i "0,/true/s//false/" /<source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       sed -i '0,/ec="0"/s//ec="1"/' /<source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       sed -i "0,/false/! {0,/false/ s/false/true/}" <source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       sed -i "7 a\<failureMessage>Test failed: text expected to contain /Great! Your client/</failureMessage>" <source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
       sed -i '8s/^/    /' <source_root>/v3_0/bin/testfiles/TEST_HTTPS.xml
-      ```
-  ii. UBUNTU    
+     ```
 
-    * Bug52310.xml
-  
-        ``` 
-     sed -i "s/asf-logo.png/asf-logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
-     sed -i "s/logo.jpg/logo.svg/" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
-     sed -i "/twitter.png/d" /<source_root>/v3_0/bin/testfiles/Bug52310.xml
-	  ```
+
 4. Run the functional test-suite
-	  ```
-      ant test -Djava.awt.headless=true
-      ```
+   
+   ```
+     ant test -Djava.awt.headless=true
+   ```
 
 ### Reference:
 
