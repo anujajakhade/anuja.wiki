@@ -51,17 +51,17 @@ SLES12:
 	sudo zypper remove -y dbus-1-x11 libX11-xcb1
 ```
 
+Ubuntu16.04:
+```
+	sudo apt-get update
+	sudo apt-get install -y subversion openjdk-8-jdk ant openssl
+```
+
 ##### Install Ant on SLES11 and RHEL6.6 only using following steps:
 ```
     cd /<source_root>
 	wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.3-bin.tar.gz 
 	tar zxf apache-ant-1.9.3-bin.tar.gz
-```
-
-Ubuntu16.04:
-```
-	sudo apt-get update
-	sudo apt-get install -y subversion openjdk-8-jdk ant openssl
 ```
 
 ##### Set environment variables:
