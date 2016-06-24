@@ -77,9 +77,9 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 
 	```
     cd /<source_root>/
-    wget https://github.com/elastic/elasticsearch/archive/v2.3.2.zip
-    unzip v2.3.2.zip
-    cd elasticsearch-2.3.2
+    wget https://github.com/elastic/elasticsearch/archive/v2.3.3.zip
+    unzip v2.3.3.zip
+    cd elasticsearch-2.3.3
     ```
 	
 #### Build the package
@@ -111,7 +111,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 	```
 	cd /<source_root>/elasticsearch-2.3.2/distribution/tar/target/releases
 	tar -xvf elasticsearch-2.3.2-SNAPSHOT.tar.gz
-	cd elasticsearch-2.3.2-SNAPSHOT
+	cd elasticsearch-2.3.3-SNAPSHOT
 	```
 
 _**Note:**_  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service.
