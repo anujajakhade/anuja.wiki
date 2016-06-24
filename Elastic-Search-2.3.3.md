@@ -109,8 +109,8 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 2.   Extract Elasticsearch tar file
 	
 	```
-	cd /<source_root>/elasticsearch-2.3.2/distribution/tar/target/releases
-	tar -xvf elasticsearch-2.3.2-SNAPSHOT.tar.gz
+	cd /<source_root>/elasticsearch-2.3.3/distribution/tar/target/releases
+	tar -xvf elasticsearch-2.3.3-SNAPSHOT.tar.gz
 	cd elasticsearch-2.3.3-SNAPSHOT
 	```
 
