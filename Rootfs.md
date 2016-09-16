@@ -1,4 +1,4 @@
-The instructions provided below specify the steps to build  Rootfs on Linux on the IBM z Systems for Ubuntu 16.04
+The instructions provided below specify the steps to build  Warden Root Filesystems on Linux on the IBM z Systems for Ubuntu 16.04
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
