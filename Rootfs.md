@@ -26,10 +26,7 @@ cd /<source_root>/stacks
 
     *  `/<source_root>/stacks/Makefile`, add s390x support.
         ```diff
-                
-         all: cflinuxfs2.tar.gz
-
-		arch:=$(shell uname -m)
+   	
 	@@ -6,6 +6,9 @@	ifeq ("$(arch)","ppc64le")
         docker_image := "ppc64le/ubuntu:trusty"
         docker_file := cflinuxfs2/Dockerfile.$(arch)
