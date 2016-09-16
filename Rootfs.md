@@ -1,28 +1,30 @@
-The instructions provided below specify the steps to build  Rootfs on Linux on the IBM z Systems for Ubuntu.
+The instructions provided below specify the steps to build  Rootfs on Linux on the IBM z Systems for Ubuntu 16.04
 
-### _**General Note:**_
-i)  _When following the steps below please use a standard permission user unless otherwise specified._
+_**General Notes:**_  
+i) _When following the steps below please use a standard permission user unless otherwise specified._
 
+ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
 
 #### Building and Installing Rootfs
 
 ##### Step 1 : Install the Dependencies
 ```
-apt-get install aufs-tools
+sudo apt-get update
+sudo apt-get install aufs-tools git make build-essential
 ```
-##### Step 2 : Build Rootfs by following the steps below
+##### Step 2 : Checkout the code from repository
 ```
+cd /<source_root>/
 git clone https://github.com/cloudfoundry/stacks.git
-cd stacks
+cd /<source_root>/stacks
 ```
 
 ##### Step 3 : Modify following files:
 
-1. Makefile
+ 1. Makefile
 
-    Insert the below code in the Makefile after line no 8th.
-  
-    *  `Makefile`, add s390x support.
+
+    *  `/<source_root>/stacks/Makefile`, add s390x support.
         ```diff
                 
          all: cflinuxfs2.tar.gz
@@ -36,13 +38,13 @@ cd stacks
         + else ifeq ("$(arch)","s390x")
         +        docker_image := "s390x/ubuntu:16.04"
         +         docker_file := cflinuxfs2/Dockerfile.$(arch)
-        else
-             
+        else  
       ```
 
 2 . install-packages.sh
+ 
 
-    *  `cflinuxfs2/build/install-packages.sh`, add s390x support.
+    *  `/<source_root>/stacks/cflinuxfs2/build/install-packages.sh`, add s390x support.
          ```diff
              
 @@ -11,6 +11,9 @@  function install_mysql_so_files() {
@@ -135,7 +137,7 @@ cd stacks
  fi
  ```
 
-##### Step 4: Create a new file  ` cflinuxfs2/Dockerfile.s390x ` and add the below lines
+##### Step 4: Create a new file  ` /<source_root>/stacks/cflinuxfs2/Dockerfile.s390x ` with the below contents
 ```
 FROM s390x/ubuntu:16.04
 
@@ -149,17 +151,17 @@ bash /tmp/build/generate-all-locales.sh && \
 bash /tmp/build/install-ruby.sh 2.2.4 && \
 bash /tmp/build/configure-core-dump-directory.sh && \
 bash /tmp/build/configure-firstboot.sh && \
+useradd -u 2000 -mU -s /bin/bash vcap && \
+mkdir /home/vcap/app && \
+chown vcap /home/vcap/app && \
+ln -s /home/vcap/app /app && \
+rm -rf /tmp/*
+
 ```
 
-
-#### Step 5 : Create the vcap for garden and warden
- ```
- useradd -u 2000 -mU -s /bin/bash vcap && \
- mkdir /home/vcap/app && \
- chown vcap /home/vcap/app && \
- ln -s /home/vcap/app /app && \
- rm -rf /tmp/*
- make
- ```
+##### Step 5 : Create a tarball of Rootfs
+```
+make
+```
 
 
