@@ -137,7 +137,7 @@ cd /<source_root>/stacks
  fi
  ```
 
-##### Step 4: Create a new file  ` /<source_root>/stacks/cflinuxfs2/Dockerfile.s390x ` with the below contents
+##### Step 4 : Create a new file  ` /<source_root>/stacks/cflinuxfs2/Dockerfile.s390x ` with the below contents
 ```
 FROM s390x/ubuntu:16.04
 
