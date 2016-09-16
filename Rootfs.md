@@ -19,7 +19,7 @@ git clone https://github.com/cloudfoundry/stacks.git
 cd /<source_root>/stacks
 ```
 
-##### Step 3 : Modify following files:
+##### Step 3 : Modify following files
 
  1. Makefile
 
