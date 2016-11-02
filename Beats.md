@@ -22,7 +22,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
       -- Instructions for building Docker can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
 
 * Docker-Compose >= 1.7.0
-      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
  
 
  
