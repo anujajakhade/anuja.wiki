@@ -26,11 +26,10 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
  
 
  
-##### Step 1 : Install the Dependencies 
+### Step 1 : Install the Dependencies 
 * RHEL 7.2
     ```
      sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-
     ```
    * Install virtualenv for Python
    ``` 
@@ -39,7 +38,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
    ````    
     
 
-##### Step 2 : Build and Install Beats 
+### Step 2 : Build and Install Beats 
 ```
 export GOPATH=$HOME
 mkdir -p $GOPATH/src/github.com/elastic
@@ -55,7 +54,7 @@ cd packetbeat
 make
 ```
 
-##### Step 3 : Update Scripts
+### Step 3 : Update Scripts
 
 The Beats use a variety of scripts based on Python to generate configuration files and documentation. The command used for this is:
 
