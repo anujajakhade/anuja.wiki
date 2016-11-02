@@ -27,18 +27,17 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
  
 ##### Step 1 : Install the Dependencies 
+* RHEL 7.2
+    ```
+     sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
 
-  * RHEL 7.2
-```
-sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-```
-
-   Install virtualenv for Python
-
-       ```
+    ```
+   * Install virtualenv for Python
+   ``` 
        sudo easy_install pip
-       sudo pip install virtualenv
-       ```
+       sudo pip install virtualenv 
+   ````    
+    
 
 ##### Step 2 : Build and Install Beats 
 ```
