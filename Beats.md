@@ -11,20 +11,20 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 
 ### Prerequisites 
+   * RHEL 7.2
 
-  * Go 1.7.1
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+      * Go 1.7.1
+       -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
 
-  * Docker >=1.10.0
-  -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+      * Docker >=1.10.0
+       -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
 
-  * Python >=2.7.9
-  -- Instructions for building Docker can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+      * Python >=2.7.9
+      -- Instructions for building Docker can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
 
-  * Docker-Compose >= 1.7.0
-  -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-  sudo easy_install pip
-  sudo pip install virtualenv
+     * Docker-Compose >= 1.7.0
+    -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+ 
 
  
 ##### Step 1 : Install the Dependencies
