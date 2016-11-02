@@ -10,8 +10,8 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 
 
-### Prerequisites 
-   * RHEL 7.2
+### Prerequisites ( RHEL 7.2 )
+ 
 
       * Go 1.7.1
        -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
@@ -27,8 +27,9 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
  
 
  
-##### Step 1 : Install the Dependencies
+##### Step 1 : Install the Dependencies 
 
+  * RHEL 7.2
 ```
 sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
 ```
