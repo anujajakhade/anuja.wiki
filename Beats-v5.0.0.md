@@ -54,7 +54,7 @@ Compile a particular Beat by using the Makefile. For example, for Packetbeat:
 cd packetbeat
 make
 ```
-Note : Build is successful for libbeat, filebeat, winlogbeat, packetbeat, metricbeat. 
+Note : Build is successful for libbeat, filebeat, winlogbeat, packetbeat and metricbeat. 
 
 ### Step 3 : Update Scripts
 
@@ -69,4 +69,4 @@ make update
 ```
 make testsuite 
 ```
-Note: Tests are passing for packetbeat, winlogbeat, filebeat 
+Note: Tests are passing for packetbeat, winlogbeat and filebeat .
