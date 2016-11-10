@@ -54,7 +54,7 @@ make
 ```
 cd $GOPATH/src/github.com/elastic/beats/packetbeat
 curl -XPUT 'http://localhost:9200/_template/packetbeat' -d@packetbeat.template-es2x.json
-sudo ./packetbeat -e -c packetbeat.yml -d "publish" 2> packetbeat.yml &
+sudo ./packetbeat -e -c packetbeat.yml -d "publish" 2> packetbeat.log &
  curl -XGET 'http://localhost:9200/packetbeat-*/_search?pretty'
 ```
 
@@ -62,7 +62,7 @@ sudo ./packetbeat -e -c packetbeat.yml -d "publish" 2> packetbeat.yml &
 ```
 cd $GOPATH/src/github.com/elastic/beats/filebeat
 curl -XPUT 'http://localhost:9200/_template/filebeat' -d@filebeat.template-es2x.json
-sudo ./filebeat -e -c filebeat.yml -d "publish" 2> filebeat.yml &
+sudo ./filebeat -e -c filebeat.yml -d "publish" 2> filebeat.log &
 curl -XGET 'http://localhost:9200/filebeat-*/_search?pretty'
 
 ```
@@ -71,7 +71,7 @@ curl -XGET 'http://localhost:9200/filebeat-*/_search?pretty'
 ```
 cd $GOPATH/src/github.com/elastic/beats/metricbeat
 curl -XPUT 'http://localhost:9200/_template/metricbeat' -d@metricbeat.template-es2x.json
-sudo ./metricbeat -e -c metricbeat.yml -d "publish" 2> metricbeat.yml &
+sudo ./metricbeat -e -c metricbeat.yml -d "publish" 2> metricbeat.log &
 curl -XGET 'http://localhost:9200/metricbeat-*/_search?pretty'
 ```
 
