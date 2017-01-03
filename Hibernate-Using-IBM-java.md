@@ -77,7 +77,7 @@ _**General Notes:**_
      
  *  Create the required directory 
     ```
-        mkdir -p <$HOME>/.gem/jruby/1.9
+        mkdir -p $HOME/.gem/jruby/1.9
     ```
 
 *  Build Hibernate 
