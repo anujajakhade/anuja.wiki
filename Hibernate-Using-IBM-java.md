@@ -1,6 +1,6 @@
 # Building Hibernate
 
-Hibernate 5.2.5 can be built and tested on Linux on z Systems for  Ubuntu 16.04 by following these instructions.
+Hibernate 5.2.5 can be built and tested on Linux on z Systems for  RHEL6.8, RHEL.1/7.2/7.3, SLES11-SP4 and SLES12/SP-1/SP2 by following these instructions.
 
 _**General Notes:**_  
 
