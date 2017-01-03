@@ -24,10 +24,7 @@ _**General Notes:**_
                   sudo yum update
                   sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
 
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
-    
+  
  * SLES11-SP4
 	
               sudo zypper update -y
@@ -38,17 +35,7 @@ _**General Notes:**_
     	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._  
 
 	
-* SLES12/12-SP1/12-SP2
-
-   * For SLES12 
-           
-              sudo zypper update -y
-              sudo zypper install -y git wget zip unzip 
-
-
-     *  Download IBM Java 8 sdk binary from [IBM Java 8] (SLES12 only)(http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._  
+* SLES12-SP1/12-SP2
 
    *  For SLES12-SP1/SLES12-SP2 
 
