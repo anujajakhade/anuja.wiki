@@ -11,18 +11,24 @@ _**General Notes:**_
 
 ### Step 1: Install the dependencies 
 
+ * RHEL7.1/7.2/7.3
+
+        sudo yum update -y
+        sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+           
  * Ubuntu 16.04
 
-	*  With Open JDK
-		
-			sudo apt-get update
-			sudo apt-get install -y git openjdk-8-jdk
+ 	 	 sudo apt-get update
+		 sudo apt-get install -y git openjdk-8-jdk
 			
 
 ### Step 2: Set environmental variables
+
    ```bash
         export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
         export _JAVA_OPTIONS=-Xmx10g
+        export JAVA_HOME=/usr/lib/jvm/java (RHEL7.1/7.2/7.3)
+        export PATH=$JAVA_HOME:$PATH (RHEL7.1/7.2/7.3)
    ```
 
 ### Step 3: Build and install Hibernate
