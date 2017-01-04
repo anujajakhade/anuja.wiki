@@ -46,17 +46,14 @@ _**General Notes:**_
     ```
 
   3. Build Hibernate 
-    
-       *  With Open JDK
 
-           ```bash
+       ```bash
         ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
 
        ```
 
   4. Run test cases(Optional)  
     
-       *  With Open JDK
 
        ```bash
         ./gradlew test 
