@@ -62,9 +62,6 @@ _**General Notes:**_
         ./gradlew test 
 
        ```
-
-_**Note:** With IBM JDK, there are few test case failures which are also observed on Intel x86 VM when built using IBM JDK. These failures can be ignored._ 
-
  
 ###Reference:
 https://github.com/hibernate/hibernate-orm/tree/5.2.5
