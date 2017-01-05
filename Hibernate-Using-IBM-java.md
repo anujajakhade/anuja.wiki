@@ -11,24 +11,28 @@ _**General Notes:**_
 
 ### Step 1: Install the dependencies 
  * RHEL 6.8
-	
-			sudo yum update
-			sudo sudo yum install -y git wget zip unzip
 
-     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+       ```bash	
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly
+	       sudo yum update
+	       sudo sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
+
+       ```
 
  * RHEL 7.1/7.2/7.3
 
-                  sudo yum update
-                  sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
+      ```bash
 
+                sudo yum update
+                sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
+      ```
   
  * SLES11-SP4
-	
-              sudo zypper update -y
-              sudo zypper install -y git wget zip unzip
+
+      ```bash
+                sudo zypper update -y
+                sudo zypper install -y git wget zip unzip
+      ```
 
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
@@ -36,17 +40,17 @@ _**General Notes:**_
 
 	
 * SLES12-SP1/12-SP2
-
-   *  For SLES12-SP1/SLES12-SP2 
-
+        
+     ```bash
              sudo zypper update -y
              sudo zypper install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
-                      
+     ```          
 * Ubuntu 16.04/16.10
 	
-			sudo apt-get update
-			sudo apt-get install -y git wget gradle
-
+      ```bash
+		sudo apt-get update
+		sudo apt-get install -y git wget gradle
+      ```
 	 *   Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
     	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
@@ -61,36 +65,37 @@ _**General Notes:**_
    ```
 
 ### Step 2: Set environmental variables
+
    ```
-        export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
-        export _JAVA_OPTIONS=-Xmx10g
+            export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
+            export _JAVA_OPTIONS=-Xmx10g
    ```
 
 ### Step 3: Build and install Hibernate
  *  Get the source
      ```
-        cd /<source_root>/
-        git clone git://github.com/hibernate/hibernate-orm.git
-        cd hibernate-orm
-        git checkout 5.2.5
+            cd /<source_root>/
+            git clone git://github.com/hibernate/hibernate-orm.git
+            cd hibernate-orm
+            git checkout 5.2.5
      ```
      
  *  Create the required directory 
     ```
-        mkdir -p $HOME/.gem/jruby/1.9
+            mkdir -p $HOME/.gem/jruby/1.9
     ```
 
 *  Build Hibernate 
     
        ```
-        gradle build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
+            gradle build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
 
        ```
 *  Run test cases(Optional)  
     
 
        ```bash
-        gradle test -Dtests.haltonfailure=false
+            gradle test -Dtests.haltonfailure=false
 
        ```
 
