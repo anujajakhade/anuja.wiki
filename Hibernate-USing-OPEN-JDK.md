@@ -34,11 +34,11 @@ _**General Notes:**_
 ### Step 2: Set environmental variables
 
    ```bash
+        export JAVA_HOME=/usr/lib/jvm/java (for RHEL)
+        export JAVA_HOME=/usr/lib64/jvm/java (for SLES)
+        export PATH=$JAVA_HOME:$PATH (for RHEL & SLES)
         export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
         export _JAVA_OPTIONS=-Xmx10g
-        export JAVA_HOME=/usr/lib/jvm/java (RHEL7.1/7.2/7.3)
-        export JAVA_HOME=/usr/lib64/jvm/java (SLES12-SP1/12-SP2)
-        export PATH=$JAVA_HOME:$PATH (RHEL7.1/7.2/7.3 & SLES12-SP1/12-SP2)
    ```
 
 ### Step 3: Build and install Hibernate
