@@ -1,6 +1,6 @@
 # Building Hibernate
 
-Hibernate 5.2.5 can be built and tested on Linux on z Systems for  RHEL7.1/7.2/7.3, SLES12-SP1/12-SP2 and Ubuntu 16.04/16.10 by following these instructions.
+Hibernate 5.2.5 can be built and tested on Linux on z Systems for  RHEL 7.1/7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10 by following these instructions.
 
 _**General Notes:**_  
 
@@ -11,13 +11,13 @@ _**General Notes:**_
 
 ### Step 1: Install the dependencies 
 
- * RHEL7.1/7.2/7.3
+ * RHEL 7.1/7.2/7.3
             
     ```bash
          sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
     ```      
 
- * SLES12-SP1/12-SP2
+ * SLES 12-SP1/12-SP2
 
     ```bash
          sudo zypper update -y
@@ -42,7 +42,7 @@ _**General Notes:**_
    ```
 
 ### Step 3: Build and install Hibernate
-  1. Get the source
+  *  Get the source
      ```bash
         cd /<source_root>/
         git clone git://github.com/hibernate/hibernate-orm.git
@@ -50,18 +50,18 @@ _**General Notes:**_
         git checkout 5.2.5
      ```
      
-  2. Create the required directory 
+  * Create the required directory 
     ```bash
         mkdir -p $HOME/.gem/jruby/1.9
     ```
 
-  3. Build Hibernate 
+  * Build Hibernate 
 
        ```bash
         ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
        ```
 
-  4. Run test cases(Optional)  
+  * Run test cases(Optional)  
     
        ```bash
         ./gradlew test 
