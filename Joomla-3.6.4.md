@@ -149,13 +149,13 @@ _(You should be root to do the below changes.)_
      #
     
     -DocumentRoot "/srv/www/htdocs"
-    +DocumentRoot "/srv/www/htdocs/WordPress"
+    +DocumentRoot "/srv/www/htdocs/Joomla"
 
      #
      # Configure the DocumentRoot
      #
     -<Directory "/srv/www/htdocs">
-    +<Directory "/srv/www/htdocs/WordPress">
+    +<Directory "/srv/www/htdocs/Joomla">
             # Possible values for the Options directive are "None", "All",
             # or any combination of:
             #   Indexes Includes FollowSymLinks SymLinksifOwnerMatch ExecCGI MultiViews
@@ -215,7 +215,7 @@ SLES 11-SP4 and SLES 12/12-SP1/12-SP2:
  cd /srv/www/htdocs
  sudo mkdir Joomla
  cd Joomla
- sudo wget https://github.com/joomla/joomla-cms/releases/download/3.6.4/Joomla_3.6.4-Stable-Full_Package.zip
+ sudo wget -O Joomla_3.6.4-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.6.4/Joomla_3.6.4-Stable-Full_Package.zip
  sudo unzip Joomla_3.6.4-Stable-Full_Package.zip
  sudo chmod a+w /srv/www/htdocs/Joomla/
 ```
@@ -279,7 +279,7 @@ Access the Joomla install file using a browser
 
     ```shell
     sudo rm -rf /<source_root>/
-    sudo rm /<http_build_location>/Joomla_3.6.2-Stable-Full_Package.zip
+    sudo rm /<http_build_location>/Joomla_3.6.4-Stable-Full_Package.zip
     ```
  
 
