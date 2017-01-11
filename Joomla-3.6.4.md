@@ -36,7 +36,7 @@ sudo yum install -y wget httpd httpd-devel.s390x mariadb mariadb-server unzip ta
 sudo zypper install -y apache2 apache2-devel tar wget gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip
 ```
 	 
-* SLES 12,12-SP1,12-SP2
+* SLES 12/12-SP1/12-SP2
 ```
 sudo zypper install -y apache2 apache2-devel tar wget mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip
 ```
@@ -76,19 +76,19 @@ tar xvzf php-5.6.8.tar.gz
 
 2 . Configure
 
-* RHEL 6
+* RHEL 6.8
 ```bash
 cd /<source_root>/php-5.6.8
 ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
 ```
 
-* RHEL 7
+* RHEL 7.1/7.2/7.3
 ```bash
 
 ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
 ```
 
-* SLES 11 and SLES 12
+* SLES 11-SP4 and SLES 12/12-SP1/12-SP2
 ```bash
 cd /<source_root>/php-5.6.8
 ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs2 --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib  --with-mcrypt 
@@ -199,7 +199,7 @@ _(You should be root to do the below changes.)_
 
 1 . Download and install Joomla
 
-RHEL 6, RHEL 7 and Ubuntu 16.04:
+RHEL 6.8, RHEL 7.1/7.2/7.3 and Ubuntu 16.04/16.10:
  ```bash
   cd /var/www/html
   sudo mkdir Joomla
@@ -209,7 +209,7 @@ RHEL 6, RHEL 7 and Ubuntu 16.04:
   sudo chmod a+w /var/www/html/Joomla/
 ```
 
-SLES 11 and SLES 12:
+SLES 11-SP4 and SLES 12/12-SP1/12-SP2:
  ```bash	
  cd /srv/www/htdocs
  sudo mkdir Joomla
@@ -227,7 +227,7 @@ SLES 11 and SLES 12:
 
 ### Section 4: Start Apache HTTP Server and MySQL Sever
 
-1. Initialize MySQL server for RHEL6, RHEL7, SLES11, SLES12
+1. Initialize MySQL server for RHEL6.8, RHEL7.1/7.2/7.3, SLES11-SP4, SLES12/12-SP1/12-SP2
 
 ```bash
  sudo /usr/bin/mysql_install_db --user=mysql
@@ -253,7 +253,7 @@ SLES 11 and SLES 12:
  ```bash
  sudo /usr/sbin/httpd -D BACKGROUND   (For RHEL 6.8, RHEL 7.1/7.2/7.3 and SLES 12-SP1/12-SP2)
  sudo /usr/sbin/httpd2 -D BACKGROUND  (For SLES 11-SP4 and SLES 12)
- sudo /usr/sbin/apachectl -k start   (For Ubuntu 16.04)
+ sudo /usr/sbin/apachectl -k start   (For Ubuntu 16.04/16.10)
  ```
 
 ### Section 5: Access the Joomla 3.6.2
