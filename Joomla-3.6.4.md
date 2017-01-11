@@ -246,7 +246,7 @@ SLES 11-SP4 and SLES 12/12-SP1/12-SP2:
 	sudo /usr/bin/mysql -h <DB_HOST> -uroot -p -e "create database Joomla"
 	sudo /usr/bin/mysql -h <DB_HOST> -uroot -p -e "create user 'user'@'localhost' identified by 'password'"
 	sudo /usr/bin/mysql -h <DB_HOST> -uroot -p -e  "GRANT ALL PRIVILEGES ON *.* TO 'user'@'localhost' identified by 'password'"	     
-	exit
+
 ```
 
 4 . Start Apache http server
