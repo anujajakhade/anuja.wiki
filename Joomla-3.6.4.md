@@ -99,6 +99,7 @@ cd /<source_root>/php-5.6.8
 cd /<source_root>/php-5.6.8
 make  
 sudo make install
+export PATH=/usr/local/php/bin/:$PATH
 ```
 
 ###Section 2: Make Changes in the configuration files
