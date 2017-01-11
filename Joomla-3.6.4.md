@@ -99,7 +99,8 @@ cd /<source_root>/php-5.6.8
 cd /<source_root>/php-5.6.8
 make  
 sudo make install
-export PATH=/usr/local/php/bin/:$PATH
+export PATH=/usr/local/php/bin/:$PATH       
+sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar (For RHEL 7.1/7.2/7.3)
 ```
 
 ###Section 2: Make Changes in the configuration files
