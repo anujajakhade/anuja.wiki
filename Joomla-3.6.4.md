@@ -21,26 +21,26 @@ iii) A directory `/<source_root>/` will be referred to in these instructions.  T
 
 ### Section 1: Install dependencies
 
-* RHEL 6
+* RHEL 6.8
 ```
 sudo yum install -y httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel
 ```
 
-* RHEL 7
+* RHEL 7.1/7.2/7.3
 ```
 sudo yum install -y wget httpd httpd-devel.s390x mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++
 ```
  
-* SLES 11
+* SLES 11-SP4
 ```
 sudo zypper install -y apache2 apache2-devel tar wget gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip
 ```
 	 
-* SLES 12
+* SLES 12,12-SP1,12-SP2
 ```
 sudo zypper install -y apache2 apache2-devel tar wget mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip
 ```
-* Ubuntu 16.04
+* Ubuntu 16.04/16.10
 ```
 sudo apt-get update
 sudo apt-get install wget apache2 mysql-server php7.0 php7.0-mysql libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip
