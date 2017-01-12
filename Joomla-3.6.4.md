@@ -84,7 +84,7 @@ cd /<source_root>/php-5.6.8
 
 * RHEL 7.1/7.2/7.3
 ```bash
-
+cd /<source_root>/php-5.6.8
 ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
 ```
 
