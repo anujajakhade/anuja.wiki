@@ -95,7 +95,7 @@ _**General Notes:**_
     
 
        ```bash
-            gradle test -Dtests.haltonfailure=false
+            gradle test -Dtests.haltonfailure=false --continue
 
        ```
 
