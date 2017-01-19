@@ -14,8 +14,7 @@ _**General Notes:**_
 
        ```bash	
 
-	       sudo yum update
-	       sudo sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
+              sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
 
        ```
 
@@ -23,8 +22,7 @@ _**General Notes:**_
 
       ```bash
 
-                sudo yum update
-                sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
+               sudo yum install -y git wget zip unzip java-1.8.0-ibm java-1.8.0-ibm-devel
       ```
   
  * SLES11-SP4
