@@ -134,18 +134,19 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	
 ### Step 4: Run Testcases (Optional)
    
-    With IBM SDK
-    ```bash
+   With IBM SDK
+   ```bash
      ./gradlew test -Dtests.haltonfailure=false --continue
-    ```  
+   ```  
 	
-    With Open JDK
-    ```bash
-     ./gradlew test 
-    ```
+   With Open JDK
+   ```bash
+    ./gradlew test 
+   ```
 	
-_**Note:** With IBM JDK, there are few test case failures which are also observed on Intel x86 VM. These failures can be ignored._
-  
+_**Note:** With IBM SDK, there are test case failures in which are also observed on Intel x86 VM. These failures can be ignored._
+
+_**Note:**  2 test from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
   
 ### References  
 https://github.com/hibernate/hibernate-orm/tree/5.2.5
