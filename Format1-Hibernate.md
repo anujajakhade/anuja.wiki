@@ -20,7 +20,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 			
 	 *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable 
+    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable._ 
 
 
    * RHEL 7.1/7.2/7.3
