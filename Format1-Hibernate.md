@@ -15,7 +15,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-			  sudo yum install -y git wget 
+	    sudo yum install -y git wget 
 			  
 			
 	 *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
@@ -28,12 +28,12 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-			 sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
+		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
 			
 	With Open JDK:
 		
 			
-			sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+		sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
 
 	
    * SLES 11-SP4
@@ -41,8 +41,8 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-			   sudo zypper update -y
-               sudo zypper install -y git  wget 
+	     sudo zypper update -y
+         sudo zypper install -y git  wget 
 			
 		
 	
@@ -56,8 +56,8 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-			   sudo zypper update -y
-               sudo zypper install -y git  wget 
+		 sudo zypper update -y
+         sudo zypper install -y git  wget 
 			
 		
 	
@@ -70,22 +70,22 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-			    sudo zypper update -y
-                sudo zypper install -y git  java-1.8.0-ibm java-1.8.0-ibm-devel
+	      sudo zypper update -y
+          sudo zypper install -y git  java-1.8.0-ibm java-1.8.0-ibm-devel
 			
 	With Open JDK:
 		
 			
-			    sudo zypper update -y
-                sudo zypper install -y git  wget zip unzip  git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
+		  sudo zypper update -y
+          sudo zypper install -y git  wget zip unzip  git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
 		
    * Ubuntu 16.04/16.10
 	
 	With IBM SDK:   
 
 	
-			sudo apt-get update
-			sudo apt-get install -y git wget
+		  sudo apt-get update
+		  sudo apt-get install -y git wget
 			
       *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
@@ -93,8 +93,8 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 
 	With Open JDK:
 	
-			sudo apt-get update
-			sudo apt-get install -y git openjdk-8-jdk
+		  sudo apt-get update
+		  sudo apt-get install -y git openjdk-8-jdk
 			
 ### Step 2: Set Environment Variables
 
