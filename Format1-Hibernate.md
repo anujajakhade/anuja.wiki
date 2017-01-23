@@ -116,7 +116,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
     git checkout 5.2.5
     ```
 	
-  * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (FOR IVM SDK)
+  * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (FOR IBM SDK)
     ```diff
     @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
     distributionPath=wrapper/dists
