@@ -144,9 +144,8 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
     ./gradlew test 
    ```
 	
-_**Note:** With IBM SDK, there are test case failures in which are also observed on Intel x86 VM. These failures can be ignored._
-
-_**Note:**  2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
+_**Note:** With IBM SDK, there are test case failures in which are also observed on Intel x86 VM. These failures can be ignored.
+2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
   
 ### References  
 https://github.com/hibernate/hibernate-orm/tree/5.2.5
