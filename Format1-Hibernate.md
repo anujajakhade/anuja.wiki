@@ -20,9 +20,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 			
 	 *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable._ 
-
-
+    	
    * RHEL 7.1/7.2/7.3
 		
 	With IBM SDK:
@@ -48,8 +46,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._  
-		  
+      
   
    * SLES 12
 		
@@ -63,8 +60,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._  
-		
+    			
    * SLES12-SP1/12-SP2
 		
 	With IBM SDK:
@@ -89,8 +85,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 			
       *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-    	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._  
-
+    	
 	With Open JDK:
 	
 		  sudo apt-get update
@@ -149,7 +144,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
      ./gradlew test 
     ```
 	
-_**Note:** With IBM JDK, there are few test case failures which are also observed on Intel x86 VM when built using IBM JDK. These failures can be ignored._
+_**Note:** With IBM JDK, there are few test case failures which are also observed on Intel x86 VM. These failures can be ignored._
   
   
 ### References  
