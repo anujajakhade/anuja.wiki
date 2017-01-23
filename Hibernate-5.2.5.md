@@ -111,7 +111,7 @@ _**General Notes:**_
     git checkout 5.2.5
     ```
 	
-  * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (FOR IBM SDK)
+  * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (FOR IBM SDK only)
     ```diff
     @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
     distributionPath=wrapper/dists
