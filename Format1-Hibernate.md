@@ -1,7 +1,7 @@
 
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate-5.2.5 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Hibernate-5.2.5 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 
 _**General Notes:**_  
 i) _When following the steps below please use a standard permission user unless otherwise specified._
