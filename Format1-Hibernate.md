@@ -117,37 +117,36 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
     ```
 	
   * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (FOR IVM SDK)
-
-	  ```diff
-        @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
-        distributionPath=wrapper/dists
-        zipStoreBase=GRADLE_USER_HOME
-        zipStorePath=wrapper/dists
-        -distributionUrl=https\://services.gradle.org/distributions/gradle-3.0-milestone-1-bin.zip
-        +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
-      ```
+    ```diff
+    @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
+    distributionPath=wrapper/dists
+    zipStoreBase=GRADLE_USER_HOME
+    zipStorePath=wrapper/dists
+    -distributionUrl=https\://services.gradle.org/distributions/gradle-3.0-milestone-1-bin.zip
+    +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
+    ```
  
  
   * Create the required directory
     ```bash
-		 mkdir -p $HOME/.gem/jruby/1.9
+     mkdir -p $HOME/.gem/jruby/1.9
     ```
 
   * Build Hibernate  
     ```bash
-		 ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
+     ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
     ```  
 	
   * Run Testcases (Optional)
    
     With IBM SDK
     ```bash
-        ./gradlew test -Dtests.haltonfailure=false --continue
+     ./gradlew test -Dtests.haltonfailure=false --continue
     ```  
 	
     With Open JDK
     ```bash
-         ./gradlew test 
+     ./gradlew test 
     ```
 	
 _**Note:** With IBM JDK, there are few test case failures which are also observed on Intel x86 VM when built using IBM JDK. These failures can be ignored._
