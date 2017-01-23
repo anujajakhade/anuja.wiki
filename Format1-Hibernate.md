@@ -137,7 +137,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
      ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
     ```  
 	
-  * Run Testcases (Optional)
+### Step 4: Run Testcases (Optional)
    
     With IBM SDK
     ```bash
