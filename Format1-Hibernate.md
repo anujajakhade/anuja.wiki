@@ -15,7 +15,7 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-	    sudo yum install -y git wget 
+	     sudo yum install -y git wget 
 			  
 			
 	 *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
@@ -28,12 +28,12 @@ ii) _A directory `/<source_root>/` will be referred to in these instructions, th
 	With IBM SDK:
 		
 			
-		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
+		 sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
 			
 	With Open JDK:
 		
 			
-		sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+		 sudo yum install -y git  wget zip unzip  -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
 
 	
    * SLES 11-SP4
