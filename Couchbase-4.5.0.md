@@ -5,7 +5,11 @@
 
 # Building Couchbase
 
-Couchbase 4.1.0 can be built and tested on IBM z Systems (RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1 and Ubuntu 16.04/16.10) by following these instructions.
+The instructions provided below specify the steps to build Couchbase version 4.5.0 on IBM z Systems for following distributions:
+
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
 _**General Notes:**_  
 
@@ -19,18 +23,19 @@ _**General Notes:**_
  
 		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf libbz2-devel
 
-*	RHEL 7.1/7.2/7.3
+*	RHEL (7.1 ,7.2, 7.3)
      
 		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel
 
     
-*	SLES 12/12-SP1
+*	SLES (12, 12-SP1)
 
         sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  svn autoconf libbz2-devel
-
-*   Ubuntu 16.04/16.10
-
-		sudo apt-get install wget tar git g++ make curl libssl-dev libevent-dev libcurl4-openssl-dev libicu-dev libsnappy-dev ncurses-dev openssl libiodbc2-dev cmake svn autoconf
+        
+       
+*   Ubuntu (16.04,16.10)
+ 
+        sudo apt-get install wget tar git g++ make curl libssl-dev libevent-dev libcurl4-openssl-dev libicu-dev libsnappy-dev ncurses-dev openssl libiodbc2-dev cmake svn autoconf
 
 
 	Install java using the below link **(Ubuntu 16.04/16.10 Only)**
@@ -49,7 +54,7 @@ _**General Notes:**_
 
   *   To install Erlang 17.4, follow the steps given below:
    
-      ```
+      ```bash
 	  wget http://www.erlang.org/download/otp_src_17.4.tar.gz
 	  tar zxvf otp_src_17.4.tar.gz
 	  cd /<source_root>/otp_src_17.4
@@ -60,7 +65,7 @@ _**General Notes:**_
       ```	  
   * To install CMake 3.5, follow the steps given below:
    
-      ```
+      ```bash
       wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz && \
       tar xzf cmake-3.5.2.tar.gz && \
       cd cmake-3.5.2 && \
@@ -72,7 +77,7 @@ _**General Notes:**_
     
   *   To install V8 libraries, follow the steps given below:
    
-    ```
+    ```bash
 	repo_url="https://github.com/ibmruntimes/v8z.git"
     repo_branch="4.5-s390"
     git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
@@ -95,25 +100,37 @@ _**General Notes:**_
 	```
   * To install ICU, follow the steps given below:
   
-    ```
-	svn export http://source.icu-project.org/repos/icu/tags/release-54-1/ icu
+    ```bash
+    svn export http://source.icu-project.org/repos/icu/tags/release-54-1/ icu
     cd <source>/icu/icu4c/source
     ./configure --enable-static --prefix=/usr && make && sudo make install
-    Comment all libicu* files in /usr/local/lib64 so that Couchbase build can use newly built libraries from /usr/lib dir
+    sudo cp /usr/lib/libicu*  /usr/local/lib64
+    ```
+   
 
-	```
 	
   * Install Flatbuffers
     
-	```
-	git clone https://github.com/google/flatbuffers
+    `Set the environmental Variables (RHEL 6.8 only)`
+    ```bash    
+    export CMAKE_GENERATOR_CC=/opt/gcc4.8/bin/gcc 
+    export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/:$LD_LIBRARY_PATH 
+    export GOROOT=/home/test/go 
+    export CMAKE_INCLUDE_PATH=/opt/gccgo/lib64 
+    export CMAKE_CXX_COMPILER=/opt/gcc4.8/bin/gcc 
+    export CC=/opt/gcc4.8/bin/gcc 
+    export CMAKE_C_COMPILER=/opt/gcc4.8/bin/gcc 
+    ```
+
+    ```bash
+    git clone https://github.com/google/flatbuffers
     cd flatbuffers
     Add the following line before #if !defined(FLATBUFFERS_LITTLEENDIAN)  in file include/flatbuffers/flatbuffers.h
     #define FLATBUFFERS_LITTLEENDIAN 0
-	cmake -G "Unix Makefiles"
+    cmake -G "Unix Makefiles"
     make
     export PATH=$PATH:`pwd` 
-	sudo make install
+    sudo make install
     ```
 
 
@@ -121,7 +138,7 @@ _**General Notes:**_
 
     * **gcc**(4.8.2)
 
-      ```
+      ```bash
       wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
       bunzip2  gcc-4.8.2.tar.bz2
       tar xvf gcc-4.8.2.tar
@@ -140,7 +157,7 @@ _**General Notes:**_
 
     * **git**(2.0.0)
 
-      ```
+      ```bash
       sudo yum install -y curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel  
       wget https://www.kernel.org/pub/software/scm/git/git-2.0.0.tar.gz  
       tar xvzf git-2.0.0.tar.gz  
@@ -151,7 +168,7 @@ _**General Notes:**_
 
     * **libevent**(2.0.22)
 
-      ```
+      ```bash
       git clone https://github.com/libevent/libevent.git
       cd libevent/
       git checkout release-2.0.22-stable
@@ -161,8 +178,8 @@ _**General Notes:**_
 
     * **Python**(2.7.12)
       * Please refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x) recipe to build Python 2.7.12
-      * Couchbase 4.1.0 has a dependency on Python 2.7.12:  
-      ```
+      * Couchbase 4.5.0 has a dependency on Python 2.7.12:  
+      ```bash
         sudo mv /usr/bin/python /usr/bin/python_old
         sudo ln -s <python-2.7.12-build-location>/bin/python /usr/bin/  
         python -V  
@@ -181,26 +198,29 @@ _**General Notes:**_
 
 *   Download the Repo tool using cURL tool and ensure that it has execute permissions
         
+     ```bash
 		cd /<source_root>/
 		curl https://storage.googleapis.com/git-repo-downloads/repo > repo
 		chmod a+x repo
-		
+      ```	
             
 #### Step 4 : Build, install and test Couchbase
 
 *	Create a directory couchbase
 
-		mkdir -p /<source_root>/couchbase
-
+    ```bash
+	mkdir -p /<source_root>/couchbase
+    ```
 		
 *	Clone the Couchbase 4.1.0 release using the the manifest file via Repo tool with the init and sync commands
-		
+	
+       ```bash	
 		cd /<source_root>/couchbase
 		git config --global user.email your@email.addr
 		git config --global user.name  your_name
 		../repo init -u git://github.com/couchbase/manifest -m released/4.5.0.xml
         ../repo sync
-
+       ```
 		
 *   Edit the following files
    
@@ -474,6 +494,36 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
      header.request.cas = cas;
  }
 ```
+*  ` BoltDb`
+
+  ```bash
+   cd ./godeps/src/github.com/
+   mv boltdb boltdb_ORIG
+   mkdir boltdb
+   cd boltdb
+   git clone https://github.com/boltdb/bolt.git
+   cd bolt/
+   git checkout v1.3.0
+
+  ```
+*  Add the  s390x crc32 support to the source code.
+
+    ```
+    git clone https://github.com/linux-on-ibm-z/crc32-s390x
+    cd crc32-s390x
+    export CC=/usr/bin/gcc (For RHEL6.8)
+    make
+    cp crc32-s390x.h /usr/include/
+    cp libcrc32_s390x.a /usr/local/lib64/
+    ```
+
+*   Set Environmental Variables
+  
+   ```bash
+     export CB_MULTI_GO=0
+     export CC=/opt/gcc4.8/bin/gcc (RHEL6.8)
+   ```
+
 
 *   Run the make command and start the building procedure
  
