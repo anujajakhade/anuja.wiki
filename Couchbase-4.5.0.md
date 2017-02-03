@@ -21,11 +21,11 @@ _**General Notes:**_
 
 *	RHEL 6.8 
  
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf libbz2-devel
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf libbz2-devel bzip2-devel	
 
 *	RHEL (7.1 ,7.2, 7.3)
      
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel bzip2-devel
 
     
 *	SLES (12, 12-SP1)
