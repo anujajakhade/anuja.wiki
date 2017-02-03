@@ -28,9 +28,9 @@ _**General Notes:**_
 		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel bzip2-devel
 
     
-*	SLES (12, 12-SP1)
+*	SLES (12, 12-SP1, 12-SP2)
 
-        sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  svn autoconf libbz2-devel
+        sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  svn autoconf libbz2-devel bzip2-devel	
         
        
 *   Ubuntu (16.04,16.10)
