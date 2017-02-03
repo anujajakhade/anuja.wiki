@@ -17,16 +17,16 @@ _**General Notes:**_
 
 *	RHEL 6.8 
  
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf libbz2-devel
 
 *	RHEL 7.1/7.2/7.3
      
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake svn autoconf libbz2-devel
 
     
 *	SLES 12/12-SP1
 
-        sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  svn autoconf
+        sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  svn autoconf libbz2-devel
 
 *   Ubuntu 16.04/16.10
 
@@ -203,40 +203,287 @@ _**General Notes:**_
 
 		
 *   Edit the following files
-    
+   
 1. `/<source_root>/couchbase/tlm/cmake/Modules/CouchbaseDefinitions.cmake`
 	
-    	Add the following line in the file
-	
-			ADD_DEFINITIONS(-DWORDS_BIGENDIAN=1)
-	
+ ```diff
+@@ -2,6 +2,7 @@ ADD_DEFINITIONS(-D_POSIX_PTHREAD_SEMANTICS)
+ADD_DEFINITIONS(-D_GNU_SOURCE=1)
+ADD_DEFINITIONS(-D__EXTENSIONS__=1)
+ADD_DEFINITIONS(-D__STDC_FORMAT_MACROS)
++ADD_DEFINITIONS(-DWORDS_BIGENDIAN=1)
+
+IF (NOT "" STREQUAL "${BUILD_ENTERPRISE}")
+ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
+```
+ 	
 2. `/<source_root>/couchbase/forestdb/src/arch.h`
 	
-		In section  `#elif __linux__`  add following lines		
-        
-	         #if defined(__s390x__)
-             	#undef SPIN_INITIALIZER
-             	#define SPIN_INITIALIZER (spin_t)(0)
-             #endif
-			 
-		after line
-		
-			#define SPIN_INITIALIZER (spin_t)(1)
+ ```diff
+@@ -315,6 +315,10 @@
+         #define spin_unlock(arg) pthread_spin_unlock(arg)
+         #define spin_destroy(arg) pthread_spin_destroy(arg)
+         #define SPIN_INITIALIZER (spin_t)(1)
++     #if defined(__s390x__)
++        #undef SPIN_INITIALIZER
++        #define SPIN_INITIALIZER (spin_t)(0)
++     #endif
+     #endif
+     #ifndef mutex_t
+         // mutex
+ ```
 			             
 3. `/<source_root>/couchbase/couchstore/src/views/bin/couch_view_file_merger.c`
-    
-    	Replace line ``}merge_file_type_t;``  with  ``};typedef unsigned char merge_file_type_t;``
-	
- 
-*   Run the make command and start the building procedure
 
-		cd /<source_root>/couchbase/
-		make
-		
-		
+ ```diff
+     MERGE_FILE_TYPE_ID_BTREE = 'i',
+     MERGE_FILE_TYPE_MAPREDUCE_VIEW = 'v',
+     MERGE_FILE_TYPE_SPATIAL = 's'
+-} merge_file_type_t;
++}; typedef unsigned char merge_file_type_t;
+
+
+ int main(int argc, char *argv[])
+
+ ```
+
+4. `/<source_root>/couchbase/forestdb/utils/debug.cc`
+
+ ```diff
+@@ -89,6 +89,8 @@ static void sigsegv_handler(int sig, siginfo_t *siginfo, void *context)
+     ucontext *u = (ucontext *)context;
+ #ifdef REG_RIP // Test if the Program Counter is 64 bits
+     unsigned char *pc = (unsigned char *)u->uc_mcontext.gregs[REG_RIP];
++#elif __s390x__
++    unsigned char *pc = (unsigned char *)u->uc_mcontext.psw.addr;
+ #else // 32 bit machine, PC is stored in %eip register
+     unsigned char *pc = (unsigned char *)u->uc_mcontext.gregs[REG_EIP];
+ #endif // REG_RIP for 64-bit machines
+
+ ```	
+5. `/<source_root>/couchbase/platform/CMakeLists.txt`
+
+ ```diff
+ @@ -134,7 +134,6 @@ ADD_LIBRARY(platform SHARED ${PLATFORM_FILES}
+                             src/cbassert.c
+                             src/checked_snprintf.cc
+                             src/crc32c.cc
+-                            src/crc32c_sse4_2.cc
+                             src/crc32c_private.h
+                             src/strerror.cc
+                             src/thread.cc
+
+ ```
+
+6. `/<source_root>/couchbase/platform/include/platform/crc32c.h `
+ 
+ ```diff
+ // To fix will require refactoring to hide the X86 dependencies when
+ // built on another platform.
+ //
+-#if !defined(__x86_64__) && !defined(_M_X64) && !defined(_M_IX86)
++#if !defined(__x86_64__) && !defined(_M_X64) && !defined(_M_IX86) && !defined(__s390x__)
+ #error "crc32c requires X86 SSE4.2 for hardware acceleration"
+ #endif
+
+ ```
+
+7. `/<source_root>/couchbase/platform/src/crc32c.cc `
+
+ ```diff
+ @@ -52,6 +52,7 @@
+ //
+
+ #include "platform/crc32c.h"
++#include <crc32-s390x.h>
+ #include "crc32c_private.h"
+
+ #include <stdint.h>
+@@ -60,7 +61,7 @@
+ // select header file for cpuid.
+ #if defined(WIN32)
+ #include <intrin.h>
+-#elif defined(__clang__) || defined(__GNUC__)
++#elif defined(__clang__) || defined(__GNUC__) && !defined(__s390x__)
+ #include <cpuid.h>
+ #endif
+
+@@ -370,7 +371,7 @@ crc32c_function setup_crc32c() {
+     const uint32_t SSE42 = 0x00100000;
+
+     crc32c_function f = crc32c_sw;
+-
++/*
+ #if defined(WIN32)
+     std::array<int, 4> registers = {{0,0,0,0}};
+     __cpuid(registers.data(), 1);
+@@ -382,7 +383,7 @@ crc32c_function setup_crc32c() {
+     if (registers[2] & SSE42) {
+         f = crc32c_hw;
+     }
+-
++*/
+     return f;
+ }
+
+@@ -397,4 +398,4 @@ PLATFORM_PUBLIC_API
+ uint32_t crc32c (const uint8_t* buf, size_t len, uint32_t crc_in) {
+     return safe_crc32c(buf, len, crc_in);
+ }
+-}
+\ No newline at end of file
++}
+
+ ```
+
+8. `/<source_root>/couchbase/platform/tests/CMakeLists.txt `
+ ```diff
+ @@ -6,7 +6,7 @@ ADD_SUBDIRECTORY(backtrace)
+ ADD_SUBDIRECTORY(base64)
+ ADD_SUBDIRECTORY(checked_snprintf)
+ ADD_SUBDIRECTORY(cjson)
+-ADD_SUBDIRECTORY(crc32)
++#ADD_SUBDIRECTORY(crc32)
+ ADD_SUBDIRECTORY(dirutils)
+ ADD_SUBDIRECTORY(gethrtime)
+ ADD_SUBDIRECTORY(gettimeofday)
+ ```
+
+9. `/<source_root>/couchbase/goproj/src/github.com/couchbase/indexing/secondary/memdb/skiplist/skiplist.go `
+ ```diff
+@@ -74,12 +74,13 @@ func NewWithConfig(cfg Config) *Skiplist {
+        }
+
+        if cfg.UseMemoryMgmt {
+-               s.freeNode = func(n *Node) {
+-                       if Debug {
+-                               debugMarkFree(n)
+-                       }
+-                       cfg.Free(unsafe.Pointer(n))
+-               }
++                s.freeNode = func(*Node) {}
++               //s.freeNode = func(n *Node) {
++                       //if Debug {
++                               //debugMarkFree(n)
++                       //}
++                       //cfg.Free(unsafe.Pointer(n))
++       //      }
+        } else {
+                s.freeNode = func(*Node) {}
+        }
+ ```
+
+10. `/<source_root>/couchbase/memcached/include/libgreenstack/Message.h`
+ ```diff
+@@ -187,6 +187,7 @@ namespace Greenstack {
+         /**
+          * The flags in the message
+          */
++#if !defined(__s390x__)
+         struct Flags {
+             bool response
+                 : 1;
+@@ -203,6 +204,24 @@ namespace Greenstack {
+             bool next
+                 : 1;
+         } flags;
++#else
++        struct Flags {
++            bool next
++                : 1;
++            bool unassigned
++                : 2;
++            bool quiet
++                : 1;
++            bool more
++                : 1;
++            bool fence
++                : 1;
++            bool flexHeaderPresent
++                : 1;
++            bool response
++                : 1;
++        } flags;
++#endif
+
+         /**
+          * The flex header in the message
+
+ ```
+
+11. `/<source_root>/couchbase/memcached/daemon/subdocument_validators.cc`
+  ```diff
+
+@@ -144,8 +144,8 @@ is_valid_multipath_spec(const char* ptr, const SubdocMultiCmdTraits traits,
+         headerlen = sizeof(*spec);
+         opcode = protocol_binary_command(spec->opcode);
+         flags = protocol_binary_subdoc_flag(spec->flags);
+-        pathlen = ntohs(spec->pathlen);
+-        valuelen = ntohl(spec->valuelen);
++        pathlen = ntohs(__bswap_16(spec->pathlen)); //SHS
++        valuelen = ntohl(__bswap_32(spec->valuelen)); //SHS
+
+     } else {
+         auto* spec = reinterpret_cast<const protocol_binary_subdoc_multi_lookup_spec*>
+@@ -206,7 +206,7 @@ subdoc_multi_validator(void* packet, const SubdocMultiCmdTraits traits)
+     // 1. Check simple static values.
+
+     // Must have at least one lookup spec
+-    const size_t minimum_body_len = ntohs(req->request.keylen) + req->request.extlen + traits.min_value_len;
++    const size_t minimum_body_len = ntohs(__bswap_16(req->request.keylen)) + req->request.extlen + traits.min_value_len; //SHS
+
+     if ((req->request.magic != PROTOCOL_BINARY_REQ) ||
+         (req->request.keylen == 0) ||
+@@ -231,8 +231,8 @@ subdoc_multi_validator(void* packet, const SubdocMultiCmdTraits traits)
+     // 2. Check that the lookup operation specs are valid.
+     const char* const body_ptr = reinterpret_cast<const char*>(packet) +
+                                  sizeof(*req);
+-    const size_t keylen = ntohs(req->request.keylen);
+-    const size_t bodylen = ntohl(req->request.bodylen);
++    const size_t keylen = ntohs(__bswap_16(req->request.keylen)); //SHS
++    const size_t bodylen = ntohl(__bswap_32(req->request.bodylen)); //SHS
+
+  ```
+
+12. `/<source_root>/couchbase/memcached/utilities/subdoc_encoder.cc`
+ ```diff
+
+@@ -66,8 +66,8 @@ std::vector<char> SubdocMultiMutationCmd::encode() const {
+         } encoded;
+         encoded.spec.opcode = s.opcode;
+         encoded.spec.flags = s.flags;
+-        encoded.spec.pathlen = htons(s.path.size());
+-        encoded.spec.valuelen = htonl(s.value.size());
++        encoded.spec.pathlen = htons(__bswap_16(s.path.size())); //SHS
++        encoded.spec.valuelen = htonl(__bswap_32(s.value.size())); //SHS
+
+         std::copy(&encoded.bytes[0],
+                   &encoded.bytes[sizeof(encoded.spec)],
+@@ -115,11 +115,11 @@ void SubdocMultiCmd::populate_header(protocol_binary_request_header& header,
+                                      size_t bodylen) const {
+     header.request.magic = PROTOCOL_BINARY_REQ;
+     header.request.opcode = command;
+-    header.request.keylen = htons(key.size());
++    header.request.keylen = htons(__bswap_16(key.size())); //SHS
+     header.request.extlen = (expiry != 0 || encode_zero_expiry_on_wire) ? sizeof(uint32_t) : 0;
+     header.request.datatype = PROTOCOL_BINARY_RAW_BYTES;
+     /* TODO: vbucket */
+-    header.request.bodylen = htonl(bodylen);
++    header.request.bodylen = htonl(__bswap_32(bodylen)); //SHS
+     header.request.opaque = 0xdeadbeef;
+     header.request.cas = cas;
+ }
+```
+
+*   Run the make command and start the building procedure
+ 
+   ```bash
+	cd /<source_root>/couchbase/
+	make
+   ```			
 *   Run the test cases using ctest tool
 
-    ```
+    ```bash
 	cd /<source_root>/couchbase/build/
 	ctest
     ```    
