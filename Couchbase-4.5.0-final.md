@@ -21,7 +21,8 @@ _**General Notes:**_
 
 *	RHEL 6.8 
  
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2 svn autoconf libbz2-devel bzip2-devel	
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel
+java-1.7.1-ibm java-1.7.1-ibm-devel openssl unixODBC unixODBC-devel cmake svn libevent  libtool bunzip2 svn autoconf libbz2-devel bzip2-devel	
 
 *	RHEL (7.1 ,7.2, 7.3)
      
@@ -98,7 +99,7 @@ _**General Notes:**_
 
   *	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe
 
-  *  To install Python 2.7.12, follow the steps given below: (RHEL 6.8 , SLES 12/12-SP1/12-SP2)
+  *  To install Python 2.7.12, follow the steps given below for RHEL 6.8, SLES(12, 12 SP1, 12 SP2)
      
       ```bash
 
@@ -175,7 +176,7 @@ _**General Notes:**_
 	
   * Install Flatbuffers
     
-     *  Set the environmental Variables (RHEL 6.8 only)
+     *  Set environment variables (RHEL 6.8 only)
 
     ```bash    
     export CMAKE_GENERATOR_CC=/opt/gcc4.8/bin/gcc 
@@ -191,7 +192,7 @@ _**General Notes:**_
     git clone https://github.com/google/flatbuffers
     cd flatbuffers
     ```
-    *  Edit the file include/flatbuffers/flatbuffers.h
+    *  Edit the file `include/flatbuffers/flatbuffers.h`
 
     ```diff
 @@ -69,6 +69,7 @@
@@ -239,7 +240,7 @@ _**General Notes:**_
 	mkdir -p /<source_root>/couchbase
     ```
 		
-*	Clone the Couchbase 4.1.0 release using the the manifest file via Repo tool with the init and sync commands
+*	Clone the Couchbase 4.5.0 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 	
        ```bash	
 		cd /<source_root>/couchbase
@@ -545,7 +546,7 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
     cp libcrc32_s390x.a /usr/local/lib64/
     ```
 
-*   Set Environmental Variables
+*   Set Environment Variables
   
    ```bash
      export CB_MULTI_GO=0
