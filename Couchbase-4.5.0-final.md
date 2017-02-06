@@ -21,8 +21,7 @@ _**General Notes:**_
 
 *	RHEL 6.8 
  
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel
-java-1.7.1-ibm java-1.7.1-ibm-devel openssl unixODBC unixODBC-devel cmake svn libevent  libtool bunzip2 svn autoconf libbz2-devel bzip2-devel	
+		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel java-1.7.1-ibm java-1.7.1-ibm-devel openssl unixODBC unixODBC-devel cmake svn libevent  libtool bunzip2 svn autoconf libbz2-devel bzip2-devel	
 
 *	RHEL (7.1 ,7.2, 7.3)
      
@@ -523,7 +522,7 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
      header.request.cas = cas;
  }
 ```
-*  ` Replace Boltdb package`
+*   Replace Boltdb package
 
   ```bash
    cd ./godeps/src/github.com/
@@ -574,8 +573,8 @@ ADD_DEFINITIONS(-DENTERPRISE_EDITION=1)
 
 		/<source_root>/couchbase/install/bin/couchbase-server -- -noinput &
 		
-		
-	We can view the  Couchbase UI at   http://localhost:8092
+	 We can view the  Couchbase UI at   `http://localhost:8092`           
+      
 
 
 ##### References:
