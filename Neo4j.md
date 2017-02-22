@@ -19,44 +19,49 @@ _**General Notes:**_
 
 1.  Install the Build Dependencies    
     
-	RHEL 6.8
+  *  RHEL 6.8
 	
 	```
      sudo yum install git gcc-c++ make wget tar graphviz rpm git unzip bzip2
 
      ```
 	
-	RHEL (7.1, 7.2, 7.3)
-
-     ```
+  *  RHEL (7.1, 7.2, 7.3)
+	
+	* With IBM JDK  
+    ```
      sudo yum install git gcc-c++ make wget tar graphviz maven rpm git unzip bzip2
 
      ```
+    * With OpenJDK  
+    ```
+     sudo yum install git gcc-c++ make java-1.8.0-openjdk-devel.s390x wget tar graphviz maven rpm git unzip bzip2
 
-    SLES 11 SP4
+     ```
+
+  *  SLES 11 SP4
 	
 	```
 	 sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2 awk
 	 
 	 ```
 	
-	SLES (12, 12 SP1, 12 SP2)
+  *  SLES (12, 12 SP1, 12 SP2)
 
 	 ```
 	 sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2
 	 
 	 ```
 		 
-    Ubuntu (16.04, 16.10)
+  *  Ubuntu (16.04, 16.10)
 	 
 	 ```
 	 sudo apt-get install git gcc g++ make graphviz rpm wget maven tar unzip bzip2 npm nodejs nodejs-legacy devscripts debhelper rpm openjdk-8-jdk-headless
 	 ```
 			
-	Install IBM Java 8 
+  *  Install IBM Java 8 
 	    
-	Neo4j requires Java SDK 8 Service Pack 21 or higher in order to avoid illegal CRC32 checksum error in test cases. 
-	Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java  
+	_**Note**: Neo4j requires Java SDK 8 Service Pack 21 or higher in order to avoid illegal CRC32 checksum error in test cases. Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java:_
 		
 	```
 			chmod +x ibm-java-s390x-sdk-8.0-3.21.bin
@@ -65,9 +70,7 @@ _**General Notes:**_
 			export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-2.  Download and Install Node.js for RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
-	
-	Download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v4) and follow the instructions provided [here](http://www.ibm.com/support/knowledgecenter/SSWLKB_4.0.0/com.ibm.javascript.4.doc/ia_install.html) to install Node.js
+2.  For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2), download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v4) and follow the instructions provided [here](http://www.ibm.com/support/knowledgecenter/SSWLKB_4.0.0/com.ibm.javascript.4.doc/ia_install.html) to install Node.js
 
 	
 3.  Install necessary npm modules for SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -88,12 +91,12 @@ _**General Notes:**_
  
 	RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
     ```
-    export MAVEN_OPTS="-Xmx1024m"
+    export MAVEN_OPTS="-Xmx512m -Xss1024m"
 	```
 	
 	Ubuntu (16.04, 16.10)
 	```
-    export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=512m"
+    export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=512m -Xss1024m"
 	export JVM_ARGS="-Xms1024m -Xmx1024m"
 	```
 
@@ -107,31 +110,47 @@ _**General Notes:**_
 
 7.	Build the source 
     
-    7.1. To build individual jar files and execute test cases run the following command
+    7.1) To build individual jar files and execute test cases run the following command
      ```
      mvn clean install -DskipBrowser -fn 
      ```
-     To build without running test cases execute the following
+     7.2) To build without running test cases execute the following
 	 ```
 	 mvn clean install -DskipBrowser -DskipTests -fn 
 	 ```
-	_**Note:**The build may fail due to problem related to line endings.In such cases use `-Dlicense.skip=true` as command line argument._
-    
-	7.2. To build the standalone tarball 
-	```
-	cd /<source_root>/neo4j-3.1.0/packaging/standalone
-	mvn clean install -DskipBrowser -DskipTests
-	```
-	_**Note:**Above step creates tarballs in /`<source_root>`/neo4j-3.1.0/packaging/standalone/target/ folder.We will extract the `neo4j-community-3.1.0-SNAPSHOT-unix.tar.gz` tarball._
+    _**Notes:**_
+    * _The build may fail due to problem related to line endings.In such cases use `-Dlicense.skip=true` as command line argument._
+    * _If build fails for Cypher Compiler module with StackOverflow error, modify the /\<source_root>/neo4j-3.1.0/community/cypher/pom.xml as below:_
+  ```diff
+	 @@ -74,6 +74,7 @@
+         <jvmArgs>
+         <jvmArg>-Xms64m</jvmArg>
+         <jvmArg>-Xmx1024m</jvmArg>
++        <jvmArg>-Xss1024m</jvmArg>
+         </jvmArgs>
+         </configuration>
+         </plugin>
+  ```
 	
 8. Running Neo4j	
 	
+  * Extract standalone tarball  
 	```
 	cd /<source_root>/neo4j-3.1.0/packaging/standalone/target
 	cp neo4j-community-3.1.0-SNAPSHOT-unix.tar.gz /<source_root>/
 	cd /<source_root>/
 	tar zxvf neo4j-community-3.1.0-SNAPSHOT-unix.tar.gz
 	cd neo4j-community-3.1.0-SNAPSHOT
+	```
+	_**Note:** For OpenJDK, modify /\<source_root>/packaging/standalone/target/neo4j-community-3.1.0-SNAPSHOT/conf/neo4j.conf file before starting Neo4j server in following way:_  
+	
+	```diff
+	-dbms.jvm.additional=-XX:+UseG1GC
+	+#dbms.jvm.additional=-XX:+UseG1GC
+	```
+
+  * Start Neo4j server:  
+	```
 	bin/neo4j console
 	```
 
@@ -152,3 +171,6 @@ _**General Notes:**_
 	* The testcase /`<source_root>`/neo4j-3.1.0/community/kernel/src/test/java/org/neo4j/qa/tooling/DumpProcessInformationTest.java is expected to fail for Neo4j built using IBM JDK since `jps` is not provided by IBM JDK.
 	
 	**NOTE:** *After building Neo4j it will be running on `localhost:7474`.*
+
+# References:  
+  * [Neo4j on Github](https://github.com/neo4j/neo4j)
