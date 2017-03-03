@@ -59,7 +59,7 @@ sudo apt-get install -y autoconf gcc make zlib1g-dev gettext asciidoc
 
 ####1.2)Download the Git source code and install Git
 
-* RHEL (7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+* RHEL (7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2), Ubuntu(16.04, 16.10)
 ```bash
 cd /<source_root>/
 wget https://github.com/git/git/archive/v2.12.0.tar.gz
