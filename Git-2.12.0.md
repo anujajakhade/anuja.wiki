@@ -14,7 +14,7 @@ The instructions provided below specify the steps to build Git version 2.12.0 on
 * Ubuntu (16.04, 16.10)
 
 _**General Notes:**_   
-* _When following the steps below please use a standard permission user unless otherwise specified ._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
