@@ -80,7 +80,7 @@ tar  -xvf v2.12.0
 cd /<source_root>/git-2.12.0
 autoconf
 ./configure --prefix=/usr
-make all doc
+make 
 sudo make install
 ```
 
