@@ -89,14 +89,12 @@ sudo make install
 ####2.1) Run all test cases
 ```bash
 
-make test
-
+     make test
 ```
 ####2.2) Verify the version
-
 ```bash
 
-git --version
+     git --version
 ```
 
 ##References:
