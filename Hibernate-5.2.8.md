@@ -23,30 +23,29 @@ _**General Notes:**_
 
    * RHEL 6.8
 		
-	With IBM SDK:
-		
+      With IBM SDK:
 			
 	     sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-devel.s390x  boost-devel.s390  boost.s390x  boost.s390
 			  
 				     	
    * RHEL (7.1, 7.2, 7.3)
 		
-      * With IBM SDK:
+      With IBM SDK:
 
-         ```bash				
+    				
 		 sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel  boost-locale.s390x  glibc-common 
-         ```
+         
 
-      * With Open JDK:
+      With Open JDK:
 		
-	    ```bash		
+	  		
 		 sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x  boost-locale.s390x  glibc-common
-           ```
+         
 
 	
    * SLES 11 SP4 
 		
-     * With IBM SDK:
+     With IBM SDK:
 		
 	     
          sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel
@@ -67,27 +66,26 @@ _**General Notes:**_
    			
    * SLES (12 SP1, 12 SP2)
 		
-     * With IBM SDK
+     With IBM SDK
       ```bash	
 			
 	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel  libboost_locale1_54_0 perl-Encode-Locale    gcc-locale   glibc-locale 
       ```	
-     * With Open JDK:
+     With Open JDK:
 	```bash	
 	    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
 	```
    * Ubuntu (16.04, 16.10)
 	
-	With IBM SDK:   
+     With IBM SDK:   
 
-	
 		sudo apt-get update
 		sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
 			
       *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
     	
-	With Open JDK:
+     With Open JDK:
 	
 		sudo apt-get update
 		sudo apt-get install -y git openjdk-8-jdk
@@ -113,11 +111,11 @@ _**General Notes:**_
     git checkout 5.2.8
     ```
 	
-    * Build Hibernate  
-    ```bash
+   * Build Hibernate  
+     ```bash
 	 mkdir -p $HOME/.gem/jruby/1.9
      ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
-    ```  
+      ```  
 	
 ### Step 4: Run Testcases (Optional)
    
