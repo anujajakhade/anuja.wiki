@@ -53,6 +53,7 @@ _**General Notes:**_
 
    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  	
 		
+
    * SLES 12 
 
         With IBM SDK:
@@ -66,30 +67,31 @@ _**General Notes:**_
    			
    * SLES (12 SP1, 12 SP2)
 		
-     With IBM SDK
-      ```bash	
+        With IBM SDK
+        ```bash	
 			
-	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel  libboost_locale1_54_0 perl-Encode-Locale    gcc-locale   glibc-locale 
-      ```	
-     With Open JDK:
-	```bash	
+	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel  libboost_locale1_54_0 perl-Encode-Locale   gcc-locale glibc-locale 
+      ```
+	
+       With Open JDK:
+       ```bash	
 	    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
-	```
+       ```
+
    * Ubuntu (16.04, 16.10)
 	
-     With IBM SDK:   
-
+       With IBM SDK:   
+       ```bash
 		sudo apt-get update
 		sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
-			
-      *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-
-    	
-     With Open JDK:
-	
+      ```
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+        
+        With Open JDK:
+        ```bash
 		sudo apt-get update
 		sudo apt-get install -y git openjdk-8-jdk
-			
+       ```		
 ### Step 2: Set Environment Variables
 
   ```bash
@@ -100,7 +102,6 @@ _**General Notes:**_
      export LANG=en_US.UTF-8
   ```
   
-
 ### Step 3: Build and install Hibernate
   * Get the source
 
