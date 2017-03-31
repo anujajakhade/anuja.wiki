@@ -129,7 +129,27 @@ _**General Notes:**_
    ```bash
     ./gradlew test 
    ```
+_**Note:** If test-cases fails due to java core dump error, edit the 'build.gradle' file as below_
+
+```diff
++++ b/build.gradle
+@@ -229,10 +229,10 @@ subprojects { subProject ->
+                task.jvmArgs += [
+                                '-XX:+HeapDumpOnOutOfMemoryError',
+                                "-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
+-                               '-XX:MetaspaceSize=512M'
++                               '-XX:MetaspaceSize=1024M'
+                ]
+
+-               task.maxHeapSize = '2G'
++               task.maxHeapSize = '10G'
+
+                task.systemProperties['hibernate.test.validatefailureexpected'] = true
+                task.systemProperties += System.properties.findAll { it.key.startsWith( "hibernate.") }
+```
 	
+
+
 _**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored.
 2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
   
