@@ -59,7 +59,7 @@ _**General Notes:**_
         With IBM SDK:
 
          
-          sudo zypper install -y git wget libicu-devel  libboost_locale1_54_0 perl-Encode-Locale    gcc-locale   glibc-locale 
+          sudo zypper install -y git wget libicu-devel  libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale 
     
 	
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
@@ -70,12 +70,12 @@ _**General Notes:**_
         With IBM SDK
         ```bash	
 			
-	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel  libboost_locale1_54_0 perl-Encode-Locale   gcc-locale glibc-locale 
+	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale 
       ```
 	
        With Open JDK:
        ```bash	
-	    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
+	    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale     
        ```
 
    * Ubuntu (16.04, 16.10)
@@ -90,7 +90,7 @@ _**General Notes:**_
         With Open JDK:
         ```bash
 		sudo apt-get update
-		sudo apt-get install -y git openjdk-8-jdk
+		sudo apt-get install -y git openjdk-8-jdk wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev
        ```		
 ### Step 2: Set Environment Variables
 
