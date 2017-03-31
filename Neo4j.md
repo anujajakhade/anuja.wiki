@@ -7,9 +7,9 @@
 
 The instructions provided below specify the steps to build Neo4j version 3.1.0 on IBM z Systems for following distributions:
 
-*         RHEL (6.8, 7.1, 7.2, 7.3)     
-*         SLES (11 SP4, 12, 12 SP1, 12 SP2)     
-*         Ubuntu (16.04, 16.10)     
+* RHEL (6.8, 7.1, 7.2, 7.3)     
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)     
+* Ubuntu (16.04, 16.10)     
 
 
 _**General Notes:**_ 	 
@@ -20,44 +20,40 @@ _**General Notes:**_
 1.  Install the Build Dependencies    
     
   *  RHEL 6.8
-	
-	```
+     ```
      sudo yum install git gcc-c++ make wget tar graphviz rpm git unzip bzip2
 
      ```
 	
   *  RHEL (7.1, 7.2, 7.3)
 	
-	* With IBM JDK  
+  * With IBM JDK  
     ```
      sudo yum install git gcc-c++ make wget tar graphviz maven rpm git unzip bzip2
 
-     ```
-    * With OpenJDK  
+    ```
+  * With OpenJDK  
     ```
      sudo yum install git gcc-c++ make java-1.8.0-openjdk-devel.s390x wget tar graphviz maven rpm git unzip bzip2
 
-     ```
+    ```
 
   *  SLES 11 SP4
-	
-	```
-	 sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2 awk
+    ```
+      sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2 awk
 	 
-	 ```
+    ```
 	
   *  SLES (12, 12 SP1, 12 SP2)
 
-	 ```
-	 sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2
-	 
-	 ```
+     ```
+     sudo zypper install git gcc-c++ make graphviz rpm wget tar unzip bzip2
+     ```
 		 
   *  Ubuntu (16.04, 16.10)
-	 
-	 ```
-	 sudo apt-get install git gcc g++ make graphviz rpm wget maven tar unzip bzip2 npm nodejs nodejs-legacy devscripts debhelper rpm openjdk-8-jdk-headless
-	 ```
+     ```
+     sudo apt-get install git gcc g++ make graphviz rpm wget maven tar unzip bzip2 npm nodejs nodejs-legacy devscripts debhelper rpm openjdk-8-jdk-headless 
+     ```
 			
   *  Install IBM Java 8 
 	    
