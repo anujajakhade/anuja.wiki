@@ -145,7 +145,7 @@ _**Note:** If test-cases fails due to `java core dump` error, edit the 'build.gr
 	
 
 
-_**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored.
+_**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored._
   
 ### References  
 https://github.com/hibernate/hibernate-orm/tree/5.2.8
