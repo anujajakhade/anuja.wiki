@@ -7,7 +7,7 @@
 
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.5 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.8 on the IBM z Systems for the following distributions:
 
 * RHEL (6.8, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -97,7 +97,7 @@ _**General Notes:**_
   ```bash
      export JAVA_HOME=<path to java>
      export PATH=$JAVA_HOME/bin:$PATH 
-     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
+     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8 (for RHEL, SLES)
      export _JAVA_OPTIONS=-Xmx10g
      export LANG=en_US.UTF-8
   ```
@@ -120,16 +120,11 @@ _**General Notes:**_
 	
 ### Step 4: Run Testcases (Optional)
    
-   * With IBM SDK
    ```bash
      ./gradlew test -Dtests.haltonfailure=false --continue
    ```  
-	
-   * With Open JDK
-   ```bash
-    ./gradlew test 
-   ```
-_**Note:** If test-cases fails due to java core dump error, edit the 'build.gradle' file as below_
+
+_**Note:** If test-cases fails due to `java core dump` error, edit the 'build.gradle' file as below_
 
 ```diff
 +++ b/build.gradle
@@ -151,7 +146,6 @@ _**Note:** If test-cases fails due to java core dump error, edit the 'build.grad
 
 
 _**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored.
-2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
   
 ### References  
 https://github.com/hibernate/hibernate-orm/tree/5.2.8
