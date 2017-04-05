@@ -57,14 +57,13 @@ _**General Notes:**_
 			
   *  Install IBM Java 8 
 	    
-	_**Note**: Neo4j requires Java SDK 8 Service Pack 21 or higher in order to avoid illegal CRC32 checksum error in test cases. Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java:_
-		
-	```
+_**Note**: Neo4j requires Java SDK 8 Service Pack 21 or higher in order to avoid illegal CRC32 checksum error in test cases. Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java:_
+    ```
 			chmod +x ibm-java-s390x-sdk-8.0-3.21.bin
 			sudo ./ibm-java-s390x-sdk-8.0-3.21.bin	
 			export JAVA_HOME=<path_to_java_installation_directory>
 			export PATH=$JAVA_HOME/bin:$PATH
-	```
+    ```
 
 2.  For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2), download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v4) and follow the instructions provided [here](http://www.ibm.com/support/knowledgecenter/SSWLKB_4.0.0/com.ibm.javascript.4.doc/ia_install.html) to install Node.js
 
