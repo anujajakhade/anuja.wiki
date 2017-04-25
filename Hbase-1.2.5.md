@@ -127,6 +127,8 @@ _**General Notes:**_
   * Tests which fail with the error SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError", increase the stack size using
   
        ` ulimit -s 9999999 `
+   
+  * `org.apache.hadoop.hbase.rest.client.TestXmlParsing` test fails with IBM java on Z as well as x86, hence the failure can be ignored.
 
   * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
 
