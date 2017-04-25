@@ -82,9 +82,9 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH 
-  export PATH=$JAVA_HOME/bin:/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.8)
+  export PATH=$JAVA_HOME/bin:/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.9)
   export HADOOP_USER_NAME="hadoop" #(Only with IBM SDK)
-  export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.8)
+  export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.9)
   ```
 
 #### 1.4) Get the HBase source
