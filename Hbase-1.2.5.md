@@ -70,7 +70,7 @@ _**General Notes:**_
     sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
     ```
 
-#### 1.2) Download and install maven (for SLES and RHEL 6.8)
+#### 1.2) Download and install maven (for SLES and RHEL 6.9)
   ```bash
   cd /<source_root>/
   wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -82,7 +82,7 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH 
-  export PATH=$JAVA_HOME/bin:/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.9)
+  export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.9)
   export HADOOP_USER_NAME="hadoop" #(Only with IBM SDK)
   export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.9)
   ```
@@ -124,11 +124,11 @@ _**General Notes:**_
                <test.exclude.pattern></test.exclude.pattern>
         ```
 		
-  * Tests which fail with the error SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError", increase the stack size using
+  * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` increase the stack size using
   
        ` ulimit -s 9999999 `
    
-  * `org.apache.hadoop.hbase.rest.client.TestXmlParsing` test fails with IBM java on Z as well as on x86, hence the failure can be ignored.
+  * The test `org.apache.hadoop.hbase.rest.client.TestXmlParsing` fails on s390x as well as x86. Hence can be ignored.
 
   * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
 
