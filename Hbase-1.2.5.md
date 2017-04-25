@@ -124,7 +124,7 @@ _**General Notes:**_
                <test.exclude.pattern></test.exclude.pattern>
         ```
 		
-  * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` increase the stack size using
+  * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` can be resolved by increasing the stack size using
   
        ` ulimit -s 9999999 `
    
