@@ -128,7 +128,7 @@ _**General Notes:**_
   
        ` ulimit -s 9999999 `
    
-  * The test `org.apache.hadoop.hbase.rest.client.TestXmlParsing` fails on s390x as well as x86. Hence can be ignored.
+  * The test `org.apache.hadoop.hbase.rest.client.TestXmlParsing` fails with IBM SDK and can be ignored.
 
   * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
 
