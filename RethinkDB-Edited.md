@@ -9,7 +9,7 @@
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
-* _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
 ## Building and Installing RethinkDB
 
@@ -39,7 +39,7 @@ sudo apt-get install -y build-essential protobuf-compiler python libprotobuf-dev
   
 ### Step 2: Clone and build RethinkDB
 ```
-cd \<source root\>
+cd /<source root>/
 git clone https://github.com/linux-on-ibm-z/rethinkdb.git --branch next-s390x
 cd rethinkdb/
 ./configure --allow-fetch
@@ -62,7 +62,7 @@ rethinkdb --bind all
 
 ### Execute Unit Tests
 ```
-cd \<source root\>/rethinkdb
+cd /<source root>/rethinkdb
 make -j 4 DEBUG=1
 ./test/run unit -j 4
 ```
@@ -71,11 +71,10 @@ Note: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This n
 
 ### Execute Integration Tests
 ```
-cd \<source root\>\rethinkdb
+cd /<source root>/rethinkdb
 ./test/run -j 4
 ```
-_**Note:**_
-  * There is a known failure when running test cases of type _FAIL regression.known_failures_1774_. This can be safely ignored.
+_**Note**: There is a known failure when running test cases of type _FAIL regression.known_failures_1774_. This can be safely ignored._
   
 ## Reference
 https://www.rethinkdb.com/
