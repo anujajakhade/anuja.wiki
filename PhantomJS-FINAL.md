@@ -33,33 +33,35 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 #### 1.1)  Install dependencies
 
 * For RHEL (7.1, 7.2, 7.3)
- ```bash
-    sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch  xorg-x11-font-utils.s390x python-setuptools git wget tar 
- ```
-* To install Python v2.7.9 see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9)
+ 
+  ```bash
+     sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch  xorg-x11-font-utils.s390x python-setuptools git wget tar 
+  ```
+  * To install Python v2.7.9 see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9)
 
 * For SLES (12, 12 SP1, 12 SP2)
-```bash
-    sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python python-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python-pytz
-```
+   
+  ```bash
+     sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python python-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python-pytz
+  ```
 
 * Install `argparse` module (RHEL, SLES)
     ```bash
-    sudo easy_install argparse
+      sudo easy_install argparse
     ```
 
-#### 1.2)  Retrieve PhantomJS source code
+#### 1.2) Retrieve PhantomJS source code
     
    ```bash
-    git clone git://github.com/ariya/phantomjs.git
-    cd phantomjs
-    git checkout 2.1.1
+      git clone git://github.com/ariya/phantomjs.git
+      cd phantomjs
+      git checkout 2.1.1
    ```
    
- #### 1.3)  Compile and Link
+#### 1.3) Compile and Link
 
    ```bash
-    python build.py
+      python build.py
    ``` 
    
    **Note:** Building process will take some time. Once it is completed, the executable will be available under the `<source_root>/phantomjs/bin` subdirectory
@@ -69,19 +71,20 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 #### 2.1) Run built-in test suite
 
    ```bash
-     cd <source_root>/test
-     python run-tests.py
+      cd <source_root>/test
+      python run-tests.py
    ```
 
 #### 2.2) Test result
 
    ```bash
-    203 passed
-    4 passed unexpectedly
-    12 failed as expected
-    2 skipped
+      203 passed
+      4 passed unexpectedly
+      12 failed as expected
+      2 skipped
    ```
-   **Note**:The built-in test suite was run in a x86 machine as comparison, which shows the same test result.
+
+**Note**:The built-in test suite was run in a x86 machine as comparison, which shows the same test result.
 
 ## Reference
 1. [PhantomJS Build Information](http://phantomjs.org/build.html)
