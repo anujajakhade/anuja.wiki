@@ -27,7 +27,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 * **Disk space:** at least 3GB
 * **CPU:** 1.8 GHz, 4 cores or more
 
-**Tip:** Building PhantomJS from source takes a long time (mainly due to thousands of files in the WebKit module). Estimated build time for a 4-core system is 30 minutes.
+**Note:** Building PhantomJS from source takes a long time (mainly due to thousands of files in the WebKit module). Estimated build time for a 4-core system is 30 minutes.
 
 ## Step 1: Building and Installing PhantomJS 
 #### 1.1)  Install dependencies
