@@ -99,3 +99,16 @@ _**General Notes:**_
 #### 3.1) Run the following command in ansible/ main directory
                 
         make tests 
+
+**Note: Following failures are observed on SLES (12 SP1, 12 SP2)**
+
+* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_role_dirs 
+* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
+* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_role_dirs 
+* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
+
+The above failures are also observed on Intel x86 and can be ignored.
+
+
+## References
+https://github.com/ansible/ansible
