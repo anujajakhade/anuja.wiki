@@ -1,8 +1,3 @@
-<!---PACKAGE:PhantomJS--->
-<!---DISTRO:SLES 12:2.1.1--->
-<!---DISTRO:RHEL 7:2.1.1--->
-<!---DISTRO:Ubuntu 16.x:2.1.1--->
-
 # Building PhantomJS
 
 Below versions of PhantomJS are available in respective distributions at the time of this recipe creation:
@@ -49,6 +44,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
     ```bash
       sudo easy_install argparse
     ```
+**Note:** Python version 2.7.9 is required for running test suite.
 
 #### 1.2) Retrieve PhantomJS source code
     
