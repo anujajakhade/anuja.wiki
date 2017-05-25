@@ -6,8 +6,8 @@ Below versions of Scala are available in respective distributions at the time of
 *    Ubuntu 16.10 has `2.11.8`
 
 The instructions provided below specify the steps to build Scala version 2.12.2 on the IBM z Systems for
-* RHEL (6.9, 7.1, 7.2, 7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2) 
+* RHEL (7.1, 7.2, 7.3)
+* SLES (12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10) 
 
 _**General Notes:**_ 	
