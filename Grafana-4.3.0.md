@@ -12,7 +12,7 @@
 * Ubuntu 16.04
   ```
   apt-get update
-  apt-get install wget python openjdk-8-jdk
+  apt-get install wget python openjdk-8-jdk tar wget gcc make git
   ```
 
 * RHEL 7.3
@@ -24,7 +24,7 @@
 * SLES 12 SP2
   ```
   zypper update
-  zypper install java-1_8_0-openjdk git
+  zypper install java-1_8_0-openjdk tar wget gcc make git
   ```
 
 #### Install Nodejs v4+
