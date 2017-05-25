@@ -18,7 +18,7 @@
 * RHEL 7.3
   ```
   yum update
-  yum install java-1.8.0-openjdk
+  yum install java-1.8.0-openjdk tar wget gcc make git
   ```
 
 * SLES 12 SP2
