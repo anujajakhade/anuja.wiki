@@ -28,22 +28,20 @@ _**General Notes:**_
   * RHEL (7.1, 7.2, 7.3) 
 
      ```shell  
-     sudo yum install wget  
-     sudo yum install java-1.8.0-openjdk-devel.s390x
+     sudo yum install -y wget java-1.8.0-openjdk-devel.s390x
 	 ```
   
   * SLES (12 SP1, 12 SP2) 
 
      ```shell  
-     sudo zypper install wget
-     sudo zypper install -y java-1_8_0-openjdk-devel	 
+     sudo zypper install -y  wget java-1_8_0-openjdk-devel	 
      ```  
 	 
   * Ubuntu (16.04, 16.10)
 
      ```shell  
       sudo apt-get update
-      sudo apt-get install wget openjdk-8-jdk
+      sudo apt-get install -y wget openjdk-8-jdk
      ```  
 
 #### 1.2) Download and Install Scala  
