@@ -137,7 +137,7 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 	
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
 	
-	```diff
+    ```diff
 	@@ -58,7 +58,7 @@ func genzsys() error {
 	switch {
     case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
@@ -147,7 +147,7 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
                 b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
         }
         b, err = format.Source(b)
-	```
+```
 	
 * Create a file having structure definition for sysICMPFilter  using below commands
 
@@ -160,7 +160,7 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 ##### Step 3.2 : Do following changes to fix socket test of metricbeat
 
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
-	```
+    ```diff
 	@@ -12,6 +12,7 @@
 			"os"
 			"syscall"
@@ -208,7 +208,7 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 			if err != nil {
 					return nil, errors.Wrap(err, "failed to unmarshal inet_diag_msg")
 			}
-	```
+    ```
 
 
 
