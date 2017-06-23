@@ -56,14 +56,14 @@ _**General Notes:**_
     sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl
     ```
 
-* Install required Python modules (RHEL (7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
+* Install required Python modules (RHEL, SLES and Ubuntu)
 
    ``` 
    sudo python -m easy_install pip
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go 1.7.4 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
+* Go 1.7.4 (RHEL, SLES and Ubuntu)
 
 
    ``` 
@@ -147,21 +147,22 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
                 b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
         }
         b, err = format.Source(b)
-```
+  ```
 	
 * Create a file having structure definition for sysICMPFilter  using below commands
 
-    ```
+  ```
     sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_s390x.go 
     sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_s390x.go 
 
-    ```
+  ```
 	
 ##### Step 3.2 : Do following changes to fix socket test of metricbeat
 
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+  
     ```diff
-	@@ -12,6 +12,7 @@
+   @@ -12,6 +12,7 @@
 			"os"
 			"syscall"
 			"unsafe"
@@ -208,36 +209,33 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 			if err != nil {
 					return nil, errors.Wrap(err, "failed to unmarshal inet_diag_msg")
 			}
-    ```
-
-
+   ```
 
 ##### Step 3.3 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
-    cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-    make
-    make update 
-    make test
+  cd $GOPATH/src/github.com/elastic/beats/<beat_name>
+  make
+  make update 
+  make test
   ```
-
-
 For example, for Packetbeat:
    ```
    cd $GOPATH/src/github.com/elastic/beats/packetbeat
-    make
-    make update 
-    make test
+   make
+   make update 
+   make test
    ```
    
 _**Note:**_ `make test` executes only unit-test and system-test. We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
 ##### Step 3.4 : Revert back to system python and check if yum is working (RHEL (7.1,7.2,7.3))
-   ```
-	sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
-	sudo /usr/sbin/update-alternatives --display python
-	yum info python
-   ```
+
+ ```
+sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
+sudo /usr/sbin/update-alternatives --display python
+yum info python
+```
 
 ### Step 4 : To start individual Beats
 To run a Beat use the command as shown below. 
@@ -266,8 +264,7 @@ _**Note:**_ Above command cannot be used for libbeat.
   ```
    sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
   ```
-
-  
+ 
   
 ### Reference:
 https://github.com/elastic/beats/blob/v5.2.1/CONTRIBUTING.md
