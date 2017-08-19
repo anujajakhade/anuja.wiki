@@ -105,7 +105,7 @@ _**Note:** There are few test case failures which are intermittent and may pass 
 * Start the Consul agent in development mode
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-./consul agent -dev
+nohup ./consul agent -dev &
 ```
 
 * Check the members of the Consul cluster
@@ -127,7 +127,7 @@ echo '{"service": {"name": "web", "tags": ["rails"], "port": 80}}' \
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-./consul agent -dev -config-dir=/etc/consul.d
+nohup ./consul agent -dev -config-dir=/etc/consul.d &
 ```
 
 * Use HTTP API to query services
@@ -136,6 +136,36 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 curl http://localhost:8500/v1/catalog/service/web
 ["ServiceID":"web", "ServiceName":"web","ServiceTags":["rails"],"ServicePort":80}]
 ```
+
+* You will get output similar to this
+
+```
+[
+    {
+        "ID": "4bec0f38-0845-b071-1f50-ba41ebd4fe90",
+        "Node": "096395b9eee8",
+        "Address": "127.0.0.1",
+        "Datacenter": "dc1",
+        "TaggedAddresses": {
+            "lan": "127.0.0.1",
+            "wan": "127.0.0.1"
+        },
+        "NodeMeta": {},
+        "ServiceID": "web",
+        "ServiceName": "web",
+        "ServiceTags": [
+            "rails"
+        ],
+        "ServiceAddress": "",
+        "ServicePort": 80,
+        "ServiceEnableTagOverride": false,
+        "CreateIndex": 5,
+        "ModifyIndex": 5
+    }
+]
+```
+
+**_Note:_** To start a consul cluster please refer to [link](https://www.consul.io/intro/getting-started/join.html)
 ### References:
 
   [How to write go code](https://golang.org/doc/code.html)  
