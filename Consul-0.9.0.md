@@ -134,7 +134,6 @@ nohup ./consul agent -dev -config-dir=/etc/consul.d &
 
 ```
 curl http://localhost:8500/v1/catalog/service/web
-["ServiceID":"web", "ServiceName":"web","ServiceTags":["rails"],"ServicePort":80}]
 ```
 
 * You will get output similar to this
