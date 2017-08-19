@@ -164,7 +164,7 @@ curl http://localhost:8500/v1/catalog/service/web
 ]
 ```
 
-**_Note:_** To start a consul cluster please refer to [link](https://www.consul.io/intro/getting-started/join.html)
+**_Note:_** To start a consul cluster please refer to this [link](https://www.consul.io/intro/getting-started/join.html)
 ### References:
 
   [How to write go code](https://golang.org/doc/code.html)  
