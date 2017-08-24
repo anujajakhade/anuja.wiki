@@ -20,20 +20,20 @@ _**General Notes:**_
 *	RHEL (7.1, 7.2, 7.3)
 		
 	```
-	sudo yum install -y gcc git make tar unzip vim wget zip
+	sudo yum install -y gcc git make tar unzip vim wget zip curl
 	```
 
 *	SLES (12, 12 SP1, 12 SP2)
    
 	```
-	sudo zypper install -y gcc git make tar unzip vim wget zip
+	sudo zypper install -y gcc git make tar unzip vim wget zip curl 
 	```
 	
 *	Ubuntu (16.04, 16.10, 17.04)
    
 	```
 	sudo apt-get update && \
-	sudo apt-get install -y gcc git make tar unzip vim wget zip
+	sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
 	```
 
 #### 2) Install GO 1.8+ locally and Set GOPATH Environment Variables
@@ -54,7 +54,7 @@ export CC=gcc
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v0.8.5
+cd consul && git checkout tags/v0.9.0
 go get github.com/mitchellh/gox
 ```
 
@@ -89,7 +89,7 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ./consul
 ```
 
-#### 9) Run test cases (Optional)
+#### 8) Run test cases (Optional)
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/
@@ -119,7 +119,7 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 sudo mkdir /etc/consul.d
-echo '{"service": {"name": "web", "tags": ["rails"], "port": 80}}' \
+echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' \
     | sudo tee /etc/consul.d/web.json
 ```
 
