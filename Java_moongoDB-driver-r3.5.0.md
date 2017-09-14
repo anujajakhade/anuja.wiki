@@ -156,11 +156,6 @@ The MongoDB Driver needs access to a running MongoDB server, either on your loca
 mongod --setParameter textSearchEnabled=true > /tmp/mongodb.log &
 mongo --host localhost
 ```
-Which would typically give a command prompt such as:
-
-```bash
-MongoDB shell version: 3.0.4 connecting to: localhost:27017/test >
-```
 
 _**Note:** The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server._
 
