@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.5.0 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -45,7 +45,7 @@ _**General Notes:**_
     sudo zypper install git java-1_8_0-openjdk java-1_8_0-openjdk-devel
     ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
   * With IBM SDK
     ```bash
     sudo apt-get install git
