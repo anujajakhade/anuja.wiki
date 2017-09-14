@@ -1,5 +1,9 @@
 # Building MongoDB Java Driver
 
+Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
+
+* Ubuntu 16.04, 16.10 & 17.04 have `2.12.4`
+
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.5.0 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -189,7 +193,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "r3.4.2"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "r3.5.0"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -216,14 +220,14 @@ public class test {
 #### 2.3) Compile and run the test program
 
 ```bash
-javac -cp /<source_root>/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.4.2.jar test.java
-java -cp /<source_root>/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.4.2.jar:. test
+javac -cp /<source_root>/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.5.0.jar test.java
+java -cp /<source_root>/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.5.0.jar:. test
 ```
 
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```bash
-{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "r3.4.2" } }
+{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "r3.5.0" } }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dc" }, "line" : 0 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dd" }, "line" : 1 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7de" }, "line" : 2 }
