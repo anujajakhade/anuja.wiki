@@ -79,7 +79,7 @@ git checkout r3.5.0
 ./gradlew assemble
 ```
 
-_**Note:** If build fails with the `error - Argument for -header contains JavaScript`, then apply the following changes to `build.gradle` and rebuild._
+_**Note:** If build fails with an `error - Argument for -header contains JavaScript`, then apply the following changes to `build.gradle` and rebuild._
 ```diff
 --- a/build.gradle
 +++ b/build.gradle
@@ -97,17 +97,22 @@ _**Note:** If build fails with the `error - Argument for -header contains JavaSc
 ```bash
 ./gradlew check --continue
 ```
+_**Note:** Following failures are observed when built with IBM SDK:_
 
+* `com.mongodb.MongoClientOptionsSpecification` from driver:test module
+* `com.mongodb.connection.SslSettingsSpecification`from driver-core:test module
 
-_**Note:** With OpenJDK some of the test cases may fail randomly due to memory issue. In that case,make the following change in file `gradle.properties`._
+The above failures are also observed on Intel x86 and can be ignored.
+
+_**Note:** With OpenJDK some of the test cases may fail intermittently due to memory issue. To resolve the issue, make the following change in file `gradle.properties`._
 
 ```diff
 @@ -15,3 +15,4 @@
   org.gradle.daemon=true
-+org.gradle.jvmargs=-Xmx10g
++ org.gradle.jvmargs=-Xmx10g
 
 ``` 
-_**Note:** With OpenJDK some of the test cases may fail from `com.mongodb.connection.InternalStreamConnectionSpecification` module due to timeout issue. In that case, make the following change in file `driver-core/src/test/unit/com/mongodb/connection/InternalStreamConnectionSpecification.groovy`._
+_**Note:** With OpenJDK some of the test cases may fail from `com.mongodb.connection.InternalStreamConnectionSpecification` module due to timeout issue. To resolve the failure do the following change in file `driver-core/src/test/unit/com/mongodb/connection/InternalStreamConnectionSpecification.groovy`._
 
 ```diff
 @@ -526,7 +526,7 @@ class InternalStreamConnectionSpecification extends Specification {
