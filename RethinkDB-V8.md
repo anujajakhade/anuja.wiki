@@ -38,6 +38,19 @@ cd /<source root>/
 git clone https://github.com/linux-on-ibm-z/rethinkdb.git --branch next-s390x
 cd rethinkdb/
 ```
+* Make the following change in `mk/support/pkg/protobuf.sh` (Only For RHEL 7.3 and SLES 12-SP2)
+
+```diff
+@@ -2,7 +2,7 @@
+ version=3.2.0
+
+ src_url=https://github.com/google/protobuf/archive/v$version.tar.gz
+-src_url_sha1=2d47c98c7f35d74d475ba0796d345a45c22030fd
++src_url_sha1=a875c6cbf2a40846284fc41c69eb729be070a347
+
+ pkg_install-include () {
+     in_dir "$src_dir/src" find . -name \*.h | while read -r file; do
+```
 
 * Make the following changes in `mk/support/pkg/jemalloc.sh` 
 ```diff
@@ -51,7 +64,7 @@ cd rethinkdb/
 
  pkg_install () {
 ```
-* Make the following changes in `/mk/support/pkg/v8.sh`
+* Make the following change in `/mk/support/pkg/v8.sh`
 ```diff
 @@ -62,9 +62,10 @@ pkg_install-include () {
          # for s390x we need to generate correct header files
