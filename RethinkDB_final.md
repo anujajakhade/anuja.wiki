@@ -15,7 +15,6 @@
   ```
   yum groupinstall -y 'Development Tools'
   yum install -y python openssl-devel libcurl-devel wget tar m4 git-core boost-static m4 gcc-c++ npm ncurses-devel which make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel
-
   ```
 
   * SLES 12 SP2
