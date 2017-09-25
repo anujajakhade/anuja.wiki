@@ -60,16 +60,16 @@ This step is not necessary on Ubuntu as the link is already created.
 
 #### 1.3) To install Go 1.9 for your private use
 
-In a directory of your choice, for example $HOME:
+In a directory of your choice:
    ```
 cd /<source_root>/
 wget https://storage.googleapis.com/golang/go1.9.linux-s390x.tar.gz
 tar -xzf go1.9.linux-s390x.tar.gz
    ```
-Add ``$HOME/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
+Add ``/<source_root>/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
 
    ```
-export PATH=$PATH:$HOME/go/bin
+export PATH=$PATH:/<source_root>/go/bin
    ```
 
 Redirect the ``GOROOT`` environment variable to ``/<source_root>/go`` from ``/usr/local/go`` by doing this:
