@@ -122,7 +122,7 @@ _**General Notes:**_
    ``` 
    or
    ```shell
-        xmlsec1: symbol lookup error: xmlsec1: undefined symbol: xmlSecGetDefaultCrypto
+    xmlsec1: symbol lookup error: xmlsec1: undefined symbol: xmlSecGetDefaultCrypto
    ```
   
 ### References:
