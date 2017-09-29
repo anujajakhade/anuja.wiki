@@ -90,7 +90,7 @@ _**General Notes:**_
      ./autogen.sh --with-libxml=/usr/local/lib/ --with-libxslt=/usr/local/lib/
    ```
       
-   RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10:
+   RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12-SP1, 12-SP2) and Ubuntu (16.04, 16.10, 17.04):
    ```  
      ./autogen.sh
    ```
