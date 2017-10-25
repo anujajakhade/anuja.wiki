@@ -1,19 +1,32 @@
-Team , we need to update docker to docker-ce on all RHEL machines. Steps below: 
 1. Backup the previous docker binaries (Incase something goes wrong)
-` cp -Rf /usr/local/bin/docker* /tmp/  && rm -rf /usr/bin/docker `
+
+   ``` cp -Rf /usr/local/bin/docker* /tmp/  && rm -rf /usr/bin/docker```
+  
 
 2. Copy the latest docker-ce binaries to /usr/local/bin
-` cd /scratch/ecos0041/docker-ce/docker-17.05.0-ce-rhel7.3-20170523 `
-` cp docker* /usr/local/bin `
+   ```
+   cd /scratch/ecos0041/docker-ce/docker-17.05.0-ce-rhel7.3-20170523
+   cp docker* /usr/local/bin
+   ```   
 
 3. Remove systemctl docker service files
-` rm -rf /usr/lib/systemd/system/docker*  && /etc/systemd/system/docker.service.d/ `
+   ```
+   rm -rf /usr/lib/systemd/system/docker*  && /etc/systemd/system/docker.service.d/ 
+   ```
+4. Update `/etc/sysconfig/docker`
 
-4. Create docker.service and docker.socket in /etc/systemd/system
-` cd /etc/systemd/system `
+   ``` 
+   DOCKER_OPTS=" -H tcp://0.0.0.0:2375 -G docker --storage-opt dm.basesize=100G -g /scratch/ecos0010/docker23Oct"
+   ```
+
+5. Create docker.service and docker.socket in /etc/systemd/system
+   ```
+   cd /etc/systemd/system 
+   ```
 
 *docker.service*
-```[Unit]
+```
+[Unit]
 Description=Docker Application Container Engine
 Documentation=http://docs.docker.com
 After=network.target docker.socket
@@ -25,7 +38,8 @@ Requires=docker.socket
 # for containers run by docker
 EnvironmentFile=/etc/sysconfig/docker
 PIDFile=/var/run/docker.pid
-ExecStart=/usr/local/bin/dockerd -H fd:// $DOCKER_OPTS
+ExecStart=/usr/local/bin/docker daemon -H fd:// -H tcp://0.0.0.0:2375 -G docker --storage-driver=devicemapper --storage-opt dm.basesize=150G -g /scratch/ecos0010/docker
+#ExecStart=/usr/local/bin/dockerd -H --storage-driver=devicemapper fd:// $DOCKER_OPTS
 MountFlags=slave
 LimitNOFILE=1048576
 LimitNPROC=1048576
@@ -37,8 +51,10 @@ Delegate=yes
 WantedBy=multi-user.target
 ```
 
+
 *docker.socket*
-```[Unit]
+```
+[Unit]
 Description=Docker Socket for the API
 PartOf=docker.service
 
@@ -53,8 +69,17 @@ WantedBy=sockets.target
 ```
 
 5. Reload configuration , enable docker.service and start the Service
-` systemctl daemon-reload && systemctl disable docker.service && systemctl enable docker.service `
-` systemctl start docker.service `
+
+   ```
+   systemctl daemon-reload && systemctl disable docker.service && systemctl enable docker.service
+   ```
+   
+   ```
+   systemctl start docker.service
+   ```
 
 Check status 
-` systemctl status docker.service ` (edited)
+
+  ```
+  systemctl status docker.service 
+  ```
