@@ -109,8 +109,8 @@ _**General Notes:**_
 #### 1.4) Copy libjffi-1.2.so to Logstash folder
 ```bash
     cd /<source_root>/
-    mkdir logstash-5.5.2/vendor/jruby/lib/jni/s390x-Linux
-    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.5.2/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
+    mkdir logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux
+    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
 ```
 ## Step 2: Run Logstash
 ```bash
