@@ -1,7 +1,6 @@
 # Building Logstash
-[Logstash](https://www.elastic.co/products/logstash) is written in Ruby and it has a build-in Jruby (running on JVM) that needs a native library jffi-1.2.so for s390x platform.
 
-The instructions provided below specify the steps to build Apache Logstash v5.6.1 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v5.6.1 on Linux on IBM Z for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
