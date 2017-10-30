@@ -26,12 +26,12 @@ _**General Notes:**_
 	With IBM SDK:
 
 	```
-	sudo yum install -y java-1.8.0-ibm-devel.s390x ant wget unzip make gcc unzip
+	sudo yum install -y java-1.8.0-ibm-devel.s390x ant wget unzip make gcc unzip tar
 	```  
 
 	With OpenJDK:  
 	```
-	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc
+	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc tar
 	```
 
  *	SLES 11 SP4  
