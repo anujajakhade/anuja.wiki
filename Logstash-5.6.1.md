@@ -48,7 +48,7 @@ _**General Notes:**_
 
 	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
- *	SLES (12 SP1, 12 SP2)
+ *	SLES (12 SP1, 12 SP2, 12 SP3)
 
 	With IBM SDK:
 
