@@ -79,7 +79,7 @@ _**General Notes**_
 cd /<source_root>/
 wget https://services.gradle.org/distributions/gradle-3.3-bin.zip
 unzip gradle-3.3-bin.zip
-export PATH=$PATH:$WORK_DIR/gradle-3.3/bin
+export PATH=$PATH:/<source_root>/gradle-3.3/bin
 ```
 
 #### 1.3) Set the environment variable 
