@@ -149,7 +149,17 @@ _**Note:** You may resolve some test case failures by increasing the timeout thr
 * gradle :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo
 	
 ```
-
+## Step 3: Starting Elastic Search Server
+```bash
+cd /<source_root>/elasticsearch
+sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-5.6.1-SNAPSHOT.tar.gz
+sudo mv /usr/share/elasticsearch-5.6.1-SNAPSHOT /usr/share/elasticsearch
+sudo cp $WORK_DIR/jna/build/jna.jar /usr/share/elasticsearch/lib/jna-4.4.0-1.jar
+sudo /usr/sbin/groupadd test
+sudo chown test:test -R /usr/share/elasticsearch
+/usr/share/elasticsearch/bin/elasticsearch --version 
+/usr/share/elasticsearch/bin/elasticsearch 
+```
 
 _**Note:**  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service._
 
