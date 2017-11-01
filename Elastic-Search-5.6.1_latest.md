@@ -117,6 +117,8 @@ cd jna
 git checkout 4.4.0
 ant
 ```
+
+_**Note:** With AdoptOpenJDK some test cases failures are observed for jna, those test cases are passing on master and hence can be ignored._
 	
 #### 2.2) Replace the jar files
 ```bash
@@ -138,9 +140,8 @@ gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local
 ```
 _**Note:** `:modules:lang-painless:test ` test case fails when built with OpenJDK, same failure is observed on Intel x86 and can be ignored._
 	
-_**Note:** If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
+_**Note:** If some test case fails with stack overflow error for OpenJDK, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
 
-	
 _**Note:** You may resolve some test case failures by increasing the timeout through command promt as follows:_
 ```bash
 
@@ -149,6 +150,7 @@ _**Note:** You may resolve some test case failures by increasing the timeout thr
 * gradle :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo
 	
 ```
+
 ## Step 3: Starting Elastic Search Server
 ```bash
 cd /<source_root>/elasticsearch
