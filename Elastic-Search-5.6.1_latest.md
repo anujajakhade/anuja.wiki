@@ -122,7 +122,7 @@ ant
 ```bash
 cd $HOME/.gradle/caches/modules-2/files-2.1/org.elasticsearch/jna/4.4.0-1/c9dfcec6f07ee4b1d7a6c09a7eaa9dd4fb6d2c79/ 
 mv jna-4.4.0-1.jar oldjna-4.4.0-1.jar.old 
-cp $WORK_DIR/jna/build/jna.jar jna-4.4.0-1.jar
+cp /<source_root>/jna/build/jna.jar jna-4.4.0-1.jar
 ```
 	
 #### 2.3) Run Network test cases
@@ -154,7 +154,7 @@ _**Note:** You may resolve some test case failures by increasing the timeout thr
 cd /<source_root>/elasticsearch
 sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-5.6.1-SNAPSHOT.tar.gz
 sudo mv /usr/share/elasticsearch-5.6.1-SNAPSHOT /usr/share/elasticsearch
-sudo cp $WORK_DIR/jna/build/jna.jar /usr/share/elasticsearch/lib/jna-4.4.0-1.jar
+sudo cp /<source_root>/jna/build/jna.jar /usr/share/elasticsearch/lib/jna-4.4.0-1.jar
 sudo /usr/sbin/groupadd [username]                                # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch --version 
