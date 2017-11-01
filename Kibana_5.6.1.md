@@ -25,14 +25,11 @@ _**General Notes:**_
   sudo yum install wget tar java-1.8.0-ibm-devel  make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make awk
   ```
   
-  * With Adopt OpenJDK
-
-    Install Adopt JDK
-    ```
-    cd /<source_root>/
-    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
     
     ```shell
     sudo yum install wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
@@ -50,14 +47,11 @@ _**General Notes:**_
     sudo yum install wget tar java-1.8.0-openjdk.s390x  java-1.8.0-openjdk-devel.s390x
     ```
 	
-  * With Adopt OpenJDK
-
-     Install Adopt JDK
-    ```
-    cd /<source_root>/
-    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
     ```shell
     sudo yum install -y wget tar 
@@ -70,23 +64,21 @@ _**General Notes:**_
    
     Install IBM Java 8
 
-  Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
   
-  ```shell
-  sudo zypper install awk wget tar 
-  ```
+    ```shell
+    sudo zypper install awk wget tar 
+    ```
   
-  * With Adopt OpenJDK
-    Install Adopt JDK
-  ```
-   cd /<source_root>/
-   wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-   tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-  ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
-  ```shell
-  sudo zypper install awk wget tar 
-  ```
+    ```shell
+    sudo zypper install awk wget tar 
+    ```
 
 * SLES 12
 
@@ -99,14 +91,11 @@ _**General Notes:**_
     sudo zypper install awk wget tar 
     ```
 		
-  * With Adopt OpenJDK 
-   
-    Install Adopt JDK
-     ```
-     cd /<source_root>/
-     wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-     ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
     
     ```shell
     sudo zypper install awk wget tar 
@@ -124,14 +113,11 @@ _**General Notes:**_
     sudo zypper install wget tar java-1_8_0-openjdk java-1_8_0-openjdk-devel
     ```	
 	
-  * With Adopt OpenJDK 
-     
-    Install Adopt JDK
-    ```
-    cd /<source_root>/
-    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   
     ```shell
     sudo zypper install wget tar 
@@ -154,15 +140,12 @@ _**General Notes:**_
     sudo apt-get update
     sudo apt-get install wget tar openjdk-8-jdk
     ```
-  * With Adopt OpenJDK
-
-    Install Adopt JDK
-    
-    ```
-    cd /<source_root>/
-    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-     ```
+  * With AdoptOpenJDK 9
+  
+    Install AdoptOpenJDK 9
+  
+    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  
      ```shell
      sudo apt-get update
      sudo apt-get install wget tar 
