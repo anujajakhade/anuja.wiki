@@ -89,9 +89,9 @@ export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 export JAVA_HOME=/<path to java>/       
 export PATH=$JAVA_HOME/bin:$PATH
-export _JAVA_OPTIONS="-Xmx10g"                     #Only for OpenJDK 8
-export ANT_HOME=/usr/share/ant/                    #Only for SLES(12 SP1, 12 SP2, 12 SP3)
-export PATH="$ANT_HOME/bin:$PATH"                  #Only for SLES(12 SP1, 12 SP2, 12 SP3) 
+export _JAVA_OPTIONS="-Xmx10g"                     # Only for OpenJDK 8
+export ANT_HOME=/usr/share/ant/                    # With Adopt OpenJDK for RHEL, SLES, With OpenJDK for SLES
+export PATH=$ANT_HOME/bin:$PATH                    # With Adopt OpenJDK for RHEL, SLES, With OpenJDK for SLES 
 ```
 	
 #### 1.4) Download Elasticsearch source code
