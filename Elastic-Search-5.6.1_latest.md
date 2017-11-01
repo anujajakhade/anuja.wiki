@@ -155,8 +155,8 @@ cd /<source_root>/elasticsearch
 sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-5.6.1-SNAPSHOT.tar.gz
 sudo mv /usr/share/elasticsearch-5.6.1-SNAPSHOT /usr/share/elasticsearch
 sudo cp $WORK_DIR/jna/build/jna.jar /usr/share/elasticsearch/lib/jna-4.4.0-1.jar
-sudo /usr/sbin/groupadd test
-sudo chown test:test -R /usr/share/elasticsearch
+sudo /usr/sbin/groupadd [username]
+sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch --version 
 /usr/share/elasticsearch/bin/elasticsearch 
 ```
