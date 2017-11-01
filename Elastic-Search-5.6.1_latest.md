@@ -27,13 +27,13 @@ _**General Notes**_
   
   * With AdoptOpenJDK 9
   
-  Install AdoptOpenJDK 9
-  
-  Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
-  
   ```bash
   sudo yum install tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch  hostname
   ```
+  
+  Download and Install AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  
+ 
   
 * SLES (12 SP1, 12 SP2, 12 SP3 )
 
@@ -45,13 +45,12 @@ _**General Notes**_
   
   * With AdoptOpenJDK 9
   
-  Install AdoptOpenJDK 9
-  
-  Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
-  
   ```bash
   sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
+  
+  Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+ 
 
 * Ubuntu (16.04, 17.04)
 
@@ -63,16 +62,13 @@ _**General Notes**_
   ```
 
   * With AdoptOpenJDK 9
-  
-  Install AdoptOpenJDK 9
-  
-  Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
-  
+   
   ```bash  
   sudo apt-get update
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
-  
+  Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+
   
 #### 1.2) Download Gradle 3.3 and add to the path
 ```bash
@@ -108,8 +104,7 @@ cd /<source_root>/elasticsearch
 gradle assemble
 ```
 
-## Step 2: Testing(Optional)
-#### 2.1) Build JNA
+#### 1.6) Build JNA
 ```bash
 cd /<source_root>/
 git clone https://github.com/java-native-access/jna.git
@@ -120,20 +115,22 @@ ant
 
 _**Note:** With AdoptOpenJDK some test cases failures are observed for jna, those test cases are passing on master and hence can be ignored._
 	
-#### 2.2) Replace the jar files
+#### 1.7) Replace the jar files
 ```bash
 cd $HOME/.gradle/caches/modules-2/files-2.1/org.elasticsearch/jna/4.4.0-1/c9dfcec6f07ee4b1d7a6c09a7eaa9dd4fb6d2c79/ 
 mv jna-4.4.0-1.jar oldjna-4.4.0-1.jar.old 
 cp /<source_root>/jna/build/jna.jar jna-4.4.0-1.jar
 ```
+
+## Step 2: Testing(Optional)
 	
-#### 2.3) Run Network test cases
+#### 2.1) Run Network test cases
 ```bash
 cd /<source_root>/elasticsearch
 gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=network 
 ```	
 	
-#### 2.4) Run Local test cases
+#### 2.2) Run Local test cases
 ```bash
 cd /<source_root>/elasticsearch
 gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local 
@@ -152,6 +149,7 @@ _**Note:** You may resolve some test case failures by increasing the timeout thr
 ```
 
 ## Step 3: Starting Elastic Search Server
+
 ```bash
 cd /<source_root>/elasticsearch
 sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-5.6.1-SNAPSHOT.tar.gz
