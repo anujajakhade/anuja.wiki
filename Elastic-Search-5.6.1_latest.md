@@ -50,7 +50,7 @@ _**General Notes**_
   Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   
   ```bash
-  sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
+  sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
 
 * Ubuntu (16.04, 17.04)
