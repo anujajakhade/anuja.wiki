@@ -22,7 +22,7 @@ _**General Notes:**_
 
   * With IBM SDK
   ```shell
-  sudo yum install wget tar java-1.8.0-ibm-devel  make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
+  sudo yum install wget tar java-1.8.0-ibm-devel  make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make awk
   ```
   
   * With Adopt OpenJDK
@@ -96,7 +96,7 @@ _**General Notes:**_
 
     Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
     ```shell
-    sudo zypper install wget tar 
+    sudo zypper install awk wget tar 
     ```
 		
   * With Adopt OpenJDK 
@@ -109,7 +109,7 @@ _**General Notes:**_
      ```
     
     ```shell
-    sudo zypper install wget tar 
+    sudo zypper install awk wget tar 
     ```
 
 * SLES (12 SP1, 12 SP2)	
@@ -146,7 +146,7 @@ _**General Notes:**_
 
     ```shell
     sudo apt-get update
-    sudo apt-get install wget tar 
+    sudo apt-get install awk wget tar 
     ```	 
 
   * With OpenJDK	
