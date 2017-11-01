@@ -10,7 +10,7 @@ _**General Notes:**_
 
 ## Dependencies:
    - IBM SDK for Node.js 
-   - Elasticsearch (5.4.0 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
+   - Elasticsearch (5.6.1 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
    - Java 
 
 
@@ -27,15 +27,16 @@ _**General Notes:**_
   
   * With Adopt OpenJDK
 
-  Install Adopt JDK
-  ```
-   cd /<source_root>/
-   wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-   tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-  ```
-  ```shell
-  sudo yum install wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
-  ```
+    Install Adopt JDK
+    ```
+    cd /<source_root>/
+    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+    ```
+    
+    ```shell
+    sudo yum install wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
+    ```
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 
@@ -59,17 +60,18 @@ _**General Notes:**_
     ```
 
     ```shell
-    sudo yum install wget tar 
+    sudo yum install -y wget tar 
     ```
     
 
 * SLES 11 SP4
 
-	 Install IBM Java 8
-
-    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
-  
   * With IBM SDK 
+   
+    Install IBM Java 8
+
+  Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+  
   ```shell
   sudo zypper install awk wget tar 
   ```
@@ -89,18 +91,14 @@ _**General Notes:**_
 * SLES 12
 
   * With IBM SDK 
-  Install IBM Java 8
+  
+    Install IBM Java 8
 
     Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
     ```shell
     sudo zypper install wget tar 
     ```
-	
-  * With OpenJDK
-    ```shell
-    sudo zypper install wget tar java-1_7_0-openjdk-demo java-1_7_0-openjdk-devel
-    ```
-	
+		
   * With Adopt OpenJDK 
    
     Install Adopt JDK
@@ -114,7 +112,8 @@ _**General Notes:**_
     sudo zypper install wget tar 
     ```
 
-* SLES (12 SP1, 12 SP2)		
+* SLES (12 SP1, 12 SP2)	
+	
   * With IBM SDK 
     ```shell
     sudo zypper install wget tar java-1_8_0-ibm java-1_8_0-ibm-devel
@@ -126,13 +125,13 @@ _**General Notes:**_
     ```	
 	
   * With Adopt OpenJDK 
-    
-   Install Adopt JDK
-   ```
-   cd /<source_root>/
-   wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-   tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-   ```
+     
+    Install Adopt JDK
+    ```
+    cd /<source_root>/
+    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+    ```
   
     ```shell
     sudo zypper install wget tar 
@@ -157,16 +156,17 @@ _**General Notes:**_
     ```
   * With Adopt OpenJDK
 
-   Install Adopt JDK
+    Install Adopt JDK
+    
     ```
-   cd /<source_root>/
-   wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-   tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
-    ```
-    ```shell
-    sudo apt-get update
-    sudo apt-get install wget tar 
-    ```	 
+    cd /<source_root>/
+    wget https://github.com/AdoptOpenJDK/openjdk9-releases/releases/download/jdk-9%2B181/OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+    tar -xvzf OpenJDK9_s390x_Linux_jdk-9.181.tar.gz
+     ```
+     ```shell
+     sudo apt-get update
+     sudo apt-get install wget tar 
+     ```	 
     
 #### 2. Build GCC 6.1.0 (RHEL 6.9 only)
 ```bash
