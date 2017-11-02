@@ -31,7 +31,7 @@ _**General Notes**_
   sudo yum install tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch  hostname
   ```
   
-  Download and Install AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  Download and Install AdoptOpenJDK 9 binary from [AdoptOpenJDK](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   
  
   
@@ -49,7 +49,7 @@ _**General Notes**_
   sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
   
-  Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  Download and Install AdoptOpenJDK 9 binary from [AdoptOpenJDK](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
  
 
 * Ubuntu (16.04, 17.04)
@@ -67,7 +67,7 @@ _**General Notes**_
   sudo apt-get update
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
-  Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  Download and Install AdoptOpenJDK 9 binary from [AdoptOpenJDK](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
   
 #### 1.2) Download Gradle 3.3 and add to the path
@@ -160,6 +160,8 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch --version 
 /usr/share/elasticsearch/bin/elasticsearch 
 ```
+
+_**Note:**  Elastic Search needs to be run by a non-root user which has standard permission rights, hence we have changed the owner in the above step_
 
 _**Note:**  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service._
 
