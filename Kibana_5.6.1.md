@@ -31,7 +31,7 @@ _**General Notes:**_
     sudo yum install wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
   ```
   
-  Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+  Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
     
 
 
@@ -53,7 +53,7 @@ _**General Notes:**_
     sudo yum install -y wget tar 
     ```
     
-    Download and Install AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+    Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
 
 * SLES 11 SP4
@@ -64,14 +64,14 @@ _**General Notes:**_
     sudo zypper install awk wget tar 
     ```
    
-    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
   
   * With AdoptOpenJDK 9
   
     ```shell
     sudo zypper install awk wget tar 
     ```
-    Download AdoptOpenJDK 9 binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+    Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
 * SLES 12
 
@@ -81,7 +81,7 @@ _**General Notes:**_
     sudo zypper install awk wget tar 
     ```
   
-    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
     
 		
   * With AdoptOpenJDK 9
@@ -90,10 +90,10 @@ _**General Notes:**_
     sudo zypper install awk wget tar 
     ```
     
-    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+    Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
     
 
-* SLES (12 SP1, 12 SP2)	
+* SLES (12 SP1, 12 SP2, 12 SP3)	
 	
   * With IBM SDK 
     
@@ -112,10 +112,10 @@ _**General Notes:**_
     sudo zypper install wget tar 
     ```
  
-    Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+    Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   
     
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.04)
   * With IBM SDK
     
     ```shell
@@ -123,7 +123,7 @@ _**General Notes:**_
     sudo apt-get install awk wget tar 
     ```
     
-    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 	 
 
   * With OpenJDK	
@@ -139,7 +139,7 @@ _**General Notes:**_
      sudo apt-get update
      sudo apt-get install wget tar 
     ```
-   Download AdoptOpenJDK 9binary from [Adopt JDK 9](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+   Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   	 
     
 #### 2. Build GCC 6.1.0 (RHEL 6.9 only)
