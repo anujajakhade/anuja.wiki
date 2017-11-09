@@ -78,6 +78,11 @@ WantedBy=sockets.target
    systemctl start docker.service
    ```
 
+   Create docker group
+
+   ```
+  groupadd docker 
+  ```
 Check status 
 
   ```
