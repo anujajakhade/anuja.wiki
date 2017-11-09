@@ -81,8 +81,8 @@ WantedBy=sockets.target
    Create docker group
 
    ```
-  groupadd docker 
-  ```
+   groupadd docker 
+   ```
 Check status 
 
   ```
