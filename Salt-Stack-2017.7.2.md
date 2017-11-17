@@ -7,7 +7,7 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 
 The instructions provided below specify the steps to build SaltStack v2017.7.2 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04)
 
 _**General notes:**_ 
@@ -96,12 +96,23 @@ _**General notes:**_
 
 
 * Install required packages using pip  
-   
+  
+  * RHEL 6.9 
+   ```
+  sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado
+   ```  
+
   * RHEL (7.1, 7.2, 7.3, 7.4)
    ```
   sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado
    ```
+  * SLES 11 SP4
 
+  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+   ```
+   sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado 
+
+   ```
   * Ubuntu (16.04, 17.04)
    ```bash
     sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
