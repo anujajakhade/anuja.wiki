@@ -62,7 +62,7 @@ _**General notes:**_
 	``` 
     curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
     sudo /usr/local/bin/python2.7 /tmp/get-pip.py
-    sudo ln -s /usr/local/bin/pip /usr/bin/pip
+    sudo ln -s /usr/local/bin/pip /usr/bin/pip       (Only for RHEL 6.9)
 	```` 	
 
 
@@ -127,8 +127,7 @@ sudo salt-key -c ./etc/salt -L
 sudo salt-key -c ./etc/salt -A 
 sudo salt -c ./etc/salt '*' test.ping  
 ```
-
-### Step 4: Unit and integration tests (optional)
+ _**Note:** Make sure that you have proper python path added in the PATH variable._
 
 
 * SLES 11 SP4
