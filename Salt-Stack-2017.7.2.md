@@ -67,11 +67,17 @@ _**General notes:**_
 
 
 * Install required packages using pip  
-  * Ubuntu
+   
+  * RHEL (7.1, 7.2, 7.3, 7.4)
+   ```
+  sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado
+   ```
+
+  * Ubuntu (16.04, 17.04)
    ```bash
     sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
    ```
-
+ 
 ### Step 2: Clone the repository and install SaltStack 
 ```bash
 cd /<source_root>/
