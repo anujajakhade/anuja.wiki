@@ -60,9 +60,9 @@ _**General notes:**_
 	
 	* Install pip
 	``` 
-	wget https://bootstrap.pypa.io/get-pip.py
-	sudo python get-pip.py
-	rm get-pip.py
+    curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
+    sudo /usr/local/bin/python2.7 /tmp/get-pip.py
+    sudo ln -s /usr/local/bin/pip /usr/bin/pip
 	```` 	
 
 
