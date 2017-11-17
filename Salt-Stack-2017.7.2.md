@@ -120,9 +120,10 @@ git clone https://github.com/saltstack/salt
 cd salt        
 git checkout v2017.7.2
 sudo pip install -e .
-sudo env python ./setup.py install
+sudo python ./setup.py install
 ```  
-_**Note:** Make sure that you have proper python installation directory added in the PATH variable._
+_**Note:** Make sure that you have proper python installation directory added in the PATH variable.You may also sudo env PATH=$PATH <command> if proper python is not getting selected_
+
 
 ### Step 3: Configure SaltStack to run self-contained version 
 ```bash
@@ -164,7 +165,7 @@ sudo salt-key -c ./etc/salt -A
 sudo salt -c ./etc/salt '*' test.ping  
 ```
 
-### Step 2: Test SaltStack
+### Step 4: Test SaltStack
   ```bash
   cd /<source_root>/salt
   sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
