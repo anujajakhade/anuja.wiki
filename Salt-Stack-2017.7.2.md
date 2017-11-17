@@ -101,7 +101,12 @@ _**General notes:**_
    ```
   sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado
    ```
+
   * SLES 11 SP4
+  ```
+  sudo pip install 'cryptography==1.4'
+  sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+  ```
 
   * Ubuntu (16.04, 17.04)
    ```bash
@@ -117,6 +122,7 @@ git checkout v2017.7.2
 sudo pip install -e .
 sudo env python ./setup.py install
 ```  
+_**Note:** Make sure that you have proper python installation directory added in the PATH variable._
 
 ### Step 3: Configure SaltStack to run self-contained version 
 ```bash
@@ -157,28 +163,13 @@ sudo salt-key -c ./etc/salt -L
 sudo salt-key -c ./etc/salt -A 
 sudo salt -c ./etc/salt '*' test.ping  
 ```
- _**Note:** Make sure that you have proper python path added in the PATH variable._
 
-* Test SaltStack
+### Step 2: Test SaltStack
   ```bash
   cd /<source_root>/salt
   sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
   sudo pip install -r requirements/dev_python27.txt        #(Only for RHEL 6.9 and SLES 11 SP4 with Python 2.7.x)
   sudo -E ./setup.py test
-  ```
-
-* Edit `/<source_root>/salt/tests/integration/__init__.py` file and run test again if minion test failed on RHEL 6.9 and SLES 11 SP4  
-  ```diff
-  @@ -618,7 +618,8 @@
-                               pass
-                   del sock
-               elif isinstance(port, str):
-  -                    joined = self.run_run('manage.joined', config_dir=self.config_dir)
-  +                    #joined = self.run_run('manage.joined', config_dir=self.config_dir)
-  +                    joined = self.run_run('manage.joined')
-                   joined = [x.lstrip('- ') for x in joined]
-                   if port in joined:
-                       check_ports.remove(port)
   ```
 
   _**Note:** Test failures seen in the following modules can be ignored as those are not related to IBM z Systems: Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test._
