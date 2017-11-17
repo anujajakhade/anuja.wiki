@@ -32,6 +32,35 @@ _**General notes:**_
   ```bash
   sudo zypper install -y ncurses patch zlib zlib-devel git awk tar bzip2 unzip openssl-devel make automake autoconf libtool net-tools wget libxslt-devel gcc libffi-devel  gcc-c++ libbz2-devel xz
   ```
+   *  Build OpenSSL
+       ```bash	
+		cd /source_root/
+		git clone https://github.com/openssl/openssl.git
+		cd openssl
+		git checkout OpenSSL_1_0_2l	 
+		./config --prefix=/usr --openssldir=/usr/local/openssl shared
+		make
+		sudo make install
+         ```
+    *  Build curl
+       ```bash	
+		cd /source_root/
+		git clone https://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
+		./configure --prefix=/usr/local --with-ssl --disable-shared
+		make && sudo make install
+		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+         ```
+    *  Generate ca-bundle.crt for curl
+       ```bash	
+		echo insecure >> $HOME/.curlrc
+		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		perl mk-ca-bundle.pl -k
+		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+		rm  $HOME/.curlrc
+         ```
   
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
@@ -128,48 +157,6 @@ sudo salt-key -c ./etc/salt -A
 sudo salt -c ./etc/salt '*' test.ping  
 ```
  _**Note:** Make sure that you have proper python path added in the PATH variable._
-
-
-* SLES 11 SP4
-			
-    *  Build OpenSSL
-       ```bash	
-		cd /source_root/
-		git clone https://github.com/openssl/openssl.git
-		cd openssl
-		git checkout OpenSSL_1_0_2l	 
-		./config --prefix=/usr --openssldir=/usr/local/openssl shared
-		make
-		sudo make install
-         ```
-    *  Build curl
-       ```bash	
-		cd /source_root/
-		git clone https://github.com/curl/curl.git
-		cd curl
-		git checkout curl-7_52_1
-		./buildconf 
-		./configure --prefix=/usr/local --with-ssl --disable-shared
-		make && sudo make install
-		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
-         ```
-    *  Generate ca-bundle.crt for curl
-       ```bash	
-		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-		perl mk-ca-bundle.pl -k
-		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
-		rm  $HOME/.curlrc
-         ```
-    *  Install pip
-       ```bash	
-		curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
-		sudo /usr/local/bin/python2.7 /tmp/get-pip.py
-         ```
-* RHEL 6.9 and SLES 11 SP4
-  * Install Python dependencies from step 1 (Install the dependencies) with newly installed Python 2.7 
-
-    _**Note:** Use pip install `--index-url=http://pypi.python.org/simple/ --trusted-host pypi.python.org <PackageName>` on SLES 11 SP4 to overcome SSL related issue._
 
 * Test SaltStack
   ```bash
