@@ -170,7 +170,7 @@ _**Note:** Make sure that you have proper python installation directory added in
   ```bash
   cd /<source_root>/salt
   sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
-  sudo pip install -r requirements/dev_python27.txt        #(Only for RHEL 6.9 and SLES 11 SP4 with Python 2.7.x)
+  sudo pip install -r requirements/dev_python27.txt       
   sudo -E ./setup.py test
   ```
 
