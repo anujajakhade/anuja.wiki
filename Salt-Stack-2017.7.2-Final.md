@@ -165,7 +165,8 @@ sudo salt-key -c ./etc/salt -L
 sudo salt-key -c ./etc/salt -A 
 sudo salt -c ./etc/salt '*' test.ping  
 ```
-_**Note:** Make sure that you have proper python installation directory added in the PATH variable.You may also `sudo env PATH=$PATH <command>` if proper python is not getting selected_
+_**Note:** Make sure that you have proper python installation directory added in the PATH variable. 
+You may also use `sudo env PATH=$PATH <command>` if proper python is not getting selected_
 
 ### Step 4: Test SaltStack
   ```bash
