@@ -52,6 +52,7 @@ _**General notes:**_
 		./configure --prefix=/usr/local --with-ssl --disable-shared
 		make && sudo make install
 		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+		export PATH=/usr/local/bin:$PATH
          ```
     *  Generate ca-bundle.crt for curl
        ```bash	
@@ -120,7 +121,7 @@ git clone https://github.com/saltstack/salt
 cd salt        
 git checkout v2017.7.2
 sudo pip install -e .
-sudo python ./setup.py install     (Only for RHEL 6.9) 
+sudo python ./setup.py install   (Only for RHEL 6.9) 
 ```  
 _**Note:** Make sure that you have proper python installation directory added in the PATH variable.You may also `sudo env PATH=$PATH <command>` if proper python is not getting selected_
 
