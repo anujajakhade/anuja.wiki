@@ -107,8 +107,7 @@ _**General Notes:**_
 _**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit the `build.gradle` file as below_
 
 ```diff
-+++ b/build.gradle
-@@ -233,10 +233,10 @@ subprojects { subProject ->
+@@ -251,10 +251,10 @@ subprojects { subProject ->
  		task.jvmArgs += [
  				'-XX:+HeapDumpOnOutOfMemoryError',
  				"-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
