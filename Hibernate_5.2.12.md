@@ -128,7 +128,7 @@ _**Note:** Following faliures are observed in hibernate-core module when built w
   * testSetLockModeDifferentFromNONELogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue and testSetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from CriteriaLockingTest module
   * testQuerySetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from LockNoneWarmingTest module
   * testMessageException from PostgreSQL81DialectTestCase module
-  * 43 test cases due to `mockito` exceptions.
+  * Test cases due to `mockito` exceptions.
   
 The above failures are also observed on Intel x86 and can be ignored.
 
