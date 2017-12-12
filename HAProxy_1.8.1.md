@@ -83,25 +83,27 @@ _**Note:** To install Node.js, click [here](https://developer.ibm.com/node/sdk/)
 
 _**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ship older versions of GCC, so it is necessary to build and install a newer GCC._
 
-#Install GCC 4.8.2 (For RHEL 6.9)
-```bash 
-cd /<source_root>/
-sudo yum install -y subversion gcc-c++ binutils-devel bzip2
-wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-tar xvf gcc-4.8.2.tar.bz2
-cd gcc-4.8.2
-./contrib/download_prerequisites
-mkdir /<source_root>/gccbuild
-cd /<source_root>/gccbuild
-../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-make all
-sudo make install
-export PATH=/opt/gcc/bin:$PATH
-export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
-sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
-sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
-gcc --version
-```
+* Install GCC 4.8.2 (For RHEL 6.9)
+ ```bash 
+ cd /<source_root>/
+ sudo yum install -y subversion gcc-c++ binutils-devel bzip2
+ wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+ tar xvf gcc-4.8.2.tar.bz2
+ cd gcc-4.8.2
+ ./contrib/download_prerequisites
+ mkdir /<source_root>/gccbuild
+ cd /<source_root>/gccbuild
+ ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-
+ __cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-
+ multilib
+ make all
+ sudo make install
+ export PATH=/opt/gcc/bin:$PATH
+ export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
+ sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
+ sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
+ gcc --version
+ ```
 
 #### 2.2) Create a file `haproxy.config` to serve as the configuration file for the test in the  `/<source_root>/` directory
 
