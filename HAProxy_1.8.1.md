@@ -23,18 +23,18 @@ _**General Notes:**_
 #### 1.1) Install the build dependencies
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
   ```bash
-  sudo yum install wget tar make gcc
+  sudo yum install wget tar make gcc unzip
   ```
 
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
-  sudo zypper install wget tar make gcc
+  sudo zypper install wget tar make gcc unzip
   ```
 
 * Ubuntu (16.04, 17.04, 17.10)
   ```bash
   sudo apt-get update
-  sudo apt-get install wget tar make gcc
+  sudo apt-get install wget tar make gcc unzip
   ```
   
 #### 1.2) Download and unpack the required HAProxy source package
