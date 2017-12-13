@@ -28,7 +28,7 @@ _**General Notes:**_
 
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
-  sudo zypper install wget tar make gcc unzip
+  sudo zypper install -y tar make gcc curl wget unzip awk
   ```
 
 * Ubuntu (16.04, 17.04, 17.10)
