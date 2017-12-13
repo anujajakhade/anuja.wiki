@@ -1,8 +1,8 @@
 # Building Apache Camel
 
 The instructions provided below specify the steps to build Apache Camel version 2.20.1 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*	SLES (11 SP4, 12 SP1, 12 SP2, 12 SP3)
+*	RHEL (7.1, 7.2, 7.3, 7.4)
+*	SLES (12 SP1, 12 SP2, 12 SP3)
 *	Ubuntu (16.04, 17.04, 17.10)
 
 ### **_General Notes:_**
@@ -14,13 +14,6 @@ The instructions provided below specify the steps to build Apache Camel version 
 ## Step 1: Building and Installing Apache Camel
 
 #### 1.1) Install the Dependencies
-
-* RHEL (6.9)
-  
-  * With IBM SDK:
-    ```
-    sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel tar wget 
-    ```
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
   
@@ -34,7 +27,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     sudo yum install java-1.8.0-openjdk-devel.s390x tar wget 
     ```
 
-* SLES (11 SP4, 12) 
+* SLES 12
    
   * With IBM SDK:
     ```
@@ -85,7 +78,7 @@ The instructions provided below specify the steps to build Apache Camel version 
   ```bash
   cd /<source_root>/
   export MAVEN_OPTS="-Xms1024m"        #Only for Open JDK
-  export IBM_JAVA_OPTIONS="-Xmx1024m"  #Only for IBM SDK
+  export MAVEN_OPTS="-Xmx1024m"        #Only for IBM SDK
   ```
   
 #### 1.5) Build and install Apache Camel 2.20.1
@@ -94,7 +87,6 @@ The instructions provided below specify the steps to build Apache Camel version 
   cd /<source_root>/
   wget https://github.com/apache/camel/archive/camel-2.20.1.tar.gz
   tar -xvzf camel-2.20.1.tar.gz
-  tar -xvzf camel-2.20.1             # For SLES 11 SP4 
   mv camel-camel-2.20.1 camel
   cd camel/apache-camel
   mvn clean install -fn
