@@ -34,6 +34,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     sudo zypper install tar wget 
     ```
  	Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+	
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
    
   * With IBM SDK:
@@ -53,6 +54,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     sudo apt-get install maven tar wget 
     ```
     Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+	
   * With Open JDK
     ```
     sudo apt-get update
@@ -67,18 +69,13 @@ The instructions provided below specify the steps to build Apache Camel version 
   export PATH=$M2_HOME/bin:$PATH
   ```
 
-#### 1.3) Set JAVA_HOME
+#### 1.3) Set environment variables
 
   ```
   export JAVA_HOME=<path to java>
-  export PATH=$JAVA_HOME/bin:$PATH
-  ```
-  
-#### 1.4) Set environment variables
-  ```bash
-  cd /<source_root>/
   export MAVEN_OPTS="-Xms1024m"        #Only for Open JDK
   export MAVEN_OPTS="-Xmx1024m"        #Only for IBM SDK
+  export PATH=$JAVA_HOME/bin:$PATH
   ```
   
 #### 1.5) Build and install Apache Camel 2.20.1
