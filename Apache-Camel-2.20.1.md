@@ -38,7 +38,7 @@ The instructions provided below specify the steps to build Apache Camel version 
    
   * With IBM SDK:
     ```
-    sudo yum install tar wget 
+    sudo zypper install tar wget 
     ```
  	Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 * SLES (12 SP1, 12 SP2, 12 SP3)
