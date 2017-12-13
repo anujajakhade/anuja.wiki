@@ -78,7 +78,7 @@ The instructions provided below specify the steps to build Apache Camel version 
   export PATH=$JAVA_HOME/bin:$PATH
   ```
   
-#### 1.5) Build and install Apache Camel 2.20.1
+#### 1.4) Build and install Apache Camel 2.20.1
 
   ```bash
   cd /<source_root>/
