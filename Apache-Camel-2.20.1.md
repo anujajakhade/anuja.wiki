@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Apache Camel version 2.20.1 on Linux on IBM Z for the following distributions:
 *	RHEL (7.1, 7.2, 7.3, 7.4)
-*	SLES (12 SP1, 12 SP2, 12 SP3)
+*	SLES (12, 12 SP1, 12 SP2, 12 SP3)
 *	Ubuntu (16.04, 17.04, 17.10)
 
 ### **_General Notes:_**
@@ -34,7 +34,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     sudo zypper install tar wget 
     ```
  	Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
    
   * With IBM SDK:
     ```
