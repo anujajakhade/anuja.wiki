@@ -34,7 +34,7 @@ _**General Notes:**_
 * Ubuntu (16.04, 17.04, 17.10)
   ```bash
   sudo apt-get update
-  sudo apt-get install wget tar make gcc unzip
+  sudo apt-get install wget tar make gcc 
   ```
   
 #### 1.2) Download and unpack the required HAProxy source package
@@ -81,7 +81,7 @@ serve('0.0.0.0', 9002);
 ```
 _**Note:** To install Node.js, click [here](https://developer.ibm.com/node/sdk/), for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
-_**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ship older versions of GCC, so it is necessary to build and install a newer GCC._
+_**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ships older versions of GCC, so it is necessary to build and install a newer GCC._
 
 * Install GCC 4.8.2 (For RHEL 6.9)
  ```bash 
