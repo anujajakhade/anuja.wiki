@@ -29,7 +29,7 @@ _**General Notes:**_
     sudo yum install git automake libtool make gcc-c++ wget tar
     ```
 	
-*   Rhel 6.9, 7.1, 7.2, 7.3, 7.4
+*   Rhel 7.1, 7.2, 7.3, 7.4
 
     ```shell
     sudo yum install git automake libtool make gcc-c++ 
