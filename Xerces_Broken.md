@@ -22,11 +22,17 @@ _**General Notes:**_
 ## Step 1: Building and installing Xerces-C
 
 ### 1.1) Install dependencies
+
+*   Rhel 6.9
+
+    ```shell
+    sudo yum install git automake libtool make gcc-c++ wget tar
+    ```
 	
 *   Rhel 6.9, 7.1, 7.2, 7.3, 7.4
 
     ```shell
-    sudo yum install git automake libtool make gcc-c++
+    sudo yum install git automake libtool make gcc-c++ 
     ```
 	
 *   Sles 11 SP4
