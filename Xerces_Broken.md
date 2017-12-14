@@ -38,7 +38,7 @@ _**General Notes:**_
 *   Sles 11 SP4
 	
     ```shell
-    sudo zypper install gcc-c++ make git wget m4
+    sudo zypper install gcc-c++ make git wget m4 tar awk
     ```
 	
 *   Sles 12, 12 SP1, 12 SP2
@@ -61,22 +61,10 @@ _**General Notes:**_
     ```	
     
    
-### 1.2) Dependency Builds: libtool, autoconf, and automake - For SLES11 SP4 only 
+### 1.2) Dependency Builds: libtool, autoconf, and automake 
 _**Note:** These Dependency Builds for later/latest versions must be carried out in the order given in this recipe._
 
-#### libtool 2.4.6
-	 
-   ```shell
-        cd /<source_root>/
-        wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
-        tar -xvf libtool-2.4.6.tar.gz
-        cd libtool-2.4.6
-        ./configure
-        make
-        sudo make install
-   ```
-	
-#### autoconf 2.69 
+#### autoconf 2.69 (RHEL 6.9 and SLES 11-SP4 )
 
    ```shell
         cd /<source_root>/
@@ -89,7 +77,19 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
         export PATH=/usr/local/bin/:$PATH
    ```
 
-#### automake 1.15.1 
+#### libtool 2.4.6 (SLES 11-SP4)
+	 
+   ```shell
+        cd /<source_root>/
+        wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
+        tar -xvf libtool-2.4.6.tar.gz
+        cd libtool-2.4.6
+        ./configure
+        make
+        sudo make install
+   ```
+
+#### automake 1.15.1 (SLES 11-SP4)
 
    ```shell
         cd /<source_root>/
