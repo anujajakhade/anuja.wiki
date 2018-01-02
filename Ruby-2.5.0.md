@@ -2,10 +2,10 @@
 
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL 6.9 has `1.8.7.p357`
+*    RHEL 6.9 has `1.8.7.374`
 *    RHEL (7.1, 7.2, 7.3, 7.4) has `2.0.0.648`
 *    SLES 12 has `2.1-1.6`
-*    SLES (12 SP1, 12 SP2, 12 SP3) has `2.1.2-12.3`  
+*    SLES (12 SP1, 12 SP2, 12 SP3) has `2.1.9p490`  
 *    SLES 11 SP4 has `1.8.7.p357`
 *    Ubuntu 16.04 has `	2.3.1-2`
 *    Ubuntu (17.04, 17.10) has `2.3.3`
@@ -29,7 +29,7 @@ _**General Notes:**_
 * RHEL 6.9
     
   ```sh
-  sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar bzip2 svn
+  sudo yum install bison openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar bzip2 svn subversion gcc-c++ binutils-devel
   ```
 
 
@@ -47,7 +47,7 @@ _**General Notes:**_
 * SLES 11 SP4 
 
   ```
-  sudo zypper install bison flex libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion
+  sudo zypper install bison libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion gcc-c++ binutils-devel 
   ```
 * Ubuntu (16.04, 17.04, 17.10)
 
@@ -55,27 +55,23 @@ _**General Notes:**_
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
   ``` 
 	
- ### 1.1. Install GCC 4.8.2 (For RHEL 6.9 and SLES11-SP4)
-
- ```bash
-
-  sudo yum install -y subversion gcc-c++ binutils-devel bzip2    # RHEL 6.9
-  sudo zypper install -y subversion gcc-c++ binutils-devel bzip2 # SLES 11-SP4
-  wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-  tar xvf gcc-4.8.2.tar.bz2
-  cd gcc-4.8.2
-  ./contrib/download_prerequisites
-  mkdir /<source_root>/gccbuild
-  cd /<source_root>/gccbuild
-  ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-  make all
-  sudo make install
-  export PATH=/opt/gcc/bin:$PATH
-  export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
-  sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
-  sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
-  gcc --version
- ```
+ * Install GCC 4.8.2 (For RHEL 6.9 and SLES11-SP4)
+   ```bash
+   wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+   tar xvf gcc-4.8.2.tar.bz2
+   cd gcc-4.8.2
+   ./contrib/download_prerequisites
+   mkdir /<source_root>/gccbuild
+   cd /<source_root>/gccbuild
+   ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable multilib
+   make all
+   sudo make install
+   export PATH=/opt/gcc/bin:$PATH
+   export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
+   sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
+   sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
+   gcc --version
+   ```
 
 	
 ### 2. Download Ruby 2.5.0 source code 
@@ -83,17 +79,17 @@ _**General Notes:**_
  ```sh
  cd /<source_root>/
  wget http://cache.ruby-lang.org/pub/ruby/2.5/ruby-2.5.0.tar.gz
- tar zxf ruby-2.4.3.tar.gz
- cd ruby-2.4.3
+ tar zxf ruby-2.5.0.tar.gz
+ cd ruby-2.5.0
  ```
 
-### 3. Configure and build Ruby 2.4.3
+### 3. Configure and build Ruby 2.5.0
  ```sh
  ./configure
  make
  ```
 
-### 4. Install Ruby 2.4.3
+### 4. Install Ruby 2.5.0
  ```sh
  sudo -E make install
  ```
@@ -106,7 +102,7 @@ _**General Notes:**_
    _**Note:** The tests should not report any failures_
 
 
-### 6. Verify Ruby 2.4.3
+### 6. Verify Ruby 2.5.0
  ```
  ruby -v
  gem env
