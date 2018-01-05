@@ -2,7 +2,7 @@
 
 Below versions of Doxygen are available in respective distributions at the time of this recipe creation:
 
-* RHEL(7.1, 7.2, 7.3, 7.4) have  `1.8.5` 
+* RHEL (7.1, 7.2, 7.3, 7.4) have  `1.8.5` 
 * RHEL 6.9 has  `1.6.1` 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3) have  `1.8.6-1.20` 
 * SLES 11 SP4 has  `1.5.6-1.19` 
