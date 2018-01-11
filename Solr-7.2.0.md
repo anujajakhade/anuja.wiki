@@ -160,7 +160,7 @@ _**General Notes:**_
   
    ```shell
    cd /<source_root>/solr-7.2.0/solr/bin
-   chmod a+x solr
+   sudo chmod a+x solr
    ./solr start
    ./solr create -c samp
    ```
