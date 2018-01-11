@@ -170,9 +170,7 @@ _**General Notes:**_
    The solr start command will start the solr server on port 8983. `./solr create -c samp` command would create the samp as
   
    ```
-   {"responseHeader":{
-   "status":0,
-   "QTime":720},"core":"samp"}
+   Created new core 'samp'
    ```
 
   _**Note:** If the solr create command fails due to any reason, please stop and start the solr server and then rerun the command._ 
