@@ -62,7 +62,7 @@ _**General Notes:**_
 	* With AdoptOpenJDK 9
 
         ```shell  
-        sudo yum install -y wget tar
+        sudo zypper install -y wget tar
         ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
 
