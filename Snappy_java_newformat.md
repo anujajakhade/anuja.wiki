@@ -36,9 +36,10 @@ _**General Notes:**_
 
   * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```
-  sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
+  sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools
   ```
- 
+  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+
   * Ubuntu (16.04, 17.10)
   ```    
   sudo apt-get update
