@@ -57,16 +57,10 @@ _**General Notes:**_
 
 #### 1.3) Set the JAVA_HOME environment variable
         
-   RHEL/SLES:
    ```
-    export JAVA_HOME=/etc/alternatives/java_sdk_ibm
-   ```   
- 
-   _**Note:** /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed._
-
-   Ubuntu 16.04:
-   ```
-   export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
+   export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL / SLES
+   export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
+   export PATH=$JAVA_HOME/bin:$PATH
    ```     
 
 #### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
