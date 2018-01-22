@@ -8,7 +8,7 @@ Below versions of Snappy-Java are available in respective distributions at the t
 *    Ubuntu 16.04 has `1.1.2.1-2`
 *    Ubuntu 17.10 has `1.1.4-1`
 
-The instructions provided below specify the steps to build HAProxy version 1.8.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Snappy Java 1.1.7 on Linux on IBM Z for following distributions:
 
  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
@@ -106,7 +106,7 @@ This command will also run some unit tests to ensure that the JAR file works.
         libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd0d9000)
         ```        
 
-   _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.6.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
+   _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.7.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
 
 ## Step 2: Testing 
 	
