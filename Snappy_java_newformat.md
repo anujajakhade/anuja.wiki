@@ -95,15 +95,15 @@ This command will also run some unit tests to ensure that the JAR file works.
    * Check dynamic library links as a results of above ldd command 
 
         ```bash
-        libm.so.6 => /lib64/libm.so.6 (0x000003fffd009000)
-        libc.so.6 => /lib64/libc.so.6 (0x000003fffce7b000)
-        /lib/ld64.so.1 (0x000002aa000b5000)
+        libm.so.6 => /lib64/libm.so.6 (0x000003fffcfbc000)
+        libc.so.6 => /lib64/libc.so.6 (0x000003fffce2d000)
+        /lib/ld64.so.1 (0x000002aa004a6000)
         ```
     * In case of RHEL 6.9 and SLES 11 SP4 another two libraries will be linked  
 
         ```bash
-        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x000003fffd4e6000)
-        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd231000)
+        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x000003fffd34c000)
+        libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd0d9000)
         ```        
 
    _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.6.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
