@@ -24,55 +24,55 @@ _**General Notes:**_
 
 #### 1.1) Install the prerequisites:
 
-    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-    ```
+   RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+   ```
     sudo yum install automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static java-1.7.1-ibm java-1.7.1-ibm-devel git wget tar make patch
-    ```
+   ```
 
-    SLES 11 SP4
-    ```
-    sudo zypper install automake  autoconf libtool pkg-config gcc-c++ java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x git-core wget tar make patch
-    ```
+   SLES 11 SP4
+   ```
+   sudo zypper install automake  autoconf libtool pkg-config gcc-c++ java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x git-core wget tar make patch
+   ```
 
-    SLES (12, 12 SP1, 12 SP2, 12 SP3)
-    ```
-    sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
-    ```
-
-    Ubuntu (16.04, 17.10)
-    ```    
-    sudo apt-get update
-    sudo apt-get install openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch
-    ```
+  SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  ```
+  sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
+  ```
+ 
+ Ubuntu (16.04, 17.10)
+ ```    
+ sudo apt-get update
+ sudo apt-get install openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch
+ ```
 
    _**Note:**_ On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [Adding RHEL Optional and Supplementary Repositories](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
-
-####1.2) Check out the Snappy-Java source code:
-    ```
+   
+#### 1.2) Check out the Snappy-Java source code:
+    
+   ```
     git clone https://github.com/xerial/snappy-java.git
     cd snappy-java
     git checkout 1.1.7
-    ```
+   ```
 
-####1.3) Set the JAVA_HOME environment variable
+#### 1.3) Set the JAVA_HOME environment variable
         
-    RHEL/SLES:
-    ```
+   RHEL/SLES:
+   ```
     export JAVA_HOME=/etc/alternatives/java_sdk_ibm
-    ```   
+   ```   
  
-    _**Note:** /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed._
+   _**Note:** /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed._
 
-    Ubuntu 16.04:
-    ```
-    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
-    ```     
+   Ubuntu 16.04:
+   ```
+   export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
+   ```     
 
-####1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
-    ```
-    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
-
-    ``` 
+#### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
+   ```
+   make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
+   ``` 
 
     _**Note:**_ In case of `make` command fails for any reason, first apply `make clean` and then restart `make`. Otherwise the build will try to continue with an incomplete source tree and it will keep failing. 
 This command will also run some unit tests to ensure that the JAR file works.     
@@ -100,7 +100,7 @@ This command will also run some unit tests to ensure that the JAR file works.
 
 ## Step 2: Testing 
 	
-####2.1) Example to test Snappy-Java 1.1.2.6 library:
+#### 2.1) Example to test Snappy-Java 1.1.2.6 library:
 
     Create Test.java in target folder, compile and run Test.java as shown below :
 
