@@ -42,7 +42,7 @@ _**General Notes:**_
  Ubuntu (16.04, 17.10)
  ```    
  sudo apt-get update
- sudo apt-get install openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch
+ sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
  ```
 
    _**Note:**_ On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [Adding RHEL Optional and Supplementary Repositories](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
