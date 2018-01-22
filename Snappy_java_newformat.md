@@ -74,7 +74,7 @@ This command will also run some unit tests to ensure that the JAR file works.
 
 #### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
    ```bash
-    ldd target/snappy-1.1.2-Linux-s390x/libsnappyjava.so
+    ldd target/snappy-1.1.7-Linux-s390x/libsnappyjava.so
    ```
    * Check dynamic library links as a results of above ldd command 
 
