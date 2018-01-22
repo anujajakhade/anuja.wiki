@@ -76,7 +76,8 @@ _**General Notes:**_
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
    export PATH=$JAVA_HOME/bin:$PATH
    ```     
-_**Note:**_ In some distributions JAVA_HOME is not recognized in the make command, in such case you will need to set additional parameter as `export JAVA_HOME=/<path where IBM Java SDK is installed>/`
+_**Note:**_ In some distributions JAVA_HOME is not recognized in the make command, in such case you will need to set additional parameter as `export JDK_HOME=/<path where IBM Java SDK is installed>/`
+
 #### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
    ```bash
    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
