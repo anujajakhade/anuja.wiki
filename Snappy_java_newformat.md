@@ -24,29 +24,29 @@ _**General Notes:**_
 
 #### 1.1) Install the prerequisites:
 
-   RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
    ```
    sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
    ```
 
-   SLES 11 SP4
+   * SLES 11 SP4
    ```
    sudo zypper install automake  autoconf libtool pkg-config gcc-c++ java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x git-core wget tar make patch
    ```
 
-  SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```
   sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
   ```
  
-  Ubuntu (16.04, 17.10)
+  * Ubuntu (16.04, 17.10)
   ```    
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
   ```
 
   * Install Cmake 3.1.0 (RHEL & SLES)
-  ```
+  ```bash
   cd /<source_root>/
   wget http://www.cmake.org/files/v3.1/cmake-3.1.0.tar.gz
   gzip -d cmake-3.1.0.tar.gz
