@@ -31,7 +31,7 @@ _**General Notes:**_
 
    * SLES 11 SP4
    ```
-   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools awk
+   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch curl net-tools awk
    ```
    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
