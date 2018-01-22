@@ -84,7 +84,7 @@ This command will also run some unit tests to ensure that the JAR file works.
 
 5. Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
     ```
-    ldd target/snappy-1.1.2-Linux-s390x/libsnappyjava.so
+    ldd target/snappy-1.1.7-Linux-s390x/libsnappyjava.so
     ```
     * Check dynamic library links as a results of above ldd command 
 
@@ -100,9 +100,9 @@ This command will also run some unit tests to ensure that the JAR file works.
         libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd231000)
         ```        
 
-    _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.6.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
+    _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.7.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
 
-6. Example to test Snappy-Java 1.1.2.6 library:
+6. Example to test Snappy-Java 1.1.7 library:
 
     Create Test.java in target folder, compile and run Test.java as shown below :
 
