@@ -77,7 +77,6 @@ _**General Notes:**_
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
    export PATH=$JAVA_HOME/bin:$PATH
    ```     
-_**Note:**_ In some distributions JAVA_HOME is not recognized in the make command, in such case you will need to set additional parameter as `export JDK_HOME=/<path where IBM Java SDK is installed>/`
 
 #### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
    ```bash
@@ -87,6 +86,9 @@ _**Note:**_ In some distributions JAVA_HOME is not recognized in the make comman
    _**Note:**_ In case of `make` command fails for any reason, first apply `make clean` and then restart `make`. Otherwise the build will try to continue with an incomplete source tree and it will keep failing. 
 This command will also run some unit tests to ensure that the JAR file works.     
 
+_**Note:**_ In some distributions youmay get a warning while running the make command as `Warning: Java version mismatch between PATH and JAVA_HOME/JDK_HOME, sbt will use the one in PATH
+  Either: fix your PATH, remove JAVA_HOME/JDK_HOME`,
+In such case you will need to set additional parameter using `export JDK_HOME=/<path where IBM Java SDK is installed>/`
 
 #### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
    ```bash
