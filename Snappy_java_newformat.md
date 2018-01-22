@@ -54,6 +54,7 @@ _**General Notes:**_
   cd cmake-3.1.0
   ./configure --prefix=/cmake-3.1.0/cmake
   make && sudo make install
+  export PATH=/<source_root>/cmake-3.1.0/bin:$PATH
   ```
  
    _**Note:**_ On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [Adding RHEL Optional and Supplementary Repositories](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
