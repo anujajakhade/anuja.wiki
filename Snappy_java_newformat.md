@@ -26,7 +26,7 @@ _**General Notes:**_
 
    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
    ```
-    sudo yum install automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static java-1.7.1-ibm java-1.7.1-ibm-devel git wget tar make patch
+   sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
    ```
 
    SLES 11 SP4
@@ -39,17 +39,29 @@ _**General Notes:**_
   sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
   ```
  
- Ubuntu (16.04, 17.10)
- ```    
- sudo apt-get update
- sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
- ```
+  Ubuntu (16.04, 17.10)
+  ```    
+  sudo apt-get update
+  sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
+  ```
 
+  * Install Cmake 3.1.0 (RHEL & SLES)
+  ```
+  cd /<source_root>/
+  wget http://www.cmake.org/files/v3.1/cmake-3.1.0.tar.gz
+  gzip -d cmake-3.1.0.tar.gz
+  tar xvf cmake-3.1.0.tar
+  cd cmake-3.1.0
+  ./configure --prefix=/cmake-3.1.0/cmake
+  make && sudo make install
+  ```
+ 
    _**Note:**_ On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [Adding RHEL Optional and Supplementary Repositories](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
    
 #### 1.2) Check out the Snappy-Java source code:
     
    ```bash
+    cd /<source_root>/ 
     git clone https://github.com/xerial/snappy-java.git
     cd snappy-java
     git checkout 1.1.7
