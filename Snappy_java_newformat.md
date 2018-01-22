@@ -74,15 +74,15 @@ _**General Notes:**_
    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
    ``` 
 
-    _**Note:**_ In case of `make` command fails for any reason, first apply `make clean` and then restart `make`. Otherwise the build will try to continue with an incomplete source tree and it will keep failing. 
+   _**Note:**_ In case of `make` command fails for any reason, first apply `make clean` and then restart `make`. Otherwise the build will try to continue with an incomplete source tree and it will keep failing. 
 This command will also run some unit tests to ensure that the JAR file works.     
 
 
-####1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
-    ```
+#### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
+   ```
     ldd target/snappy-1.1.2-Linux-s390x/libsnappyjava.so
-    ```
-    * Check dynamic library links as a results of above ldd command 
+   ```
+   * Check dynamic library links as a results of above ldd command 
 
         ```
         libm.so.6 => /lib64/libm.so.6 (0x000003fffd009000)
@@ -96,15 +96,15 @@ This command will also run some unit tests to ensure that the JAR file works.
         libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd231000)
         ```        
 
-    _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.6.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
+   _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.2.6.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
 
 ## Step 2: Testing 
 	
-#### 2.1) Example to test Snappy-Java 1.1.2.6 library:
+#### 2.1) Example to test Snappy-Java 1.1.7 library:
 
     Create Test.java in target folder, compile and run Test.java as shown below :
 
-     ```shell
+   ```bash
         import org.xerial.snappy.*;
         public class Test {
             public static void main(String[] args) {
@@ -121,13 +121,13 @@ This command will also run some unit tests to ensure that the JAR file works.
                 }
             }
         }
-    ```
+   ```
     Compile java example: `javac -cp ".:snappy-java-1.1.7.jar" Test.java`
 
     Run example: `java -cp ".:snappy-java-1.1.7.jar" Test`
 
-    Following ouput should be observed:
+   Following ouput should be observed:
 
-    ```Hello snappy-java! Snappy-java is a JNI-based wrapper of Snappy, a fast compresser/decompresser.```
+   ```Hello snappy-java! Snappy-java is a JNI-based wrapper of Snappy, a fast compresser/decompresser.```
     
     
