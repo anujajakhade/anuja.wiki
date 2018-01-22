@@ -38,7 +38,7 @@ _**General Notes:**_
   ```
   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools
   ```
-    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
   * Ubuntu (16.04, 17.10)
   ```    
