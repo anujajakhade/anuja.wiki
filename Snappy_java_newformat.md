@@ -49,7 +49,7 @@ _**General Notes:**_
    
 #### 1.2) Check out the Snappy-Java source code:
     
-   ```
+   ```bash
     git clone https://github.com/xerial/snappy-java.git
     cd snappy-java
     git checkout 1.1.7
@@ -57,14 +57,14 @@ _**General Notes:**_
 
 #### 1.3) Set the JAVA_HOME environment variable
         
-   ```
+   ```bash
    export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL / SLES
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
    export PATH=$JAVA_HOME/bin:$PATH
    ```     
 
 #### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
-   ```
+   ```bash
    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
    ``` 
 
@@ -73,19 +73,19 @@ This command will also run some unit tests to ensure that the JAR file works.
 
 
 #### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
-   ```
+   ```bash
     ldd target/snappy-1.1.2-Linux-s390x/libsnappyjava.so
    ```
    * Check dynamic library links as a results of above ldd command 
 
-        ```
+        ```bash
         libm.so.6 => /lib64/libm.so.6 (0x000003fffd009000)
         libc.so.6 => /lib64/libc.so.6 (0x000003fffce7b000)
         /lib/ld64.so.1 (0x000002aa000b5000)
         ```
     * In case of RHEL 6.9 and SLES 11 SP4 another two libraries will be linked  
 
-        ```
+        ```bash
         libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x000003fffd4e6000)
         libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x000003fffd231000)
         ```        
