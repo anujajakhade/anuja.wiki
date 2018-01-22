@@ -56,11 +56,12 @@ The following build instructions are not necessary if you only want to use pre-b
     git checkout 1.1.7
     ```
 
-3. Set the JAVA_HOME environment variable
+3. Set the environment variables
         
     RHEL/SLES:
     ```
     export JAVA_HOME=/etc/alternatives/java_sdk_ibm
+    export PATH=$JAVA_HOME/bin:$PATH
     ```   
  
     _**Note:** /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed._
@@ -68,6 +69,7 @@ The following build instructions are not necessary if you only want to use pre-b
     Ubuntu 16.04:
     ```
     export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
+    export PATH=$JAVA_HOME/bin:$PATH
     ```     
 
 4. Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
