@@ -102,7 +102,7 @@ This command will also run some unit tests to ensure that the JAR file works.
 	
 #### 2.1) Example to test Snappy-Java 1.1.7 library:
 
-    Create Test.java in target folder, compile and run Test.java as shown below :
+   Create Test.java in target folder, compile and run Test.java as shown below :
 
    ```bash
         import org.xerial.snappy.*;
@@ -122,9 +122,9 @@ This command will also run some unit tests to ensure that the JAR file works.
             }
         }
    ```
-    Compile java example: `javac -cp ".:snappy-java-1.1.7.jar" Test.java`
+   Compile java example: `javac -cp ".:snappy-java-1.1.7.jar" Test.java`
 
-    Run example: `java -cp ".:snappy-java-1.1.7.jar" Test`
+   Run example: `java -cp ".:snappy-java-1.1.7.jar" Test`
 
    Following ouput should be observed:
 
