@@ -19,7 +19,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 #### 2.1. Build prom/statsd-exporter
 Build quay.io/prometheus/s390x/busybox images which is referred while building prom/statsd-exporter
 ```
-cd <source_root>
+cd /<source_root>/
 export GOPATH=`pwd`
 cd $GOPATH
 git clone https://github.com/prometheus/busybox $GOPATH/src/github.com/prometheus/busybox
@@ -117,8 +117,10 @@ tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certific
 ``` 
 
 Run created script
+```
 chmod +x fetch_cacerts.sh
 ./fetch_cacerts.sh
+```
 
 Copy built mixs binary to said path
 ```
