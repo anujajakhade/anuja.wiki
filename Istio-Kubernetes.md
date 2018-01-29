@@ -37,7 +37,7 @@ Build promethues/statsd_exporter binaries
 ```bash
 git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
 cd $GOPATH/src/github.com/prometheus/statsd_exporter
-git checkout v0.5.0
+git checkout v0.4.0
 go build
 ```
 
@@ -55,7 +55,7 @@ Then build `promethues/statsd_exporter` image locally
 
 ```bash
 make docker
-docker tag prom/statsd-exporter:v0.5.0 prom/statsd-exporter:latest
+docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
 ```
 
 #### 2.2. Build Mixer
@@ -195,7 +195,7 @@ ADD envoy /usr/local/bin/envoy
 Build `envoy-debug` image
 ```bash
 docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
-docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0
+docker tag istio/envoy_debug:0.4.0 istio/envoy:0.4.0
 ```
 
 #### 2.5 Build proxy_debug image
