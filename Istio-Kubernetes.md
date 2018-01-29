@@ -17,8 +17,9 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 ### 2. Build Istio component Images
 #### 2.1. Build prom/statsd-exporter
-Build quay.io/prometheus/s390x/busybox images which is referred while building prom/statsd-exporter
-```
+
+Build `quay.io/prometheus/s390x/busybox` images which is referred while building prom/statsd-exporter
+```bash
 cd /<source_root>/
 export GOPATH=`pwd`
 cd $GOPATH
@@ -27,13 +28,13 @@ cd $GOPATH/src/github.com/prometheus/busybox
 ```
 
 Update dependencies and build image locally
-```
+```bash
 make deps
 make build
 ```
 
 Build promethues/statsd_exporter binaries
-```
+```bash
 git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
 cd $GOPATH/src/github.com/prometheus/statsd_exporter
 git checkout v0.5.0
@@ -50,21 +51,24 @@ Modify the Dockerfile with following content
 MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
 ```
 
-Then build promethues/statsd_exporter image locally
-```
+Then build `promethues/statsd_exporter` image locally
+
+```bash
 make docker
 docker tag prom/statsd-exporter:v0.5.0 prom/statsd-exporter:latest
 ```
 
 #### 2.2. Build Mixer
 Build the ca-certificates.tgz file
-```
+
+```bash
 cd $GOPATH/istio/
 mkdir docker
 cd docker
 ```
+
 Create file fetch_cacerts.sh with below content
-```
+```bash
 #!/bin/bash
 WD=$(dirname $0)
 WD=$(cd $WD; pwd)
@@ -112,23 +116,21 @@ for cert in $(find usr/share/ca-certificates -type f | sort); do
 done
 
 tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certificates/copyright
-
-
 ``` 
 
 Run created script
-```
+```bash
 chmod +x fetch_cacerts.sh
 ./fetch_cacerts.sh
 ```
 
 Copy built mixs binary to said path
-```
+```bash
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
 ```
 
 Create and copy the content of Mixer Dockerfile locally
-```
+```bash
 FROM s390x/ubuntu:16.04
 
 obtained from debian ca-certs deb using fetch_cacerts.sh
@@ -140,19 +142,22 @@ CMD ["--configStoreURL=fs:///etc/opt/mixer/configroot","--configStoreURL=k8s://"
 ```
 
 Build the mixer image
-```
+```bash
 docker build -t istio/mixer:0.4.0 .
 ```
 
 #### 2.3. Build sidecar_initializer image
-copy sidecar-initializer binary to the pilot/docker folder
-```
+
+Copy `sidecar-initializer binary` to the pilot/docker folder
+```bash
 cd $GOPATH/istio/pilot/docker
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/sidecar-initializer/linux_s390x_stripped/sidecar-initializer .
 ```
 
-Modify Dockerfile.sidecar_initializer
-modify sidecar docker file with base image changes
+Modify `Dockerfile.sidecar_initializer`
+
+Modify sidecar docker file with base image changes
+
 ```diff
 index ae6630c..af72556 100644
 --- a/pilot/docker/Dockerfile.sidecar_initializer
@@ -165,29 +170,30 @@ ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
 ```
 
 Build sidecar_initializer image
-```
+```bash
 docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
 ```
 
 #### 2.4. Build envoy_debug image
-copy envoy binary to pilot/docker folder
+
+Copy `envoy` binary to pilot/docker folder
+```bash
+cp  /<envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
 ```
-cp  <envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
-```
-Create Dockerfile.envoy-debug file
+Create `Dockerfile.envoy-debug` file
 ```
 touch Dockerfile.envoy-debug
 ```
 
 Update Create Dockerfile.envoy-debug file
-```
+```bash
 FROM s390x/ubuntu:16.04
 
 ADD envoy /usr/local/bin/envoy
 ```
 
-Build envoy-debug image
-```
+Build `envoy-debug` image
+```bash
 docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
 docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0
 ```
@@ -205,7 +211,8 @@ Update base image in Dockerfile.proxy_debug
 ```
 
 Copy pilot-agent binary to <GOPATH>/istio/pilot/docker
-```
+
+```bash
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
 ```
 
@@ -213,6 +220,7 @@ Build proxy_debug image
 docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
 
 #### 2.6.Build istio/iptables
+
 Update base image to s390x/ubuntu in Dockerfile.iptables
 ```diff
 --- a/pilot/docker/Dockerfile.iptables
@@ -224,7 +232,7 @@ RUN apt-get update && apt-get install -y \
 ```
 
 Build istio/iptables image
-```
+```bash
 docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
 ```
 
@@ -240,7 +248,7 @@ Update the baseimage to point to iptables
 ```
 
 Build proxy_init image
-```
+```bash
 docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
 ```
 
@@ -262,7 +270,7 @@ docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
 
 #### 2.9. Building Istio-ca 
 Copy istio-ca binary to $GOPATH/istio/security/docker
-```
+```bash
 cd $GOPATH/istio/security/docker
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
 ```
