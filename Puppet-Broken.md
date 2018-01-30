@@ -462,7 +462,7 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
 	./puppetuser_tests.sh
 ````
 
-_* **_Note:_** In case below  test case failure is observed.*_
+* **_Note:_** In case below  test case failure is observed.*
 
 ```
 Failures:
