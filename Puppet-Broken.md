@@ -462,24 +462,22 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
 	./puppetuser_tests.sh
 ````
 
-* **_Note:_** In case below  test case failure is observed.*
+ **_Note:_** In case below  test case failure is observed.
 
-```
-Failures:
-
+  ```
   1) Puppet::Transaction when filtering with tags should propagate events correctly from a tagged container when running with tags
      Failure/Error: expect(Puppet::FileSystem.exist?(file1)).to be_truthy
 
        expected: truthy value
             got: false
      # ./spec/integration/transaction_spec.rb:371:in `block (3 levels) in <top (required)>'
-```
+  ```
 
 * Make the following change.
 
-```
-sudo ln -s /bin/touch /usr/bin/touch
-```
+  ```
+  sudo ln -s /bin/touch /usr/bin/touch
+  ```
 
 
     
