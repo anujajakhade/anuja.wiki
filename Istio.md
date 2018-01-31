@@ -145,7 +145,9 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 
 * _TC's //broker/pkg/platform/kube/crd:go_default_test ,//pilot/adapter/config/crd:go_default_test , //pilot/platform/kube:go_default_test , //pilot/platform/kube/inject:go_default_test pass on setting up Kubernetes cluster_
 
-## Step 4: Istio Integration (optional)
+## Step 4: Istio Integration 
+      
+     [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
 
 ## Reference
 https://istio.io/
