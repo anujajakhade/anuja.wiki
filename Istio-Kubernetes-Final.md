@@ -193,7 +193,7 @@ _**General Notes:**_
 
 #### 1.3) Build sidecar_initializer image
 
-  * Copy `sidecar-initializer` binary to the `pilot/docker` folder
+  * Copy `sidecar-initializer` binary to the `$GOPATH/istio/pilot/docker` folder
   ```bash
   cd $GOPATH/istio/pilot/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/sidecar-initializer/linux_s390x_stripped/sidecar-initializer .
@@ -219,7 +219,7 @@ _**General Notes:**_
 
 #### 1.4) Build envoy_debug image
 
-  * Copy the Envoy binary built from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe to `pilot/docker`.
+  * Copy the Envoy binary built from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe to `$GOPATH/istio/pilot/docker`.
   ```bash
   cp  /<path_to_envoy_binary>/envoy $GOPATH/istio/pilot/docker/
   ```
@@ -254,7 +254,7 @@ _**General Notes:**_
   ADD pilot-agent /usr/local/bin/pilot-agent
   ```
 
-  * Copy `pilot-agent` binary to `pilot/docker`
+  * Copy `pilot-agent` binary to `$GOPATH/istio/pilot/docker`
   ```
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
   ```
@@ -301,7 +301,7 @@ _**General Notes:**_
 
 #### 2.8) Building pilot image
 
-  * Copy `pilot-discovery` binary to <GOPATH>/istio/pilot/docker
+  * Copy `pilot-discovery` binary to '$GOPATH/istio/pilot/docker'
   ```
    cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot discovery/linux_s390x_stripped/pilot-discovery .
   ```
@@ -323,7 +323,7 @@ _**General Notes:**_
 
 #### 2.9) Building istio-ca image
 
-  * Copy istio-ca binary to $GOPATH/istio/security/docker
+  * Copy `istio-ca` binary to `$GOPATH/istio/security/docker`
   ```
   cd $GOPATH/istio/security/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
