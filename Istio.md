@@ -15,7 +15,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
 ## Step 1: Install the dependencies
 
-#### 1.1)Install packages
+#### 1.1) Install packages
 
 * Ubuntu (16.04, 17.10)
   ```bash
@@ -37,7 +37,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
    sudo easy_install pip
    sudo pip install wheel mock scipy
   ```  
-#### 1.2)Building Bazel
+#### 1.2) Building Bazel
 * Download Bazel 
   ```shell
    cd /<source_root>/
@@ -70,7 +70,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
   cd istio
   git checkout 0.4.0
   ```
-#### 2.2)  Edit `<source_root>/WORKSPACE` file to download rules_go version `0.8.0` and pull `protobuf code with Release_CompareAndSwap for 64-bit Variant`
+#### 2.2)  Edit `/<source_root>/WORKSPACE` file to download rules_go version `0.8.0` and pull `protobuf code with Release_CompareAndSwap for 64-bit Variant`
 
 ``` diff
 @@ -7,8 +7,16 @@ load("//:check_bazel_version.bzl", "check_version")
@@ -105,12 +105,12 @@ The instructions provided below specify the steps to build [Istio](https://githu
    * Edit `/<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary from a tar folder
    ``` diff
    @@ -66,5 +66,5 @@ genrule(
-     name = "envoy_binary",
-     srcs = ["@envoy_binary//file"],
-     outs = ["envoy"],
-    -    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
-    +    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
-    )
+   name = "envoy_binary",
+   srcs = ["@envoy_binary//file"],
+   outs = ["envoy"],
+   -    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
+   +    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
+   )
    ```  
 
 #### 2.4) Build Istio
