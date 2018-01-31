@@ -358,7 +358,7 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
   cd $GOPATH/istio
   ```
 
-  * Update install/kubernetes/istio.yaml
+  * Update `install/kubernetes/istio.yaml`
 
   ```diff
   --- a/install/kubernetes/istio.yaml
