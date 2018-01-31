@@ -382,8 +382,6 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
 		 - "15000"
   ```
 
-  * Setup Istio Environment
-  
   * Run `istio.yaml` and verify if all the istio pods are in running state.
   ```bash
   cd $GOPATH
