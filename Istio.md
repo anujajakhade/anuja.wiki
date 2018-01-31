@@ -140,7 +140,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
  _**Note:**_ 
 
-* These Test Cases pass on master branch.
+* Below Test Cases pass on master branch.
    *   /pilot/platform/kube/admit:go_default_test
    *   /mixer/pkg/config/crd:go_default_test
 
