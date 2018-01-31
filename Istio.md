@@ -140,7 +140,9 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
  _**Note:**_ 
 
-* `/pilot/platform/kube/admit:go_default_test` and `/mixer/pkg/config/crd:go_default_test` test cases are fixed in master branch
+* These Test Cases pass on master branch.
+   *   /pilot/platform/kube/admit:go_default_test
+   *   /mixer/pkg/config/crd:go_default_test
 
 * Below Test Cases pass on setting up Kubernetes cluster.
     *   /broker/pkg/platform/kube/crd:go_default_test
@@ -150,6 +152,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
 ## Step 4: Istio Integration 
       
+
   * 4.1 [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
    
 ## Reference
