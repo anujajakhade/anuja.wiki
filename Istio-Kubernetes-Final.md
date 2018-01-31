@@ -31,8 +31,6 @@ _**General Notes:**_
  * Modify `Makefile`
 
   ```diff
-  --- a/Makefile
-  +++ b/Makefile
   @@ -12,10 +12,10 @@
    # limitations under the License.
 
@@ -49,8 +47,6 @@ _**General Notes:**_
  * Modify `glibc/Dockerfile`
 
   ```diff
-  --- a/glibc/Dockerfile
-  +++ b/glibc/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM        busybox:glibc
   +FROM        s390x/busybox:glibc
@@ -60,8 +56,6 @@ _**General Notes:**_
   * Modify `glibc/Dockerfile.builder`
 
   ```diff
-  --- a/glibc/Dockerfile.builder
-  +++ b/glibc/Dockerfile.builder
   @@ -1,4 +1,4 @@
   -FROM debian:jessie
   +FROM s390x/ubuntu:16.04
@@ -87,8 +81,6 @@ _**General Notes:**_
   * Modify the Dockerfile 
   
   ```diff
-  --- a/Dockerfile
-  +++ b/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM        quay.io/prometheus/busybox:latest
   +FROM quay.io/prometheus/s390x/busybox:glibc-master
@@ -202,9 +194,6 @@ _**General Notes:**_
   * Modify `Dockerfile.sidecar_initializer`
   
    ```diff
-   index ae6630c..af72556 100644
-   --- a/pilot/docker/Dockerfile.sidecar_initializer
-   +++ b/pilot/docker/Dockerfile.sidecar_initializer
    @@ -1,3 +1,3 @@
    -FROM scratch
    +FROM s390x/ubuntu:16.04
@@ -245,8 +234,6 @@ _**General Notes:**_
 
   * Modify `Dockerfile.proxy_debug`
   ```diff
-  --- a/pilot/docker/Dockerfile.proxy_debug
-  +++ b/pilot/docker/Dockerfile.proxy_debug
   @@ -1,5 +1,5 @@
   # Change this and ../../WORKSPACE at the same time
   -FROM gcr.io/istio-testing/envoy-debug:ef74122d5b2841883d7d976d8d11f7382f417b78
@@ -269,8 +256,6 @@ _**General Notes:**_
 
   * Modify `Dockerfile.iptables`
   ```diff
-  --- a/pilot/docker/Dockerfile.iptables
-  +++ b/pilot/docker/Dockerfile.iptables
   @@ -1,4 +1,4 @@  
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:16.04
@@ -286,8 +271,6 @@ _**General Notes:**_
 
   * Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
-  --- a/pilot/docker/Dockerfile.proxy_init
-  +++ b/pilot/docker/Dockerfile.proxy_init
   @@ -1,3 +1,3 @@
   -FROM gcr.io/istio-testing/iptables:20170725-5a9fbbf
   +FROM istio/iptables:0.4.0
@@ -308,8 +291,6 @@ _**General Notes:**_
 
   * Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
   ```diff
-  --- a/pilot/docker/Dockerfile.pilot
-  +++ b/pilot/docker/Dockerfile.pilot
   @@ -1,3 +1,3 @@
   -FROM scratch
   +FROM s390x/ubuntu:16.04
@@ -331,8 +312,6 @@ _**General Notes:**_
   
   * Modify `Dockerfile.istio-ca`
   ```diff
-  --- a/security/docker/Dockerfile.istio-ca
-  +++ b/security/docker/Dockerfile.istio-ca
   @@ -1,4 +1,4 @@
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:16.04
@@ -361,8 +340,6 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
   * Update `install/kubernetes/istio.yaml`
 
   ```diff
-  --- a/install/kubernetes/istio.yaml
-  +++ b/install/kubernetes/istio.yaml
   @@ -1111,7 +1111,7 @@ data:
 	     #
 	     # Statsd metrics collector. Istio mixer exposes a UDP endpoint
