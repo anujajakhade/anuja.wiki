@@ -19,7 +19,7 @@ _**General Notes:**_
 
 #### 1.1) Build prometheus/statsd-exporter image
 
-  * Build `quay.io/prometheus/s390x/busybox` images which is referred while building `prom/statsd-exporter`
+  * Build `quay.io/prometheus/s390x/busybox` image which is referred while building `prom/statsd-exporter`
   ```bash
   cd /<source_root>/
   export GOPATH=`pwd`
