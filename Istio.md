@@ -102,17 +102,16 @@ The instructions provided below specify the steps to build [Istio](https://githu
   tar -czvf /home/envoy_binary.tar.gz usr/local/bin/
   ```
  
-Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary from a tar folder
-``` diff
-@@ -66,5 +66,5 @@ genrule(
+   * Edit `/<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary from a tar folder
+   ``` diff
+   @@ -66,5 +66,5 @@ genrule(
      name = "envoy_binary",
      srcs = ["@envoy_binary//file"],
      outs = ["envoy"],
--    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
-+    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
- )
-
-```  
+    -    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
+    +    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
+    )
+   ```  
 
 #### 2.4) Build Istio
 
@@ -129,9 +128,9 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 
 #### Prerequisites  
 
-  You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3.
-  You should also have a local configured copy of kubectl.
- Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
+  * You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3.
+  * You should also have a local configured copy of kubectl.
+ Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182).
 
 #### 3.1) Run the test cases
   ```bash
@@ -141,9 +140,13 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 
  _**Note:**_ 
 
-* _//pilot/platform/kube/admit:go_default_test and //mixer/pkg/config/crd:go_default_test TC's are fixed in master branch_
+* `/pilot/platform/kube/admit:go_default_test` and `/mixer/pkg/config/crd:go_default_test` test cases are fixed in master branch
 
-* _TC's //broker/pkg/platform/kube/crd:go_default_test ,//pilot/adapter/config/crd:go_default_test , //pilot/platform/kube:go_default_test , //pilot/platform/kube/inject:go_default_test pass on setting up Kubernetes cluster_
+* Below Test Cases pass on setting up Kubernetes cluster.
+    *   /broker/pkg/platform/kube/crd:go_default_test
+    *   /pilot/adapter/config/crd:go_default_test
+    *   /pilot/platform/kube:go_default_test
+    *   /pilot/platform/kube/inject:go_default_test
 
 ## Step 4: Istio Integration 
       
