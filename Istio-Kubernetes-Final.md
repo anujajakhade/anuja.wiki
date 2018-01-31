@@ -1,6 +1,7 @@
 # Integrating Istio with Kubernetes
 
-Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The instructions provides you the steps to integrate Istio(v0.4.0) with Kubernetes on Linux on IBM Z for following distribution:
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. 
+The instructions provided below specify the steps to integrate Istio(v0.4.0) with Kubernetes on Linux on IBM Z for following distribution:
 
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    Ubuntu (16.04, 17.10)
@@ -11,14 +12,14 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### 1. Build Istio basic components
+### Prerequisites:
+* Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
 
-Instructions for building the basic Istio components, which includes `istioctl` and its  associated binaries can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
+### Step 1: Build Istio component Images
 
-### 2. Build Istio component Images
-#### 2.1) Build prom/statsd-exporter
-* Build `quay.io/prometheus/s390x/busybox` images which is referred while building prom/statsd-exporter
+#### 1.1) Build prometheus/statsd-exporter
 
+  * Build `quay.io/prometheus/s390x/busybox` images which is referred while building `prom/statsd-exporter`
   ```bash
   cd /<source_root>/
   export GOPATH=`pwd`
@@ -27,7 +28,8 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   cd $GOPATH/src/github.com/prometheus/busybox
   ```
 
-* Modify Makefile
+ * Modify `Makefile`
+
   ```diff
   --- a/Makefile
   +++ b/Makefile
@@ -44,7 +46,8 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   all: deps build
   ```
 
-* Modify glibc/Dockerfile
+ * Modify `glibc/Dockerfile`
+
   ```diff
   --- a/glibc/Dockerfile
   +++ b/glibc/Dockerfile
@@ -54,7 +57,8 @@ Instructions for building the basic Istio components, which includes `istioctl` 
    MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
   ```
 
-* Modify glibc/Dockerfile.builder
+  * Modify `glibc/Dockerfile.builder`
+
   ```diff
   --- a/glibc/Dockerfile.builder
   +++ b/glibc/Dockerfile.builder
@@ -65,13 +69,13 @@ Instructions for building the basic Istio components, which includes `istioctl` 
    RUN \
   ```
 
-* Update dependencies and build image locally
+ * Update dependencies and build image locally
   ```
   make deps
   make build
   ```
 
-* Build promethues/statsd_exporter binaries
+  * Build promethues/statsd_exporter binaries
 
   ```bash
   git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
@@ -80,7 +84,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   go build
   ```
 
-* Modify the Dockerfile with following content
+  * Modify the Dockerfile with following content
   
   ```diff
   --- a/Dockerfile
@@ -91,22 +95,22 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
   ```
 
-* Then build promethues/statsd_exporter image locally
+  * Build `promethues/statsd_exporter` image locally
   ```bash
   make docker
   docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
   ```
 
-#### 2.2) Build Mixer
+#### 1.2) Build Mixer
 
-* Build the ca-certificates.tgz file
+  * Build the ca-certificates.tgz file
   ```
   cd $GOPATH/istio/
   mkdir docker
   cd docker
   ```
 
-* Create file fetch_cacerts.sh with below content
+  * Create file `fetch_cacerts.sh` with below content
   ```bash
   #!/bin/bash
   WD=$(dirname $0)
@@ -157,20 +161,20 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certificates/copyright
   ``` 
 
-* Run fetch_cacerts.sh script
+  * Run `fetch_cacerts.sh` script
   ```bash
   chmod +x fetch_cacerts.sh
   ./fetch_cacerts.sh
   ```
 
-* Copy built ca-certificates.tgz and mixs binary to mentioned path
+  * Copy built ca-certificates.tgz and mixs binary to `$GOPATH/istio/mixer/docker`
   ```bash
   cp ca-certificates.tgz $GOPATH/istio/mixer/docker
   cd  $GOPATH/istio/mixer/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
   ```
 
-* Create and update the content of Mixer Dockerfile
+  * Create and update the content of Mixer Dockerfile
   ```
   FROM s390x/ubuntu:16.04
 
@@ -182,22 +186,21 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   CMD ["--configStoreURL=fs:///etc/opt/mixer/configroot","--configStoreURL=k8s://","--logtostderr","--v=2"]
   ```
 
-* Build the mixer image
+  * Build the `mixer` image
   ```
   docker build -t istio/mixer:0.4.0 .
   ```
 
-#### 2.3) Build sidecar_initializer image
+#### 1.3) Build sidecar_initializer image
 
-* Copy `sidecar-initializer` binary to the pilot/docker folder
+  * Copy `sidecar-initializer` binary to the `pilot/docker` folder
   ```bash
   cd $GOPATH/istio/pilot/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/sidecar-initializer/linux_s390x_stripped/sidecar-initializer .
   ```
 
-* Modify `Dockerfile.sidecar_initializer`
+  * Modify `Dockerfile.sidecar_initializer`
   
-   Modify sidecar docker file with base image changes
    ```diff
    index ae6630c..af72556 100644
    --- a/pilot/docker/Dockerfile.sidecar_initializer
@@ -209,42 +212,38 @@ Instructions for building the basic Istio components, which includes `istioctl` 
    ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
    ```
 
-* Build sidecar_initializer image
+   * Build `sidecar_initializer` image
+   ```bash
+   docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
+   ```
+
+#### 1.4) Build envoy_debug image
+
+  * Copy the Envoy binary built from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe to `pilot/docker`.
   ```bash
-  docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
+  cp  /<path_to_envoy_binary>/envoy $GOPATH/istio/pilot/docker/
   ```
 
-#### 2.4) Build envoy_debug image
-
-* Copy `envoy binary` to pilot/docker folder
-
-  Copy the Envoy binary available at <envoy_binary_path> build from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe in said path.
-
-  ```bash
-  cp  /<envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
-  ```
-
-* Create Dockerfile.envoy-debug file
+  * Create `Dockerfile.envoy-debug` file
   ```
   touch Dockerfile.envoy-debug
   ```
 
-* Update Dockerfile.envoy-debug file
+  * Update `Dockerfile.envoy-debug` file
   ```
   FROM s390x/ubuntu:16.04
 
   ADD envoy /usr/local/bin/envoy
   ```
 
-* Build envoy-debug image
-
+  * Build `envoy-debug` image
   ```bash
   docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
   ```
 
-#### 2.5) Build proxy_debug image
+#### 1.5) Build proxy_debug image
 
-* Update base image in Dockerfile.proxy_debug
+  * Modify `Dockerfile.proxy_debug`
   ```diff
   --- a/pilot/docker/Dockerfile.proxy_debug
   +++ b/pilot/docker/Dockerfile.proxy_debug
@@ -255,21 +254,20 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ADD pilot-agent /usr/local/bin/pilot-agent
   ```
 
-* Copy `pilot-agent` binary to <GOPATH>/istio/pilot/docker
+  * Copy `pilot-agent` binary to `pilot/docker`
   ```
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
   ```
 
-* Build proxy_debug image
+  * Build `proxy_debug` image
   ```
   docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
   docker tag istio/proxy-debug:0.4.0 istio/proxy:0.4.0 
-
   ```
 
-#### 2.6) Build istio/iptables
+#### 1.6) Build istio/iptables
 
-* Update base image to s390x/ubuntu in `Dockerfile.iptables`
+  * Modify `Dockerfile.iptables`
   ```diff
   --- a/pilot/docker/Dockerfile.iptables
   +++ b/pilot/docker/Dockerfile.iptables
@@ -279,14 +277,14 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   RUN apt-get update && apt-get install -y \
   ```
 
-* Build `istio/iptables` image
+  * Build `istio/iptables` image
   ```
   docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
   ```
 
 #### 2.7) Build Proxy_init image
 
-* Update the `Dockerfile.proxy_init` to point to iptables
+  * Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
   --- a/pilot/docker/Dockerfile.proxy_init
   +++ b/pilot/docker/Dockerfile.proxy_init
@@ -296,19 +294,19 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ADD prepare_proxy.sh /usr/local/bin/
   ```
 
-* Build proxy_init image
+* Build `proxy_init` image
   ```
   docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
   ```
 
 #### 2.8) Building Pilot
 
-* Copy `pilot-discovery` binary to <GOPATH>/istio/pilot/docker
+  * Copy `pilot-discovery` binary to <GOPATH>/istio/pilot/docker
   ```
    cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot discovery/linux_s390x_stripped/pilot-discovery .
   ```
 
-* Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
+  * Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
   ```diff
   --- a/pilot/docker/Dockerfile.pilot
   +++ b/pilot/docker/Dockerfile.pilot
@@ -318,20 +316,20 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ADD pilot-discovery /usr/local/bin/
   ```
 
-* Build Pilot image
+  * Build `Pilot` image
   ``` 
   docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
   ```
 
 #### 2.9) Building Istio-ca 
 
-* Copy istio-ca binary to $GOPATH/istio/security/docker
+  * Copy istio-ca binary to $GOPATH/istio/security/docker
   ```
   cd $GOPATH/istio/security/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
   ```
-* Update `Dockerfile.istio-ca`
-
+  
+  * Modify `Dockerfile.istio-ca`
   ```diff
   --- a/security/docker/Dockerfile.istio-ca
   +++ b/security/docker/Dockerfile.istio-ca
@@ -342,24 +340,25 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ADD istio_ca /usr/local/bin/istio_ca
   ```
 
-* Build istio-ca image
+  * Build `istio-ca` image
   
-  ```
+  ```bash
   cd $GOPATH/istio/security/docker
   docker build -f Dockerfile.istio-ca -t istio/istio-ca:0.4.0 .
   ```
 
-### 3. Kubernetes local cluster setup with Istio
-#### 3.1) Setup local kubernetes cluster
+### 2. Kubernetes local cluster setup with Istio
+
+#### 2.1) Setup local kubernetes cluster
 You must have Kubernetes cluster setup of version 1.7.3+ .You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
 Setup local cluster using kubeadm, ensure to run as an root user. Backend cluster networking should be enabled using either calico or flannel. At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3 and with flannel backend.
 
-#### 3.2) Istio integration with Kubernetes
+#### 2.2) Istio integration with Kubernetes
   ```bash
   cd $GOPATH/istio
   ```
 
-* Update install/kubernetes/istio.yaml
+  * Update install/kubernetes/istio.yaml
 
   ```diff
   --- a/install/kubernetes/istio.yaml
@@ -383,15 +382,16 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
 		 - "15000"
   ```
 
-* Setup Istio Environment
+  * Setup Istio Environment
   
-  Run istio.yaml and verify if all the istio pods are in running state.
+  * Run `istio.yaml` and verify if all the istio pods are in running state.
   ```bash
   cd $GOPATH
   kubectl apply -f ./istio/install/kubernetes/istio.yaml
   kubectl get pods -n istio-system
   ```
-  You should get output in following form
+  * You should get output in following form
+  
   ```bash
   NAME                            READY     STATUS    RESTARTS   AGE
   istio-ca-55b954ff7-w564v        1/1       Running   0          3m
@@ -400,11 +400,12 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
   istio-pilot-55bb7f5d9d-klmjg    2/2       Running   0          3m
   ```
 
-### 4. Usage samples
+### 3. Usage samples
+
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress.html)
 
-So far the Istio Ingress demo has been verified on s390x with Kubernetes v1.8.6 version when the porting was conducted. Also note that all images used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.    
+So far the Istio Ingress demo has been verified on s390x with Kubernetes v1.8.6 version when the porting was conducted. Also note that all images used in the demo should be s390x compatible. Images pulled directly from the Internet cannot be used for s390x, using them on Linux on Z will lead to errors.    
 
 
 
