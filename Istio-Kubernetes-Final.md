@@ -84,7 +84,7 @@ _**General Notes:**_
   go build
   ```
 
-  * Modify the Dockerfile with following content
+  * Modify the Dockerfile 
   
   ```diff
   --- a/Dockerfile
