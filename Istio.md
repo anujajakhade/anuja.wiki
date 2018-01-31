@@ -153,7 +153,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 ## Step 4: Istio Integration 
       
 
-  * 4.1 [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
+  *  [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
    
 ## Reference
 https://istio.io/
