@@ -93,7 +93,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 ```  
 #### 2.3)  Edit `/<source_root>/pilot/proxy/envoy/BUILD` file to refer to a local Envoy binary from a tar file
 
-Copy the Envoy binary <envoy_binary_path> built as a part of step 1.6 from the [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe in a local folder, and create a tar folder with Envoy binary in said path.
+  * Copy the Envoy binary built as a part of [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe in a local folder.
 
   ```bash
   cd /<source_root>/
