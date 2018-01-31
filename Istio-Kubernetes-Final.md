@@ -174,7 +174,7 @@ _**General Notes:**_
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
   ```
 
-  * Create and update the content of Mixer Dockerfile
+  * Create a Dockerfile with below contents
   ```
   FROM s390x/ubuntu:16.04
 
