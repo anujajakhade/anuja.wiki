@@ -5,7 +5,7 @@ The instructions provided below specify the steps to integrate Istio(v0.4.0) wit
 
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    Ubuntu (16.04, 17.10)
-*    SLES (12, 12 SP1, 12 SP2)
+*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ _**General Notes:**_
 
 ### Step 1: Build Istio component Images
 
-#### 1.1) Build prometheus/statsd-exporter
+#### 1.1) Build prometheus/statsd-exporter image
 
   * Build `quay.io/prometheus/s390x/busybox` images which is referred while building `prom/statsd-exporter`
   ```bash
@@ -69,7 +69,7 @@ _**General Notes:**_
    RUN \
   ```
 
- * Update dependencies and build image locally
+ * Update dependencies and build image 
   ```
   make deps
   make build
@@ -95,13 +95,13 @@ _**General Notes:**_
   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
   ```
 
-  * Build `promethues/statsd_exporter` image locally
+  * Build `promethues/statsd_exporter` image 
   ```bash
   make docker
   docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
   ```
 
-#### 1.2) Build Mixer
+#### 1.2) Build mixer image
 
   * Build the ca-certificates.tgz file
   ```
@@ -265,7 +265,7 @@ _**General Notes:**_
   docker tag istio/proxy-debug:0.4.0 istio/proxy:0.4.0 
   ```
 
-#### 1.6) Build istio/iptables
+#### 1.6) Build istio/iptables image
 
   * Modify `Dockerfile.iptables`
   ```diff
@@ -282,7 +282,7 @@ _**General Notes:**_
   docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
   ```
 
-#### 2.7) Build Proxy_init image
+#### 2.7) Build proxy_init image
 
   * Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
@@ -299,7 +299,7 @@ _**General Notes:**_
   docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
   ```
 
-#### 2.8) Building Pilot
+#### 2.8) Building pilot image
 
   * Copy `pilot-discovery` binary to <GOPATH>/istio/pilot/docker
   ```
@@ -316,12 +316,12 @@ _**General Notes:**_
   ADD pilot-discovery /usr/local/bin/
   ```
 
-  * Build `Pilot` image
+  * Build `pilot` image
   ``` 
   docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
   ```
 
-#### 2.9) Building Istio-ca 
+#### 2.9) Building istio-ca image
 
   * Copy istio-ca binary to $GOPATH/istio/security/docker
   ```
