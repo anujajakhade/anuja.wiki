@@ -301,7 +301,7 @@ _**General Notes:**_
 
 #### 2.8) Building pilot image
 
-  * Copy `pilot-discovery` binary to '$GOPATH/istio/pilot/docker'
+  * Copy `pilot-discovery` binary to `$GOPATH/istio/pilot/docker`
   ```
    cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot discovery/linux_s390x_stripped/pilot-discovery .
   ```
