@@ -148,6 +148,6 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 ## Step 4: Istio Integration 
       
    [4.1 Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
-   [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
+   
 ## Reference
 https://istio.io/
