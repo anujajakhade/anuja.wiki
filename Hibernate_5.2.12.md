@@ -18,13 +18,17 @@ _**General Notes:**_
 		
     With IBM SDK:
 			
-        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-devel.s390x boost.s390x 
+        sudo yum install -y git boost-devel.s390x boost.s390x 
+
+    * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)
 				     	
 * RHEL (7.1, 7.2, 7.3, 7.4)
 		
     With IBM SDK:
 
-        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-locale.s390x glibc-common
+        sudo yum install -y git boost-locale.s390x glibc-common
+    
+    * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)
 			
     With Open JDK:
 		
@@ -36,7 +40,7 @@ _**General Notes:**_
 		
         sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+    * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)  
 
 * SLES 12
 		
@@ -44,26 +48,28 @@ _**General Notes:**_
 		
         sudo zypper install -y git wget libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
+    * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)
    			
 * SLES (12 SP1, 12 SP2, 12 SP3)
 		
     With IBM SDK:
 		
-        sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
-			
+        sudo zypper install -y git libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
+	
+    * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)		
+    
     With Open JDK:
 		 
         sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale    
 		
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
 	
     With IBM SDK:   
 
         sudo apt-get update
         sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+    *  Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)  
 
     	
     With Open JDK:
@@ -74,10 +80,10 @@ _**General Notes:**_
 ### Step 2: Set Environment Variables
 
   ```bash
-     export JAVA_HOME=<path to java>
+     export JAVA_HOME=/<path to java>/
      export PATH=$JAVA_HOME/bin:$PATH 
-     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8 (for RHEL, SLES)
-     export _JAVA_OPTIONS=-Xmx10g
+     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8     # (for RHEL, SLES)
+     export _JAVA_OPTIONS=-Xmx10g                      # (for Open JDK)
      export LANG=en_US.UTF-8
   ```
   
@@ -95,7 +101,15 @@ _**General Notes:**_
   * Build Hibernate  
     ```bash
 	 mkdir -p $HOME/.gem/jruby/1.9
-     ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
+    ```
+
+      * With Open JDK
+     ```bash
+     ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test     
+     ```
+     * With IBM SDK   
+     ```bash         
+      ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x findbugsMain -x findbugsTest -x test   
     ```  
 	
 ### Step 4: Run Testcases (Optional)
