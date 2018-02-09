@@ -18,7 +18,7 @@ _**General Notes:**_
 		
     With IBM SDK:
 			
-        sudo yum install -y git boost-devel.s390x boost.s390x 
+        sudo yum install -y git wget tar awk boost-devel.s390x  boost.s390x
 
     * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)
 				     	
