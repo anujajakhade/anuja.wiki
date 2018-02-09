@@ -17,7 +17,7 @@ _**General Notes:**_
 * RHEL (7.1, 7.2, 7.3, 7.4)
 	
    ```bash	
-   sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x boost-locale.s390x glibc-common
+   sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
    ```
 
 * SLES (12 SP1, 12 SP2, 12 SP3)
