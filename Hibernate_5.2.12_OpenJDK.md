@@ -37,7 +37,7 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=/<path to java>/
   export PATH=$JAVA_HOME/bin:$PATH 
-  export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8     # (for RHEL, SLES)
+  export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8     
   export _JAVA_OPTIONS=-Xmx10g                     
   export LANG=en_US.UTF-8
   ```
