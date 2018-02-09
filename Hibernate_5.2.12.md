@@ -32,7 +32,7 @@ _**General Notes:**_
 			
     With Open JDK:
 		
-        sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x boost-locale.s390x glibc-common
+        sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
 
 * SLES 11 SP4
 		
