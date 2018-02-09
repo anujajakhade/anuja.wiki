@@ -26,7 +26,7 @@ _**General Notes:**_
 		
     With IBM SDK:
 
-        sudo yum install -y git boost-locale.s390x glibc-common
+        sudo yum install -y git wget tar awk boost-locale.s390x glibc-common
     
     * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)
 			
