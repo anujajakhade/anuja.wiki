@@ -38,7 +38,7 @@ _**General Notes:**_
 		
     With IBM SDK:
 		
-        sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel
+        sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel tar awk
 			
     * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)  
 
