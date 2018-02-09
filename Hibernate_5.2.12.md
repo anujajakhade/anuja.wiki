@@ -54,7 +54,7 @@ _**General Notes:**_
 		
     With IBM SDK:
 		
-        sudo zypper install -y git libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
+        sudo zypper install -y git libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale wget awk tar
 	
     * Download and install IBM Java 8 from [here](https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.4.11/linux/s390x/)		
     
