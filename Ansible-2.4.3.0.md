@@ -37,7 +37,7 @@ _**General Notes:**_
 	sudo /usr/sbin/update-alternatives --display python
 	python -V
     ``` 
-	_**Note:** When sudo is used, you may need to use sudo PATH=$PATH in order to use latest verison of Python 2.7.17_ 
+	_**Note:** When sudo is used, you may need to use sudo PATH=$PATH <command> in order to use latest version of Python 2.7.17_ 
 	 
 * RHEL (7.3, 7.4)
 
@@ -63,7 +63,8 @@ _**General Notes:**_
 	python -V
     ``` 
 	
-	* Install Openssl
+     * Install Openssl
+     ```bash
      cd /<source_root>/
      git clone https://github.com/openssl/openssl.git
      cd openssl
@@ -71,6 +72,7 @@ _**General Notes:**_
      ./config --prefix=/usr --openssldir=/usr/local/openssl shared
      make
      sudo make install
+     ```
 	
 * SLES (12 SP2, 12 SP3)
    ```shell
