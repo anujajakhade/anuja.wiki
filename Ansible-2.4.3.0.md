@@ -54,7 +54,7 @@ _**General Notes:**_
     sudo /usr/sbin/update-alternatives --display python
     python -V
     ``` 
-	_**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
+	_**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
 	 		
 * Install Openssl (Only for SLES 11 SP4)
      
