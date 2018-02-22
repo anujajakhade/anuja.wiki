@@ -20,7 +20,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-* RHEL (7.3, 7.4)
+* RHEL (6.9)
 
    ```shell
     sudo yum install -y git wget tar svn bzip2 unzip gcc make which autoconf net-tools ssh python-setuptools sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch xz
