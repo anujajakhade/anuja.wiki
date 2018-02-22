@@ -24,9 +24,26 @@ _**General Notes:**_
 
    ```shell
     sudo yum install -y git wget tar svn bzip2 unzip gcc make which autoconf net-tools ssh python-setuptools sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch xz
+
+   ```
+
+* RHEL (7.3, 7.4)
+
+   ```shell
+    sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch libxml2-python.s390x
    ```
    
-   * Python 2.7.14
+* SLES (12 SP2, 12 SP3)
+   ```shell
+    sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml patch ncurses ncurses-devel
+   ```
+
+* SLES (11 SP4)
+   ```shell
+    sudo zypper install -y git tar bzip2 unzip make autoconf net-tools wget libxslt-devel gcc openssl libopenssl-devel libffi-devel patch ncurses ncurses-devel xz python-setuptools awk automake libtool
+   ```
+		
+*  Install Python 2.7.14 (Only for RHEL 6.9 and SLES 11 SP4)
    
     Python >2.6 is required for build and tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.14 from source in `/usr/local`. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
     After installing Python in /usr/local, set the newly installed Python as default.
@@ -37,56 +54,26 @@ _**General Notes:**_
     sudo /usr/sbin/update-alternatives --display python
     python -V
     ``` 
-	_**Note:** When sudo is used, you may need to use sudo PATH=$PATH /< command >/ in order to use latest version of Python 2.7.17_ 
-	 
-* RHEL (7.3, 7.4)
-
-   ```shell
-    sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch libxml2-python.s390x
-   ```
-
-* SLES 11 SP 4
-
-	```shell
-	sudo zypper install -y git tar bzip2 unzip make autoconf net-tools wget libxslt-devel gcc openssl libopenssl-devel libffi-devel patch ncurses ncurses-devel xz python-setuptools awk automake libtool
-    ``` 
-    
-    * Python 2.7.14
-   
-    Python >2.6 is required for build and tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-    After installing Python in /usr/local, set the newly installed Python as default.
-   
-    ```
-    export PATH=/usr/local/bin:$PATH
-    sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
-    sudo /usr/sbin/update-alternatives --display python
-    python -V
-    ``` 
-	
-     * Install Openssl
-     ```bash
-     cd /<source_root>/
-     git clone https://github.com/openssl/openssl.git
-     cd openssl
-     git checkout OpenSSL_1_0_2l	 
-     ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-     make
-     sudo make install
-     ```
-	
-* SLES (12 SP2, 12 SP3)
-   ```shell
-    sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml patch ncurses ncurses-devel
-
-   ```
+	_**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
+	 		
+* Install Openssl (Only for SLES 11 SP4)
+     
+	```bash
+    cd /<source_root>/
+    git clone https://github.com/openssl/openssl.git
+    cd openssl
+    git checkout OpenSSL_1_0_2l	 
+    ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+    make
+    sudo make install
+    ```		
 		
 #### 1.2) In order to install certain Python modules for Ansible later on, *pip* is required:
    
-* RHEL 6.9 and SLES11 SP4
-  
-   ```
-   sudo python -m ensurepip 
-   ```   
+* RHEL 6.9 and SLES 11 SP4
+   ```bash
+    sudo python -m ensurepip
+   ```  
    
 * RHEL (7.3, 7.4)
    ```shell	
@@ -94,7 +81,7 @@ _**General Notes:**_
     sudo python get-pip.py 
    ```	        
 
-* SLES ( 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
    ```shell   
     wget https://pypi.python.org/packages/11/b6/abcb525026a4be042b486df43905d6893fb04f05aac21c32c638e939e447/pip-9.0.1.tar.gz
     tar zxvf pip-9.0.1.tar.gz
@@ -118,7 +105,13 @@ _**General Notes:**_
  ```
 #### 1.5) Ansible uses the following Python modules which need to be installed:
 
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9)
+   
+   ```bash
+      sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
+   ```
+ * RHEL (7.3, 7.4)
+
    ```shell
       sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
    ```
@@ -131,9 +124,8 @@ _**General Notes:**_
       cd pyasn1-0.1.9/
       sudo python setup.py install
       cd /<source_root>/ansible
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk           # 12 SP2, 12 SP3
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk # SLES (12 SP2, 12 SP3)
 	  sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk  # SLES 11 SP4
-
    ```
     
 ## Step 2: Installation
@@ -150,7 +142,7 @@ _**General Notes:**_
  ```shell                
        make tests 
  ```
-_**Note:**  Following failures are observed on RHEL 7.x and SLES 12:_  
+_**Note:**  Following failures are observed on RHEL 7.x and SLES 12 distributions :_  
 
 * test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
 * test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
