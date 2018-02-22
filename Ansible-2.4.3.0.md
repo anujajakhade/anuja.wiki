@@ -57,10 +57,8 @@ _**General Notes:**_
     After installing Python in /usr/local, set the newly installed Python as default.
    
     ```
-	export PATH=/usr/local/bin:$PATH
-	sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
-	sudo /usr/sbin/update-alternatives --display python
-	python -V
+    export PATH=/usr/local/bin:$PATH
+    python -V
     ``` 
 	
      * Install Openssl
