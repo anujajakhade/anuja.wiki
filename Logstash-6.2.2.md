@@ -102,7 +102,7 @@ _**General Notes:**_
 ```
 #### 1.4) Add libjffi-1.2. to `LD_LIBRARY_PATH`
 ```bash
-    export LD_LIBRARY_PATH=$WORK_DIR/jffi-jffi-1.2.16/build/jni/:$LD_LIBRARY_PATH
+    export LD_LIBRARY_PATH=/<source_root>/jffi-jffi-1.2.16/build/jni/:$LD_LIBRARY_PATH
 ```
 ## Step 2: Run Logstash
 ```bash
