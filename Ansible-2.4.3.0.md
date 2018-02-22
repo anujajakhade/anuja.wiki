@@ -37,7 +37,7 @@ _**General Notes:**_
 	sudo /usr/sbin/update-alternatives --display python
 	python -V
     ``` 
-	_**Note:** When sudo is used, you may need to use sudo PATH=$PATH <command> in order to use latest version of Python 2.7.17_ 
+	_**Note:** When sudo is used, you may need to use sudo PATH=$PATH /<command>/ in order to use latest version of Python 2.7.17_ 
 	 
 * RHEL (7.3, 7.4)
 
