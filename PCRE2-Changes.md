@@ -83,7 +83,7 @@ index cc0810f..3675c65 100644
 ```
 * `sljitLir.h`
 
-```bash
+```diff
 --- a/root/pcre2-10.30/src/sljit/sljitLir.h
 +++ b/pcre/pcre2-10.30/src/sljit/sljitLir.h
 @@ -361,6 +361,11 @@ struct sljit_compiler {
