@@ -136,7 +136,6 @@ index c0bbb52..c7e4d3a 100644
         SLJIT_COMPILE_ASSERT(!(SLJIT_EQUAL & 0x1) && !(SLJIT_LESS & 0x1) && !(SLJIT_EQUAL_F64 & 0x1) && !(SLJIT_JUMP & 0x1),
                 conditional_flags_must_be_even_numbers);
 -
-+        printf("***************************");
         /* Only the non-zero members must be set. */
         compiler->error = SLJIT_SUCCESS;
 
@@ -144,8 +143,7 @@ index c0bbb52..c7e4d3a 100644
  #define SELECT_FOP1_OPERATION_WITH_CHECKS(compiler, op, dst, dstw, src, srcw) \
         SLJIT_COMPILE_ASSERT(!(SLJIT_CONV_SW_FROM_F64 & 0x1) && !(SLJIT_CONV_F64_FROM_SW & 0x1), \
                 invalid_float_opcodes); \
--       if (GET_OPCODE(op) >= SLJIT_CONV_SW_FROM_F64 && GET_OPCODE(op) <= SLJIT_CMP_F64) { \
-+       if (GET_OPCODE(op) >= SLJIT_CONV_SW_FROM_F64 && GET_OPCODE(op) <= SLJIT_CMP_F64) printf("&&&&&&&&&&&&&&&&"); { \
+       if (GET_OPCODE(op) >= SLJIT_CONV_SW_FROM_F64 && GET_OPCODE(op) <= SLJIT_CMP_F64) { \
                 if (GET_OPCODE(op) == SLJIT_CMP_F64) { \
                         CHECK(check_sljit_emit_fop1_cmp(compiler, op, dst, dstw, src, srcw)); \
                         ADJUST_LOCAL_OFFSET(dst, dstw); \
