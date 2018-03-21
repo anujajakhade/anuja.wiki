@@ -167,10 +167,9 @@ index c0bbb52..c7e4d3a 100644
                 if ((src1 & SLJIT_IMM) && !src1w) {
                         src1 = src2;
 
+```
 
-*   `sljitNativeS390X`
-
-
+*  `sljitNativeS390X`
 ```diff
 diff --git a/sljitNativeARM_64.c b/sljitNativeS390X.c
 index fd67f50..f48c7da 100644
