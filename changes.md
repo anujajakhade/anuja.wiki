@@ -185,3 +185,11 @@ index fd67f50..f48c7da 100644
 
  /* Length of an instruction word */
 ```
+
+```
+sudo apt-get install build-essential wget pkg-config libreadline-dev libbz2-1.0 libbz2-dev libbz2-ocaml libbz2-ocaml-dev zlib1g-dev 
+```
+
+```
+ ../configure --prefix=/usr --docdir=/usr/share/doc/pcre2-10.30 --enable-unicode --enable-pcre2-16  --enable-pcre2-32 --enable-jit --enable-pcre2grep-libz --enable-pcre2grep-libbz2  --enable-pcre2test-libreadline 
+```
