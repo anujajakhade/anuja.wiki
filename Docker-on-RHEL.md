@@ -23,6 +23,34 @@
    ```
    cd /etc/systemd/system 
    ```
+*docker.service*
+```
+[root@ecos0050 system]# rm -rf /scratch/ecos0050/docker
+[root@ecos0050 system]# vi /etc/systemd/system/docker.service
+[Unit]
+Description=Docker Application Container Engine
+Documentation=http://docs.docker.com
+After=network.target docker.socket
+Requires=docker.socket
+
+[Service]
+# the default is not to use systemd for cgroups because the delegate issues still
+# exists and systemd currently does not support the cgroup feature set required
+# for containers run by docker
+EnvironmentFile=/etc/sysconfig/docker
+PIDFile=/var/run/docker.pid
+ExecStart=/usr/local/bin/dockerd -H fd:// -H tcp://0.0.0.0:2375 -G docker --storage-driver=devicemapper --storage-opt dm.basesize=150G --data-root /scratch/ecos0050/docker_April
+#ExecStart=/usr/local/bin/dockerd -H --storage-driver=devicemapper fd:// $DOCKER_OPTS
+MountFlags=slave
+LimitNOFILE=1048576
+LimitNPROC=1048576
+LimitCORE=infinity
+# set delegate yes so that systemd does not reset the cgroups of docker containers
+Delegate=yes
+
+[Install]
+WantedBy=multi-user.target
+```
 
 *docker.service*
 ```
