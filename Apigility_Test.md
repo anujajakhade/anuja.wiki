@@ -109,7 +109,7 @@ _**General notes:**_
 *  Start the Http Server
   ```
   /<build-location-of-http>/bin/apachectl -k start 	# For RHEL and SLES
-  sudo apache2ctl start								# For Ubuntu
+  sudo apache2ctl start					# For Ubuntu
   ```
   
 *  Start Apigility Server  
