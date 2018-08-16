@@ -459,7 +459,21 @@ index ffba14b..ffeec30 100644
  WORKDIR /jmeter
 
 ```
-
+* Modify `docker-compose.yml` as below
+```diff --git a/docker-compose.yaml b/docker-compose.yaml
+index 769c8f6..cf882ba 100644
+--- a/docker-compose.yaml
++++ b/docker-compose.yaml
+@@ -30,7 +30,7 @@ services:
+       - microclimate-file-watcher
+       - microclimate-theia
+     ports:
+-      - "127.0.0.1:9090:9090"
++      - "9090:9090"
+     volumes:
+       - /var/run/docker.sock:/var/run/docker.sock
+       - ${WORKSPACE_DIRECTORY}:/microclimate-workspace
+```
 
 **Files Modified**
 ```
