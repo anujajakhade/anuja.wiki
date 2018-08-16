@@ -483,6 +483,4 @@ diff --git a/docker/jmeter/Dockerfile b/docker/jmeter/Dockerfile
 diff --git a/docker/portal/Dockerfile b/docker/portal/Dockerfile
 diff --git a/docker/theia/Dockerfile b/docker/theia/Dockerfile
 diff --git a/docker/theia/start.sh b/docker/theia/start.sh
-diff --git a/start.sh b/start.sh
-
 ```
