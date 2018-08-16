@@ -295,3 +295,167 @@ index 13481e0..863a429 100644
 +
 
 ```
+
+
+* Do following changes in `start.sh` in `docker/theia`
+```
+root@microclimate-anuja:~/microclimate/microclimate/docker/theia# git diff start.sh
+diff --git a/docker/theia/start.sh b/docker/theia/start.sh
+index 3b6f0f9..612ce0c 100644
+--- a/docker/theia/start.sh
++++ b/docker/theia/start.sh
+@@ -12,7 +12,7 @@ if [[ "$1" == "--tls" ]] ; then
+        -keyout data/certkey.key \
+        -out data/cert.crt > /dev/null 2>&1
+
+-    node src-gen/backend/main.js \
++    node theia/examples/browser/src-gen/backend/main.js \
+         --ssl \
+         --cert data/cert.crt \
+         --certkey data/certkey.key \
+@@ -21,7 +21,7 @@ if [[ "$1" == "--tls" ]] ; then
+         /microclimate-workspace
+
+ else
+-    node src-gen/backend/main.js \
++    node theia/examples/browser/src-gen/backend/main.js \
+         --hostname=0.0.0.0 \
+         --port=${THEIA_PORT} \
+         /microclimate-workspace
+
+```
+
+* Do following changes in `file-watcher` Dockerfile
+
+```diff --git a/docker/file-watcher/Dockerfile b/docker/file-watcher/Dockerfile
+index aff25bb..1ce883c 100644
+--- a/docker/file-watcher/Dockerfile
++++ b/docker/file-watcher/Dockerfile
+@@ -8,23 +8,13 @@
+ # restricted by GSA ADP Schedule Contract with IBM Corp.
+ #*******************************************************************************
+
+-FROM node:8-alpine
+-
++FROM s390x/ubuntu:18.04
+ LABEL org.label-schema.name="Microclimate File Watcher" org.label-schema.description="Microclimate File Watcher Service" \
+   org.label-schema.url="https://microclimate-dev2ops.github.io/" \
+   org.label-schema.vcs-url="https://github.ibm.com/dev-ex/microclimate-devops" org.label-schema.vendor="IBM"
+
+-RUN apk --update add docker inotify-tools bash curl wget ca-certificates openssl binutils xz \
+-    && GLIBC_VER="2.25-r0" \
+-    && ALPINE_GLIBC_REPO="https://github.com/sgerrand/alpine-pkg-glibc/releases/download" \
+-    && curl -Ls ${ALPINE_GLIBC_REPO}/${GLIBC_VER}/glibc-${GLIBC_VER}.apk > /tmp/${GLIBC_VER}.apk \
+-    && apk add --allow-untrusted /tmp/${GLIBC_VER}.apk \
+-    && curl -Ls https://www.archlinux.org/packages/core/x86_64/gcc-libs/download > /tmp/gcc-libs.tar.xz \
+-    && mkdir /tmp/gcc \
+-    && tar -xf /tmp/gcc-libs.tar.xz -C /tmp/gcc \
+-    && mv /tmp/gcc/usr/lib/libgcc* /tmp/gcc/usr/lib/libstdc++* /usr/glibc-compat/lib \
+-    && strip /usr/glibc-compat/lib/libgcc_s.so.* /usr/glibc-compat/lib/libstdc++.so* \
+-    && rm -rf /tmp/${GLIBC_VER}.apk /tmp/gcc /tmp/gcc-libs.tar.xz /var/cache/apk/*
++RUN apt-get update -y && apt-get install -y docker inotify-tools bash curl wget ca-certificates openssl binutils npm
++
+
+ ARG MAVEN_MAJOR_VERSION=3.5
+ ARG MAVEN_METADATA_URL=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml
+@@ -32,7 +22,7 @@ ARG MAVEN_METADATA_URL=https://repo.maven.apache.org/maven2/org/apache/maven/apa
+ ENV JAVA_VERSION_PREFIX 1.8.0
+
+ RUN set -eux; \
+-    ARCH="$(apk --print-arch)"; \
++    ARCH="$(dpkg --print-architecture)"; \
+     case "${ARCH}" in \
+        amd64|x86_64) \
+          YML_FILE='sdk/linux/x86_64/index.yml'; \
+@@ -73,13 +63,15 @@ RUN set -eux; \
+     rm -rf icc;
+
+ ENV JAVA_HOME=/opt/ibm/java/jre \
+-    PATH=/opt/ibm/java/bin:$PATH \
+-    HELM_HOME=/root/.helm
++PATH=/opt/ibm/java/bin:$PATH \
++HELM_HOME=/root/.helm
+
+ RUN mkdir -p /usr/share/maven /usr/share/maven/ref \
+- && MAVEN_VERSION=$(wget -qO- ${MAVEN_METADATA_URL} | grep ${MAVEN_MAJOR_VERSION} | sed -n 's/\s*<version>\(.*\)<.*>/\1/p' | tail -n1) \
+- && MAVEN_URL=https://search.maven.org/remotecontent?filepath=org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz \
+- && curl -fsSL -o /tmp/apache-maven.tar.gz ${MAVEN_URL} \
++&& MAVEN_VERSION=$(wget -qO- ${MAVEN_METADATA_URL} | grep ${MAVEN_MAJOR_VERSION} | sed -n 's/\s*<version>\(.*\)<.*>/\1/p' | tail -n1) \
++&&   MAVEN_URL=https://search.maven.org/remotecontent?filepath=org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz \
++&& echo $MAVEN_VERSION \
++&& echo $MAVEN_URL \
++&&  curl -fsSL -o /tmp/apache-maven.tar.gz ${MAVEN_URL} \
+  && export SHA="$(curl ${MAVEN_URL}.sha1)" \
+  && echo "${SHA}  /tmp/apache-maven.tar.gz" | sha1sum -c - \
+  && tar -xzf /tmp/apache-maven.tar.gz -C /usr/share/maven --strip-components=1 \
+@@ -89,13 +81,38 @@ RUN mkdir -p /usr/share/maven /usr/share/maven/ref \
+ RUN rm -rf /var/lib/apt/lists/*
+
+ # Install kubectl and helm
+-RUN curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/amd64/kubectl
++RUN curl -LO https://storage.googleapis.com/kubernetes-release/release/$(curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt)/bin/linux/s390x/kubectl
+ RUN chmod +x ./kubectl
+ RUN mv ./kubectl /usr/local/bin/kubectl
+-RUN curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get > get_helm.sh
+-RUN chmod 700 get_helm.sh
+-RUN ./get_helm.sh --version v2.7.2
+-
++#RUN curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get > get_helm.sh
++#RUN chmod 700 get_helm.sh
++#RUN ./get_helm.sh --version v2.7.2
++
++RUN apt-get update -y && apt-get install -y git make mercurial wget golang-1.9 \
++&& wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz \
++&& chmod ugo+r go1.9.2.linux-s390x.tar.gz \
++&& tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz \
++&& export PATH=$PATH:/usr/local/go/bin \
++&& go version
++ENV  GOPATH=/ \
++PATH=$GOPATH/bin:$PATH \
++PATH=/usr/lib/go-1.9/bin:$PATH
++RUN  cd $GOPATH \
++&& wget https://github.com/Masterminds/glide/releases/download/v0.13.0/glide-v0.13.0-linux-s390x.tar.gz \
++&& tar -xzf glide-v0.13.0-linux-s390x.tar.gz \
++&& export PATH=$GOPATH/linux-s390x:$PATH \
++&& mkdir -p $GOPATH/src/k8s.io \
++&& cd $GOPATH/src/k8s.io \
++&& git clone https://github.com/kubernetes/helm.git \
++&& cd helm \
++&& git checkout v2.7.2 \
++&& cd $GOPATH/src/k8s.io/helm \
++&& make bootstrap build \
++&& sed -i '63s/amd64/s390x/' $GOPATH/src/k8s.io/helm/Makefile \
++&& sed -i '15s/alpine:3.3/s390x\/alpine:3.6/' $GOPATH/src/k8s.io/helm/rootfs/Dockerfile
++ENV  PATH=$GOPATH/linux-s390x:$PATH
++ENV PATH=$GOPATH/src/k8s.io/helm/bin:$PATH  \
++HELM_HOST=localhost:44134
+ COPY scripts /scripts
+
+ COPY dockerfiles /dockerfiles
+
+```
+
+* Do following changes in `Jemeter ` Dockerfile
+```diff --git a/docker/jmeter/Dockerfile b/docker/jmeter/Dockerfile
+index ffba14b..ffeec30 100644
+--- a/docker/jmeter/Dockerfile
++++ b/docker/jmeter/Dockerfile
+@@ -7,14 +7,13 @@
+ # US Government Users Restricted Rights - Use, duplication or disclosure
+ # restricted by GSA ADP Schedule Contract with IBM Corp.
+ #*******************************************************************************
+-FROM ibmjava:8-sdk-alpine
+-
++FROM ibmjava:8-sdk
+ LABEL org.label-schema.name="Microclimate JMeter" org.label-schema.description="Microclimate JMeter Service" \
+   org.label-schema.url="https://microclimate-dev2ops.github.io/" \
+   org.label-schema.vcs-url="https://github.ibm.com/dev-ex/microclimate-devops" org.label-schema.vendor="IBM"
+
+ # Install wget
+-RUN apk --update add wget bash curl
++RUN apt-get update && apt-get install -y  wget bash curl
+
+ RUN mkdir /jmeter
+ WORKDIR /jmeter
+
+```
