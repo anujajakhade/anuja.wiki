@@ -20,7 +20,10 @@ cd microclimate
 **Errors Observed and the fixes done**
 
 
-Do following changes in for `theia` in `docker/theia/Dockerfile`
+* Do following changes in for `theia` in `docker/theia/Dockerfile`
+
+ _Following changes are need in theia Dockerfile to build theia from source for s390x.
+ Else we will face "exec format error" while running the binary_
 
 ```diff --git a/docker/theia/Dockerfile b/docker/theia/Dockerfile
 index 48f4e08..e1b242f 100644
@@ -298,6 +301,8 @@ index 13481e0..863a429 100644
 
 
 * Do following changes in `start.sh` in `docker/theia`
+
+_Have just changed the path to main.js_
 ```
 root@microclimate-anuja:~/microclimate/microclimate/docker/theia# git diff start.sh
 diff --git a/docker/theia/start.sh b/docker/theia/start.sh
@@ -326,6 +331,8 @@ index 3b6f0f9..612ce0c 100644
 ```
 
 * Do following changes in `file-watcher` Dockerfile
+
+_Following changes are needed to build s390x specific`kubectl` and `helm`_
 
 ```diff --git a/docker/file-watcher/Dockerfile b/docker/file-watcher/Dockerfile
 index aff25bb..1ce883c 100644
@@ -435,7 +442,10 @@ index aff25bb..1ce883c 100644
 
 ```
 
+
 * Do following changes in `Jemeter ` Dockerfile
+
+_Following changes are needed to build s390x specific jmeter_
 ```diff --git a/docker/jmeter/Dockerfile b/docker/jmeter/Dockerfile
 index ffba14b..ffeec30 100644
 --- a/docker/jmeter/Dockerfile
