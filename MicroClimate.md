@@ -230,6 +230,35 @@ index 48f4e08..e1b242f 100644
 +
 
 ```
+* Do following changes in `start.sh` in `docker/theia`
+
+_Have just changed the path to main.js_
+```diff --git a/docker/theia/start.sh b/docker/theia/start.sh
+index 3b6f0f9..612ce0c 100644
+--- a/docker/theia/start.sh
++++ b/docker/theia/start.sh
+@@ -12,7 +12,7 @@ if [[ "$1" == "--tls" ]] ; then
+        -keyout data/certkey.key \
+        -out data/cert.crt > /dev/null 2>&1
+
+-    node src-gen/backend/main.js \
++    node theia/examples/browser/src-gen/backend/main.js \
+         --ssl \
+         --cert data/cert.crt \
+         --certkey data/certkey.key \
+@@ -21,7 +21,7 @@ if [[ "$1" == "--tls" ]] ; then
+         /microclimate-workspace
+
+ else
+-    node src-gen/backend/main.js \
++    node theia/examples/browser/src-gen/backend/main.js \
+         --hostname=0.0.0.0 \
+         --port=${THEIA_PORT} \
+         /microclimate-workspace
+
+```
+
+
 
 * Do following changes in `portal` Dockerfile `docker/portal/Dockerfile`
 
@@ -296,37 +325,6 @@ index 13481e0..863a429 100644
 
  CMD [ "npm", "start" ]
 +
-
-```
-
-
-* Do following changes in `start.sh` in `docker/theia`
-
-_Have just changed the path to main.js_
-```
-root@microclimate-anuja:~/microclimate/microclimate/docker/theia# git diff start.sh
-diff --git a/docker/theia/start.sh b/docker/theia/start.sh
-index 3b6f0f9..612ce0c 100644
---- a/docker/theia/start.sh
-+++ b/docker/theia/start.sh
-@@ -12,7 +12,7 @@ if [[ "$1" == "--tls" ]] ; then
-        -keyout data/certkey.key \
-        -out data/cert.crt > /dev/null 2>&1
-
--    node src-gen/backend/main.js \
-+    node theia/examples/browser/src-gen/backend/main.js \
-         --ssl \
-         --cert data/cert.crt \
-         --certkey data/certkey.key \
-@@ -21,7 +21,7 @@ if [[ "$1" == "--tls" ]] ; then
-         /microclimate-workspace
-
- else
--    node src-gen/backend/main.js \
-+    node theia/examples/browser/src-gen/backend/main.js \
-         --hostname=0.0.0.0 \
-         --port=${THEIA_PORT} \
-         /microclimate-workspace
 
 ```
 
