@@ -77,7 +77,7 @@ cd hadoop-release-2.7.1
 	```
 	This fix is only needed for version below 2.8, for more information about this fix, please see 
 
-* Edit file `./hadoop-hdfs-project/hadoop-hdfs/src/CMakeLists.txt` 
+* Edit file `./hadoop-hdfs-project/hadoop-hdfs/src/CMakeLists.txt`  (Only IBM and Adopt)
 ```diff
 diff --git a/home/test/hadoop-release-2.7.1/hadoop-hdfs-project/hadoop-hdfs/src/CMakeLists.txt b/home/test/hadoop_new/hadoop-release-2.7.1/hadoop-hdfs-project/hadoop-hdfs/src/CMakeLists.txt
 
@@ -94,7 +94,7 @@ diff --git a/home/test/hadoop-release-2.7.1/hadoop-hdfs-project/hadoop-hdfs/src/
      set(OUT_DIR target/usr/local/lib)
 ```
 
-* Edit file `hadoop-common-project/hadoop-common/src/CMakeLists.txt`
+* Edit file `hadoop-common-project/hadoop-common/src/CMakeLists.txt` (Only IBM and Adopt)
 
 ```diff
 diff --git a/home/test/hadoop_new/hadoop-release-2.7.1/hadoop-common-project/hadoop-common/src/CMakeLists.txt b/home/test/hadoop-release-2.7.1/hadoop-common-project/hadoop-common/src/CMakeLists.txt
@@ -112,7 +112,7 @@ index 942b19c..6aba0ea 100644
  set(T main/native/src/test/org/apache/hadoop)
 ```
 *
-Build will fail at 80% 
+Build will fail at 80%  (Only IBM and Adopt)
 Run this command
 ```
 cd /home/test/hadoop-release-2.7.1/hadoop-hdfs-project/hadoop-hdfs/target/native
@@ -165,6 +165,50 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/hadoop/lib/native
 ```
 cd /<source_path>/spark
 build/mvn test
+```
+
+* Shell tests
+```
+cd /<source_path>/spark
+./bin/spark-shell
+scala> val textFile = spark.read.textFile("README.md")
+2019-01-24 04:00:47 WARN  SizeEstimator:66 - Failed to check whether UseCompressedOops is set; assuming yes
+2019-01-24 04:01:09 WARN  ObjectStore:6666 - Version information not found in metastore. hive.metastore.schema.verification is not enabled so recording the schema version 1.2.0
+2019-01-24 04:01:10 WARN  ObjectStore:568 - Failed to get database default, returning NoSuchObjectException
+2019-01-24 04:01:12 WARN  ObjectStore:568 - Failed to get database global_temp, returning NoSuchObjectException
+textFile: org.apache.spark.sql.Dataset[String] = [value: string]
+
+scala>
+
+scala> textFile.count()
+res0: Long = 103
+
+scala> textFile.first()
+res1: String = # Apache Spark
+
+scala> val linesWithSpark = textFile.filter(line => line.contains("Spark"))
+linesWithSpark: org.apache.spark.sql.Dataset[String] = [value: string]
+
+scala>  textFile.filter(line => line.contains("Spark")).count()
+res2: Long = 20
+
+```
+
+Create a file `SimpleApp.py` with below contents
+```
+"""SimpleApp.py"""
+from pyspark.sql import SparkSession
+
+logFile = "/home/test/spark/README.md"  # Should be some file on your system
+spark = SparkSession.builder.appName("SimpleApp").getOrCreate()
+logData = spark.read.text(logFile).cache()
+
+numAs = logData.filter(logData.value.contains('a')).count()
+numBs = logData.filter(logData.value.contains('b')).count()
+
+print("Lines with a: %i, lines with b: %i" % (numAs, numBs))
+
+spark.stop()
 ```
 
 Steps to set Hadoop native libraries
