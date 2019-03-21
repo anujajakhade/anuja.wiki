@@ -166,7 +166,7 @@ index 5e0cf7d..3b919c7 100644
 ```
 
 * Add s390x support in `sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala`
-```
+```diff
 diff --git a/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala  
 b/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
 index f57f07b..91e50ff 100644
