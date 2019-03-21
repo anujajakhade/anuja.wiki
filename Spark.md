@@ -1,0 +1,194 @@
+## Building Apache Spark
+
+
+The instructions provided below specify the steps to build Apache Spark version 2.3.2 in Standalone Mode on Linux on IBM Z for the following distributions:
+* Ubuntu (16.04)
+
+
+_**General Notes:**_ 	 
+* _When following the steps below please use a standard permission user unless otherwise specified._
+
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
+
+#### Step 1. Building Apache Spark
+
+1.1) Install the dependencies
+
+* With AdoptOpenJDK 9
+
+	```bash
+	sudo apt-get install -y wget tar git libtool autoconf build-essential 
+	```
+	 * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+
+* With OpenJDK
+ 
+	```bash
+	sudo apt-get install -y wget tar git libtool autoconf build-essential openjdk-8-jdk
+	```
+
+* With IBM SDK
+
+	```bash
+	sudo apt-get install -y wget tar git libtool autoconf build-essential openjdk-8-jdk
+	```
+ 	* Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+
+
+1.2) Download the source code
+```bash
+cd /<source_root>
+git clone https://github.com/apache/spark.git
+cd spark
+git checkout v2.3.2
+```
+
+1.3) Set Environment Variables
+```bash
+export JAVA_HOME=/<path to JDK>/
+export PATH=$JAVA_HOME/bin:$PATH
+export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
+ulimit -s unlimited
+ulimit -n 999999
+```
+
+1.4) Build
+```bash
+./build/mvn -DskipTests clean package
+```
+
+#### Step 2. Test Cases 
+
+* Java Tests 
+	```bash
+	cd /<source_path>/spark
+	./build/mvn test -DwildcardSuites=none
+	```
+    
+ * Scala Tests
+    ```bash
+    cd /<source_path>/spark
+    ./build/mvn -Dtest=none test
+    ```
+_**Note:**_
+1. Scala Test cases of `Kafka 0.10 Source for Structured Streaming` gets aborted. However they pass when run individually.
+2. `Safe getSimpleName` test fails on  x86 and hence can be ignored._
+3. `org.apache.spark.unsafe.hash.Murmur3_x86_32Suite` test is x86 specific test case. Hence failure can be ignored.
+4. Test failures of `PackedRecordPointerSuite` , `TaskMemoryManagerSuite` & `UnsafeExternalSorterSuite` can be resolved by adding s390x
+support in `org/apache/spark/unsafe/Platform.java` as mentioned below.
+
+
+* Add s390x support in  `common/unsafe/src/main/java/org/apache/spark/unsafe/Platform.java`
+
+```diff --git a/common/unsafe/src/main/java/org/apache/spark/unsafe/Platform.java b/common/unsafe/src/main/java/org/apache/spark/unsafe/Platform.java
+index aca6fca..ed79f6c 100644
+--- a/common/unsafe/src/main/java/org/apache/spark/unsafe/Platform.java
++++ b/common/unsafe/src/main/java/org/apache/spark/unsafe/Platform.java
+@@ -44,6 +44,7 @@ public final class Platform {
+   public static final int DOUBLE_ARRAY_OFFSET;
+
+   private static final boolean unaligned;
++  String arch = System.getProperty("os.arch", "");
+   static {
+     boolean _unaligned;
+     String arch = System.getProperty("os.arch", "");
+@@ -57,7 +58,14 @@ public final class Platform {
+           Class.forName("java.nio.Bits", false, ClassLoader.getSystemClassLoader());
+         Method unalignedMethod = bitsClass.getDeclaredMethod("unaligned");
+         unalignedMethod.setAccessible(true);
+-        _unaligned = Boolean.TRUE.equals(unalignedMethod.invoke(null));
++
++      //Since java.nio.Bits.unaligned() doesn't return true on s390x
++      if(arch.matches("^(s390x|s390x)$")){
++       _unaligned=true;
++      }else{
++       _unaligned = Boolean.TRUE.equals(unalignedMethod.invoke(null));
++      }
++
+       } catch (Throwable t) {
+         // We at least know x86 and x64 support unaligned access.
+         //noinspection DynamicRegexReplaceableByCompiledPattern
+
+```
+	
+5.  Few test failures are seen as the downloaded LevelDB JNI jar is not compatible with s390x. Build LevelDB JNI jar to support s390x using below instructions._
+			   
+
+  * Download and configure Snappy
+      
+    ```bash
+    cd /<source_root>/
+    wget https://github.com/google/snappy/releases/download/1.1.3/snappy-1.1.3.tar.gz
+    tar -zxvf  snappy-1.1.3.tar.gz
+    export SNAPPY_HOME=`pwd`/snappy-1.1.3
+    cd ${SNAPPY_HOME}
+    ./configure --disable-shared --with-pic
+    make
+    ```
+
+  * Download the source code for LevelDB and LevelDB JNI
+
+    ```bash
+    cd /<source_root>/
+    git clone -b s390x https://github.com/linux-on-ibm-z/leveldb.git
+    git clone -b leveldbjni-1.8-s390x https://github.com/linux-on-ibm-z/leveldbjni.git
+    ```
+
+  * Set the environment variables
+
+    ```bash
+    export LEVELDB_HOME=`pwd`/leveldb
+    export LEVELDBJNI_HOME=`pwd`/leveldbjni
+    export LIBRARY_PATH=${SNAPPY_HOME}
+    export C_INCLUDE_PATH=${LIBRARY_PATH}
+    export CPLUS_INCLUDE_PATH=${LIBRARY_PATH}
+    ```            
+
+  * Apply the LevelDB patch
+
+    ```bash
+    cd ${LEVELDB_HOME}
+    git apply ${LEVELDBJNI_HOME}/leveldb.patch
+	make libleveldb.a
+    ```
+
+ * Build the jar file and place it in destination folder
+
+   ```bash
+   cd ${LEVELDBJNI_HOME}
+   mvn clean install -P download -Plinux64-s390x –DskipTests
+   jar -xvf ${LEVELDBJNI_HOME}/leveldbjni-linux64-s390x/target/leveldbjni-linux64-s390x-1.8.jar
+   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/<path_to_leveldbjni_jni>/
+   ```   
+
+   
+6. Few test failure are seen as the downloaded zstd JNI jar is not compatible with s390x. Build zstd JNI jar to support s390x using below instructions.  
+
+```bash
+cd /<source_root>/
+echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
+sudo apt-get update
+sudo apt-get install sbt
+git clone https://github.com/luben/zstd-jni.git
+cd zstd-jni
+git checkout v1.3.8-2
+sbt compile test package
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/<path_to_zstd_jni>/
+```
+
+
+#### Step 3. Apache Spark Shell 
+```bash
+cd /<source_path>/spark
+./bin/spark-shell
+```
+
+## References
+
+http://spark.apache.org/docs/latest/building-spark.html
+
+http://spark.apache.org/developer-tools.html#individual-tests
+
+https://spark.apache.org/docs/latest/spark-standalone.html
