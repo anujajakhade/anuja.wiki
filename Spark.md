@@ -111,6 +111,7 @@ index aca6fca..ed79f6c 100644
          //noinspection DynamicRegexReplaceableByCompiledPattern
 
 ```
+
 *  Add s390x support in `sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java`
 ```diff
 diff --git a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
@@ -135,11 +136,9 @@ index 577eab6..1bf3126 100644
        for (int i = 0; i < count; ++i) {
          doubleData[i + rowId] = bb.getDouble(srcIndex + (8 * i));
        }
-
 ```	
 
-*  Add s390x support in `sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java`
-
+* Add s390x support in `sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java`
 ```diff
 diff --git a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java
 index 5e0cf7d..3b919c7 100644
