@@ -111,7 +111,22 @@ index aca6fca..ed79f6c 100644
          //noinspection DynamicRegexReplaceableByCompiledPattern
 
 ```
-	
+*  Add s390x support in sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java 
+```diff
+diff --git a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
+index 577eab6..a8227c1 100644
+--- a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
++++ b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
+@@ -396,7 +396,7 @@ public final class OnHeapColumnVector extends WritableColumnVector {
+       Platform.copyMemory(src, Platform.BYTE_ARRAY_OFFSET + srcIndex, floatData,
+           Platform.DOUBLE_ARRAY_OFFSET + rowId * 4L, count * 4L);
+     } else {
+-      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.LITTLE_ENDIAN);
++      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.BIG_ENDIAN);
+       for (int i = 0; i < count; ++i) {
+         floatData[i + rowId] = bb.getFloat(srcIndex + (4 * i));
+       }
+```	
 5.  Few test failures are seen as the downloaded LevelDB JNI jar is not compatible with s390x. Build LevelDB JNI jar to support s390x using below instructions._
 			   
 
