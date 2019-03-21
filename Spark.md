@@ -111,10 +111,10 @@ index aca6fca..ed79f6c 100644
          //noinspection DynamicRegexReplaceableByCompiledPattern
 
 ```
-*  Add s390x support in sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java 
+*  Add s390x support in `sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java`
 ```diff
 diff --git a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
-index 577eab6..a8227c1 100644
+index 577eab6..1bf3126 100644
 --- a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
 +++ b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OnHeapColumnVector.java
 @@ -396,7 +396,7 @@ public final class OnHeapColumnVector extends WritableColumnVector {
@@ -126,7 +126,47 @@ index 577eab6..a8227c1 100644
        for (int i = 0; i < count; ++i) {
          floatData[i + rowId] = bb.getFloat(srcIndex + (4 * i));
        }
+@@ -445,7 +445,7 @@ public final class OnHeapColumnVector extends WritableColumnVector {
+       Platform.copyMemory(src, Platform.BYTE_ARRAY_OFFSET + srcIndex, doubleData,
+           Platform.DOUBLE_ARRAY_OFFSET + rowId * 8L, count * 8L);
+     } else {
+-      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.LITTLE_ENDIAN);
++      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.BIG_ENDIAN);
+       for (int i = 0; i < count; ++i) {
+         doubleData[i + rowId] = bb.getDouble(srcIndex + (8 * i));
+       }
+
 ```	
+
+*  Add s390x support in `sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java`
+
+```diff
+diff --git a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java
+index 5e0cf7d..3b919c7 100644
+--- a/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java
++++ b/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/OffHeapColumnVector.java
+@@ -417,7 +417,7 @@ public final class OffHeapColumnVector extends WritableColumnVector {
+       Platform.copyMemory(src, Platform.BYTE_ARRAY_OFFSET + srcIndex,
+           null, data + rowId * 4L, count * 4L);
+     } else {
+-      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.LITTLE_ENDIAN);
++      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.BIG_ENDIAN);
+       long offset = data + 4L * rowId;
+       for (int i = 0; i < count; ++i, offset += 4) {
+         Platform.putFloat(null, offset, bb.getFloat(srcIndex + (4 * i)));
+@@ -472,7 +472,7 @@ public final class OffHeapColumnVector extends WritableColumnVector {
+       Platform.copyMemory(src, Platform.BYTE_ARRAY_OFFSET + srcIndex,
+         null, data + rowId * 8L, count * 8L);
+     } else {
+-      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.LITTLE_ENDIAN);
++      ByteBuffer bb = ByteBuffer.wrap(src).order(ByteOrder.BIG_ENDIAN);
+       long offset = data + 8L * rowId;
+       for (int i = 0; i < count; ++i, offset += 8) {
+         Platform.putDouble(null, offset, bb.getDouble(srcIndex + (8 * i)));
+
+```
+
+
 5.  Few test failures are seen as the downloaded LevelDB JNI jar is not compatible with s390x. Build LevelDB JNI jar to support s390x using below instructions._
 			   
 
