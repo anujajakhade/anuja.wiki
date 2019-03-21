@@ -166,6 +166,33 @@ index 5e0cf7d..3b919c7 100644
 
 ```
 
+* Add s390x support in `sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala`
+```
+diff --git a/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala  
+b/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
+index f57f07b..91e50ff 100644
+--- a/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
++++ b/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
+@@ -446,7 +446,7 @@ class ColumnarBatchSuite extends SparkFunSuite {
+
+       if (ByteOrder.nativeOrder().equals(ByteOrder.BIG_ENDIAN)) {
+         // Ensure array contains Little Endian floats
+-        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN)
++        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.BIG_ENDIAN)
+         Platform.putFloat(buffer, Platform.BYTE_ARRAY_OFFSET, bb.getFloat(0))
+         Platform.putFloat(buffer, Platform.BYTE_ARRAY_OFFSET + 4, bb.getFloat(4))
+       }
+@@ -530,7 +530,7 @@ class ColumnarBatchSuite extends SparkFunSuite {
+
+       if (ByteOrder.nativeOrder().equals(ByteOrder.BIG_ENDIAN)) {
+         // Ensure array contains Little Endian doubles
+-        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN)
++        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.BIG_ENDIAN)
+         Platform.putDouble(buffer, Platform.BYTE_ARRAY_OFFSET, bb.getDouble(0))
+         Platform.putDouble(buffer, Platform.BYTE_ARRAY_OFFSET + 8, bb.getDouble(8))
+       }
+```
+
 
 5.  Few test failures are seen as the downloaded LevelDB JNI jar is not compatible with s390x. Build LevelDB JNI jar to support s390x using below instructions._
 			   
