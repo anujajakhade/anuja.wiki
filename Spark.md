@@ -22,12 +22,6 @@ _**General Notes:**_
 	```
 	 * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
 
-* With OpenJDK
- 
-	```bash
-	sudo apt-get install -y wget tar git libtool autoconf build-essential openjdk-8-jdk maven
-	```
-
 * With IBM SDK
 
 	```bash
