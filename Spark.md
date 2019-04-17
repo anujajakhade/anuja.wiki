@@ -253,6 +253,25 @@ sbt compile test package
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/<path_to_zstd_jni>/
 ```
 
+7. Test case `metrics StatsD sink with Timer` failure can be resolved by doing the below change.
+
+```bash
+root@201cb502902a:~/spark# git diff core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
+diff --git a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala b/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
+index 0e21a36..98243ab 100644
+--- a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
++++ b/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
+@@ -36,7 +36,7 @@ class StatsdSinkSuite extends SparkFunSuite {
+     STATSD_KEY_HOST -> "127.0.0.1"
+   )
+   private val socketTimeout = 30000 // milliseconds
+-  private val socketBufferSize = 8192
++  private val socketBufferSize = 10000
+
+   private def withSocketAndSink(testCode: (DatagramSocket, StatsdSink) => Any): Unit = {
+   val socket = new DatagramSocket
+```
+
 
 #### Step 3. Apache Spark Shell 
 ```bash
