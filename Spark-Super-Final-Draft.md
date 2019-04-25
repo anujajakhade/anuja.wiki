@@ -234,8 +234,7 @@ index f57f07b..91e50ff 100644
 
 * Test case `metrics StatsD sink with Timer` failure can be resolved by doing the below change in `core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala`
 
-```bash
-diff 
+```diff 
 diff git --a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
 +++ b/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala
 @@ -36,7 +36,7 @@ class StatsdSinkSuite extends SparkFunSuite {
@@ -251,7 +250,7 @@ diff git --a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.s
 
 * Test cases from HIVE and SQL module are failing with a known issue, and hence can be ignored. Move the following files using the commands given below to eliminate executed the related tests.
 
-```
+```bash
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala.orig
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala.orig
 mv sql/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala sql/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala.orig
