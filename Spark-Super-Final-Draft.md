@@ -248,7 +248,7 @@ diff git --a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.s
    val socket = new DatagramSocket
 ```
 
-* Test cases from HIVE and SQL module are failing with a known issue, and hence can be ignored. Move the following files using the commands given below to eliminate executed the related tests.
+* Test cases from `HIVE` and `SQL` module fail with a known issue, and hence can be ignored. To avoid running those test move the related files using the commands given below.
 
 ```bash
 cd $SOURCE_ROOT/spark
