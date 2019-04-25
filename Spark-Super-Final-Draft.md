@@ -280,11 +280,8 @@ cd $SOURCE_ROOT/spark
 
 _**Note:**_
 1. Scala Test cases of `Kafka 0.10 Source for Structured Streaming` gets aborted. However they pass when run individually.
-2. `Safe getSimpleName` test fails on  x86 and hence can be ignored._
+2. `Safe getSimpleName` test fails on x86 as well , hence can be ignored.
 3. `org.apache.spark.unsafe.hash.Murmur3_x86_32Suite` test is x86 specific test case. Hence failure can be ignored.
-4. Test failures of `PackedRecordPointerSuite` , `TaskMemoryManagerSuite` & `UnsafeExternalSorterSuite` can be resolved by adding s390x
-support in `org/apache/spark/unsafe/Platform.java` as mentioned below.
-
 
 #### Step 3. Apache Spark Shell 
 ```bash
