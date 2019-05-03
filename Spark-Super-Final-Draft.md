@@ -2,7 +2,7 @@
 
 
 The instructions provided below specify the steps to build Apache Spark version 2.3.2 in Standalone Mode on Linux on IBM Z for the following distributions:
-* Ubuntu (16.04)
+* Ubuntu (16.04, 19.04)
 
 
 _**General Notes:**_ 	 
