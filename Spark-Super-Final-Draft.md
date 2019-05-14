@@ -59,6 +59,8 @@ export SOURCE_ROOT=/<source_root>/
   * Set the environment variables
 
     ```bash
+    export JAVA_HOME=/<path to JDK>/
+    export PATH=$JAVA_HOME/bin:$PATH
     export LEVELDB_HOME=`pwd`/leveldb
     export LEVELDBJNI_HOME=`pwd`/leveldbjni
     export LIBRARY_PATH=${SNAPPY_HOME}
