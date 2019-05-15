@@ -39,8 +39,9 @@ export SOURCE_ROOT=/<source_root>/
 
  	```bash
 	sudo sudo zypper install -y wget tar git libtool autoconf gcc make  gcc-c++ zip unzip
-	```
-  * With AdoptOpenJDK 9
+	``` 
+
+	* With AdoptOpenJDK 9
 	 
      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
 
@@ -48,7 +49,13 @@ export SOURCE_ROOT=/<source_root>/
  	 
     * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
-    
+  * Install maven	
+	```
+	cd $SOURCE_ROOT
+	wget http://mirrors.estointernet.in/apache/maven/maven-3/3.6.1/binaries/apache-maven-3.6.1-bin.tar.gz 
+	tar -xvf apache-maven-3.6.1-bin.tar.gz
+	export PATH=$PATH:$SOURCE_ROOT/apache-maven-3.6.1/bin
+    ```
 * Ubuntu (16.04, 18.04, 19.04)
 
  	```bash
