@@ -2,7 +2,9 @@
 
 
 The instructions provided below specify the steps to build Apache Spark version 2.3.2 in Standalone Mode on Linux on IBM Z for the following distributions:
-* Ubuntu (16.04, 19.04)
+* RHEL (7.4, 7.5, 7.6)
+* SLES (12-SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_ 	 
@@ -18,20 +20,47 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-* With AdoptOpenJDK 9
+* RHEL (7.4, 7.5, 7.6)
 
-	```bash
+ 	```bash
+	sudo yum groupinstall 'Development Tools' 
+	sudo yum install -y wget tar git libtool autoconf maven make
+	```
+  * With AdoptOpenJDK 9
+	 
+     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+
+  * With IBM SDK
+ 	 
+    * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+
+	 
+* SLES (12-SP4, 15)
+
+ 	```bash
+	sudo sudo zypper install -y wget tar git libtool autoconf gcc make  gcc-c++ zip unzip
+	```
+  * With AdoptOpenJDK 9
+	 
+     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+
+  * With IBM SDK
+ 	 
+    * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+
+    
+* Ubuntu (16.04, 18.04, 19.04)
+
+ 	```bash
 	sudo apt-get install -y wget tar git libtool autoconf build-essential maven
 	```
-	 * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+  * With AdoptOpenJDK 9
+	 
+     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
 
-* With IBM SDK
-
-	```bash
-	sudo apt-get install -y wget tar git libtool autoconf build-essential maven
-	```
- 	* Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
-
+  * With IBM SDK
+ 	 
+    * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
 
 ##### 1.2) Build LevelDB JNI
@@ -82,22 +111,40 @@ export SOURCE_ROOT=/<source_root>/
    cd ${LEVELDBJNI_HOME}
    mvn clean install -P download -Plinux64-s390x –DskipTests
    jar -xvf ${LEVELDBJNI_HOME}/leveldbjni-linux64-s390x/target/leveldbjni-linux64-s390x-1.8.jar
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/<source_root>/leveldbjni/META-INF/native/linux64//s390x
+   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/leveldbjni/META-INF/native/linux64//s390x
    ```
    
 ##### 1.3) Build ZSTD JNI 
 
+* RHEL (7.4, 7.5, 7.6)
+```bash
+curl https://bintray.com/sbt/rpm/rpm | sudo tee /etc/yum.repos.d/bintray-sbt-rpm.repo
+sudo yum install -y sbt
+```
+
+* SLES (12-SP4, 15)
 ```bash
 cd $SOURCE_ROOT
+wget https://piccolo.link/sbt-1.2.8.zip
+unzip sbt-1.2.8.zip
+export PATH=$PATH:$SOURCE_ROOT/sbt/bin/
+```
+
+* Ubuntu (16.04, 18.04, 19.04)
+```bash
 echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
 sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
 sudo apt-get update
 sudo apt-get install sbt
+```
+
+```bash
+cd $SOURCE_ROOT
 git clone https://github.com/luben/zstd-jni.git
 cd zstd-jni
 git checkout v1.3.8-2
 sbt compile test package
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/<source_root>/zstd-jni/target/classes/linux/s390x/
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/$SOURCE_ROOT/zstd-jni/target/classes/linux/s390x/
 ```
 
 ##### 1.4) Set Environment Variables
@@ -205,35 +252,6 @@ index 5e0cf7d..3b919c7 100644
 
 ```
 
-* Add s390x support in `sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala`
-```diff
-diff --git a/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala  
-b/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
-index f57f07b..91e50ff 100644
---- a/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
-+++ b/sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala
-@@ -446,7 +446,7 @@ class ColumnarBatchSuite extends SparkFunSuite {
-
-       if (ByteOrder.nativeOrder().equals(ByteOrder.BIG_ENDIAN)) {
-         // Ensure array contains Little Endian floats
--        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN)
-+        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.BIG_ENDIAN)
-         Platform.putFloat(buffer, Platform.BYTE_ARRAY_OFFSET, bb.getFloat(0))
-         Platform.putFloat(buffer, Platform.BYTE_ARRAY_OFFSET + 4, bb.getFloat(4))
-       }
-@@ -530,7 +530,7 @@ class ColumnarBatchSuite extends SparkFunSuite {
-
-       if (ByteOrder.nativeOrder().equals(ByteOrder.BIG_ENDIAN)) {
-         // Ensure array contains Little Endian doubles
--        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.LITTLE_ENDIAN)
-+        val bb = ByteBuffer.wrap(buffer).order(ByteOrder.BIG_ENDIAN)
-         Platform.putDouble(buffer, Platform.BYTE_ARRAY_OFFSET, bb.getDouble(0))
-         Platform.putDouble(buffer, Platform.BYTE_ARRAY_OFFSET + 8, bb.getDouble(8))
-       }
-```
-   
-
-
 * Test case `metrics StatsD sink with Timer` failure can be resolved by doing the below change in `core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.scala`
 
 ```diff 
@@ -254,22 +272,18 @@ diff git --a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.s
 
 ```bash
 cd $SOURCE_ROOT/spark
-mv sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala.orig
+mv sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala
+sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala.orig
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ColumnarBatchSuite.scala.orig
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala.orig
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowWriterSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowWriterSuite.scala.orig
 mv sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowUtilsSuite.scala sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowUtilsSuite.scala.orig
 mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcFilterSuite.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcFilterSuite.scala.orig
-mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala
-sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala.orig
-mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala
-sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala.orig
-mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala
-sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala.orig
-mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala
-sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala.orig
-mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcReadBenchmark.scala
-sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcReadBenchmark.scala.orig
+mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala.orig
+mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala.orig
+mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala.orig
+mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala.orig
+mv sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcReadBenchmark.scala sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcReadBenchmark.scala.orig
 ```
 
 ```bash
