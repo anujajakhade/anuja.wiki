@@ -50,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
     * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
   * Install maven	
-	```
+	```bash
 	cd $SOURCE_ROOT
 	wget http://mirrors.estointernet.in/apache/maven/maven-3/3.6.1/binaries/apache-maven-3.6.1-bin.tar.gz 
 	tar -xvf apache-maven-3.6.1-bin.tar.gz
