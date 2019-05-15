@@ -1,11 +1,10 @@
 ## Building Apache Spark
 
-
 The instructions provided below specify the steps to build Apache Spark version 2.3.2 in Standalone Mode on Linux on IBM Z for the following distributions:
+
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12-SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
-
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +27,7 @@ export SOURCE_ROOT=/<source_root>/
 	```
   * With AdoptOpenJDK 9
 	 
-     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/tag/jdk8u202-b08_openj9-0.12.1)
 
   * With IBM SDK
  	 
@@ -38,12 +37,12 @@ export SOURCE_ROOT=/<source_root>/
 * SLES (12-SP4, 15)
 
  	```bash
-	sudo sudo zypper install -y wget tar git libtool autoconf gcc make  gcc-c++ zip unzip
+	sudo zypper install -y wget tar git libtool autoconf gcc make  gcc-c++ zip unzip
 	``` 
 
 	* With AdoptOpenJDK 9
 	 
-     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/tag/jdk8u202-b08_openj9-0.12.1)
 
   * With IBM SDK
  	 
@@ -63,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
 	```
   * With AdoptOpenJDK 9
 	 
-     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/archive.html?variant=openjdk8&jvmVariant=openj9)
+     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/tag/jdk8u202-b08_openj9-0.12.1)
 
   * With IBM SDK
  	 
@@ -118,7 +117,7 @@ export SOURCE_ROOT=/<source_root>/
    cd ${LEVELDBJNI_HOME}
    mvn clean install -P download -Plinux64-s390x –DskipTests
    jar -xvf ${LEVELDBJNI_HOME}/leveldbjni-linux64-s390x/target/leveldbjni-linux64-s390x-1.8.jar
-   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/leveldbjni/META-INF/native/linux64//s390x
+   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/leveldbjni/META-INF/native/linux64/s390x
    ```
    
 ##### 1.3) Build ZSTD JNI 
@@ -156,9 +155,8 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/$SOURCE_ROOT/zstd-jni/target/classes/li
 
 ##### 1.4) Set Environment Variables
 ```bash
-export JAVA_HOME=/<path to JDK>/
-export PATH=$JAVA_HOME/bin:$PATH
 export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
+export HADOOP_USER_NAME="hadoop" ( IBM SDK only )
 ulimit -s unlimited
 ulimit -n 999999
 ```
@@ -275,7 +273,7 @@ diff git --a/core/src/test/scala/org/apache/spark/metrics/sink/StatsdSinkSuite.s
    val socket = new DatagramSocket
 ```
 
-* Test cases from `HIVE` and `SQL` module fail with a known issue, and hence can be ignored. To avoid running those test move the related files using the commands given below.
+* Test cases from `HIVE` and `SQL` module fail with a known issue. To avoid running those test move the related files using the commands given below.
 
 ```bash
 cd $SOURCE_ROOT/spark
@@ -315,6 +313,7 @@ _**Note:**_
 1. Scala Test cases of `Kafka 0.10 Source for Structured Streaming` gets aborted. However they pass when run individually.
 2. `Safe getSimpleName` test fails on x86 as well, hence failure can be ignored.
 3. `org.apache.spark.unsafe.hash.Murmur3_x86_32Suite` test is x86 specific test case. Hence failure can be ignored.
+4. Test Failures related to HIVE, Kafka, Hadoop, ORC are neglected since this packages and their related test cases are not part of spark standalone build. 
 
 #### Step 3. Apache Spark Shell 
 ```bash
@@ -333,6 +332,3 @@ https://spark.apache.org/docs/latest/spark-standalone.html
 https://issues.apache.org/jira/browse/SPARK-20984
 
 https://issues.apache.org/jira/browse/ARROW-3476
-
-## Use case References
-https://www.tutorialspoint.com/pyspark/pyspark_quick_guide.htm
