@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Apache Spark version 2.3.2 in Standalone Mode on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12-SP4, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
@@ -11,10 +11,22 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
+#### Step 1 : Build using script
 
-#### Step 1. Building Apache Spark
+If you want to build Spark using manual steps, go to STEP 2.
 
-##### 1.1) Install the dependencies
+Use the following commands to build Spark using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh
+
+# Build Spark
+bash build_spark.sh   
+```
+
+#### Step 2. Building Apache Spark
+
+##### 2.1) Install the dependencies
 
 ```
 export SOURCE_ROOT=/<source_root>/
@@ -22,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.4, 7.5, 7.6)
 
  	```bash
-	sudo yum groupinstall 'Development Tools' 
+	sudo yum groupinstall -y 'Development Tools' 
 	sudo yum install -y wget tar git libtool autoconf maven make
 	```
   * With AdoptOpenJDK 9
@@ -69,7 +81,7 @@ export SOURCE_ROOT=/<source_root>/
     * Download and Install IBM SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
 
-##### 1.2) Build LevelDB JNI
+##### 2.2) Build LevelDB JNI
 	
 * Download and configure Snappy     
   
@@ -120,7 +132,7 @@ export SOURCE_ROOT=/<source_root>/
    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/leveldbjni/META-INF/native/linux64/s390x
    ```
    
-##### 1.3) Build ZSTD JNI 
+##### 2.3) Build ZSTD JNI 
 
 * RHEL (7.4, 7.5, 7.6)
 ```bash
@@ -153,7 +165,7 @@ sbt compile test package
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/$SOURCE_ROOT/zstd-jni/target/classes/linux/s390x/
 ```
 
-##### 1.4) Set Environment Variables
+##### 2.4) Set Environment Variables
 ```bash
 export MAVEN_OPTS="-Xmx2g -XX:ReservedCodeCacheSize=512m"
 export HADOOP_USER_NAME="hadoop" ( IBM SDK only )
@@ -161,7 +173,7 @@ ulimit -s unlimited
 ulimit -n 999999
 ```
 
-#### Step 2. Build Apache Spark
+#### Step 3. Build Apache Spark
 
 
 ```bash
@@ -295,7 +307,7 @@ cd $SOURCE_ROOT/spark
 ./build/mvn -DskipTests clean package
 ```
 
-#### Step 3. Run the test cases (Optional)
+#### Step 4. Run the test cases (Optional)
 * Java Tests 
 	```bash
 	cd $SOURCE_ROOT/spark
@@ -315,7 +327,7 @@ _**Note:**_
 3. `org.apache.spark.unsafe.hash.Murmur3_x86_32Suite` test is x86 specific test case. Hence failure can be ignored.
 4. Test Failures related to HIVE, Kafka, Hadoop, ORC are neglected since this packages and their related test cases are not part of spark standalone build. 
 
-#### Step 3. Apache Spark Shell 
+#### Step 5. Apache Spark Shell 
 ```bash
 cd $SOURCE_ROOT/spark
 ./bin/spark-shell
