@@ -36,6 +36,8 @@ export SOURCE_ROOT=/<source_root>/
 	./bootstrap
 	make
 	sudo make install
+        export PATH=/usr/local/bin/:$/PATH
+        export CMAKE_ROOT=/home/test/cmake/cmake-3.12.4 (check id needed add)
 	```
 
   * Boost  
@@ -46,6 +48,8 @@ export SOURCE_ROOT=/<source_root>/
      bash bootstrap.sh
      ./b2
      ./b2 install
+     sudo ln -s /home/test/boost_1_70_0/boost /usr/include/boost
+     export BOOST_LIBRARYDIR=/home/test/boost_1_70_0/stage/lib/
      ```
  
 
