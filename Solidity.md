@@ -37,6 +37,18 @@ export SOURCE_ROOT=/<source_root>/
 	make
 	sudo make install
 	```
+
+  * Boost  
+      ```
+     wget https://dl.bintray.com/boostorg/release/1.70.0/source/boost_1_70_0.tar.gz
+     tar -xvf boost_1_70_0.tar.gz
+     cd boost_1_70_0
+     bash bootstrap.sh
+     ./b2
+     ./b2 install
+     ```
+ 
+
 * Ubuntu (16.04, 18.04, 19.04)
 
  	```bash
