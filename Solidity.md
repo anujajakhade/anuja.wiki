@@ -23,7 +23,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.4, 7.5, 7.6)
 
  	```bash
-	sudo yum groupinstall -y 'Development Tools' 
+	sudo yum groupinstall -y 'Development Tools' git wget tar gmp-devel
 	```
          
   * Cmake
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
 
  	```bash
     sudo apt-get update
-	sudo apt-get install -y cmake make build-essential libgmp-dev antlr  libantlr-dev python libboost-all-dev
+	sudo apt-get install -y cmake make build-essential libgmp-dev antlr  libantlr-dev python libboost-all-dev git wget tar
 	```
 
 
