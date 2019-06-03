@@ -1,0 +1,83 @@
+## Building Ethereum Solidity
+
+The instructions provided below specify the steps to build Apache Spark version v0.5.9 in Standalone Mode on Linux on IBM Z for the following distributions:
+
+* RHEL (7.4, 7.5, 7.6)
+* SLES (12 SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
+
+_**General Notes:**_ 	 
+* _When following the steps below please use a standard permission user unless otherwise specified._
+
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
+#### Step 1 : Build using script
+
+If you want to build Spark using manual steps, go to STEP 2.
+
+Use the following commands to build Spark using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh
+
+# Build Spark
+bash build_spark.sh   
+```
+
+#### Step 2. Building Ethereum Solidity
+
+##### 2.1) Install the dependencies
+
+```
+export SOURCE_ROOT=/<source_root>/
+```
+* RHEL (7.4, 7.5, 7.6)
+
+ 	```bash
+	sudo yum groupinstall -y 'Development Tools' 
+	```
+    * Ubuntu (16.04, 18.04, 19.04)
+
+ 	```bash
+    sudo apt-get update
+	sudo apt-get install -y cmake make build-essential libgmp-dev antlr  libantlr-dev python libboost-all-dev
+	```
+
+
+##### 2.2) Build Z3
+	
+* Download and build Z3
+  
+    ```bash
+   git clone https://github.com/Z3Prover/z3.git
+   cd z3/
+   git checkout z3-4.8.4
+   python scripts/mk_make.py
+   sudo apt-get install -y python
+   python scripts/mk_make.py
+   cd build
+   make
+   sudo make install
+    ```
+##### 2.2) Build Solidity
+ 
+   ```bash
+   git clone https://github.com/ethereum/solidity.git
+   cd solidity/
+   git checkout v0.5.9
+   mkdir build
+   cd build
+   cmake ..
+   make
+   sudo make install
+   ```
+   
+#### Step 3) Run the test cases
+
+```bash
+./scripts/soltest.sh --no-ipc --no-smt
+```
+
+## References
+
+https://solidity.readthedocs.io/en/v0.5.9/contributing.html#running-the-compiler-tests
