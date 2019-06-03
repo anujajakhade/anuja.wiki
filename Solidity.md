@@ -25,7 +25,19 @@ export SOURCE_ROOT=/<source_root>/
  	```bash
 	sudo yum groupinstall -y 'Development Tools' 
 	```
-    * Ubuntu (16.04, 18.04, 19.04)
+         
+  * Cmake
+ 	```
+	mkdir cmake
+	cd cmake
+	wget https://github.com/Kitware/CMake/releases/download/v3.12.4/cmake-3.12.4.tar.gz
+	tar -xf cmake-3.12.4.tar.gz
+	cd cmake-3.12.4
+	./bootstrap
+	make
+	sudo make install
+	```
+* Ubuntu (16.04, 18.04, 19.04)
 
  	```bash
     sudo apt-get update
