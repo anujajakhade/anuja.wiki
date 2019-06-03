@@ -11,20 +11,9 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-#### Step 1 : Build using script
 
-If you want to build Spark using manual steps, go to STEP 2.
 
-Use the following commands to build Spark using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh). Please make sure you have wget installed.
-    
-```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/build_spark.sh
-
-# Build Spark
-bash build_spark.sh   
-```
-
-#### Step 2. Building Ethereum Solidity
+#### Step 1. Building Ethereum Solidity
 
 ##### 2.1) Install the dependencies
 
