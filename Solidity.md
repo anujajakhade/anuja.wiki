@@ -23,7 +23,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.4, 7.5, 7.6)
 
  	```bash
-	sudo yum groupinstall -y 'Development Tools' git wget tar gmp-devel which
+	sudo yum groupinstall -y 'Development Tools' git wget tar gmp-devel which python python-devel
 	```
          
   * Cmake
