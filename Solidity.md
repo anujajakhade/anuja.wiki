@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
 
  	```bash
     sudo apt-get update
-	sudo apt-get install -y cmake make build-essential libgmp-dev antlr  libantlr-dev python libboost-all-dev git wget tar
+	sudo apt-get install -y cmake make build-essential libgmp-dev python libboost-all-dev git wget tar
 	```
 
 
