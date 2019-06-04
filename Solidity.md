@@ -27,12 +27,13 @@ export SOURCE_ROOT=/<source_root>/
 	```
          
   * Cmake
+
  	```
-wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
-tar -xzf cmake-3.5.2.tar.gz
-cd cmake-3.5.2
-./configure --prefix=/usr/local
-make && sudo make install
+       wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
+       tar -xzf cmake-3.5.2.tar.gz
+       cd cmake-3.5.2
+       ./configure --prefix=/usr/local
+       make && sudo make install
 	```
 
   * Boost  
