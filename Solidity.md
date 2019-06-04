@@ -28,16 +28,11 @@ export SOURCE_ROOT=/<source_root>/
          
   * Cmake
  	```
-	mkdir cmake
-	cd cmake
-	wget https://github.com/Kitware/CMake/releases/download/v3.12.4/cmake-3.12.4.tar.gz
-	tar -xf cmake-3.12.4.tar.gz
-	cd cmake-3.12.4
-	./bootstrap
-	make
-	sudo make install
-        export PATH=/usr/local/bin/:$/PATH
-        export CMAKE_ROOT=/home/test/cmake/cmake-3.12.4 (check id needed add)
+wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
+tar -xzf cmake-3.5.2.tar.gz
+cd cmake-3.5.2
+./configure --prefix=/usr/local
+make && sudo make install
 	```
 
   * Boost  
