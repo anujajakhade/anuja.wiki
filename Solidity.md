@@ -88,8 +88,8 @@ export SOURCE_ROOT=/<source_root>/
 #### Step 3) Run the test cases
 
 ```bash
-./scripts/tests.sh
-./scripts/soltest.sh --no-ipc --no-smt
+./scripts/tests.sh                           #commandline tests
+./scripts/soltest.sh --no-ipc --no-smt       #unit-tests
 ```
 
 ## References
