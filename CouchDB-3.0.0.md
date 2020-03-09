@@ -43,7 +43,7 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
 * Ubuntu 16.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config gcc python3 python3-pip python3-venv curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev
+  sudo apt-get install -y build-essential pkg-config gcc curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev
   ``` 
 Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
