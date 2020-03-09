@@ -57,7 +57,7 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
 
-#### 1.3) Install git 2.16.0 (Only for RHEL)
+#### 1.3) Install git 2.16.0 (Only for RHEL 7.x)
   ```bash
   cd $SOURCE_ROOT
   wget https://github.com/git/git/archive/v2.16.0.tar.gz
