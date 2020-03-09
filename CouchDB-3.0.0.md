@@ -43,13 +43,13 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
 * Ubuntu 16.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool gcc python3 python3-pip python3-venv curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev
+  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool gcc python3 python3-pip python3-venv curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev locales
   ```
 
 * Ubuntu 18.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev
+  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev locales
 
   sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
@@ -89,6 +89,7 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
   cd elixir
   git checkout v1.10.2
   export LANG=en_US.UTF-8 
+  sudo locale-gen en_US.UTF-8
   make
   sudo make install
   ```
