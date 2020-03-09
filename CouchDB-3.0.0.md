@@ -68,16 +68,7 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
   make
   sudo make install
   ```
-#### 1.3) Install elixir 
-  ```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/elixir-lang/elixir.git
-  cd elixir
-  git checkout v1.10.2
-  export LANG=en_US.UTF-8
-  make
-  sudo make install
-  ```
+
 #### 1.4) Install Erlang 22.2
 
   ```bash
@@ -87,6 +78,17 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
   cd otp_src_22.2
   export ERL_TOP=$SOURCE_ROOT/otp_src_22.2
   ./configure --prefix=/usr
+  make
+  sudo make install
+  ```
+
+#### 1.3) Install elixir 
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/elixir-lang/elixir.git
+  cd elixir
+  git checkout v1.10.2
+  export LANG=en_US.UTF-8
   make
   sudo make install
   ```
