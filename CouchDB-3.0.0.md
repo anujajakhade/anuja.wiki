@@ -39,13 +39,14 @@ export SOURCE_ROOT=/<source_root>
   ```bash
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel 
   ```
-Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
+   * Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
+
 * Ubuntu 16.04
   ```bash
   sudo apt-get update
   sudo apt-get install -y build-essential pkg-config gcc curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev
   ``` 
-Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
+   * Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
 * Ubuntu 18.04
   ```bash
@@ -247,8 +248,8 @@ sudo $SOURCE_ROOT/couchdb/dev/run &
 
 #### 2.3) Verify the output of CouchDB server by using `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"2.3.1","git_sha":"07ea0c7","uuid":"fake_uuid_for_dev","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"3.0.0","git_sha":"03a77db","uuid":"fake_uuid_for_dev","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 
 ### References:
-[CouchDB 2.3.1 Documentation](http://docs.couchdb.org/en/2.3.1/index.html)
+[CouchDB 3.0.0 Documentation](http://docs.couchdb.org/en/3.0.0/index.html)
