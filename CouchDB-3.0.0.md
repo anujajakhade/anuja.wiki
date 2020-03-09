@@ -88,7 +88,7 @@ Install Python from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-
   git clone https://github.com/elixir-lang/elixir.git
   cd elixir
   git checkout v1.10.2
-  export LANG=en_US.UTF-8
+  export LANG=en_US.UTF-8 
   make
   sudo make install
   ```
