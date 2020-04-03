@@ -69,16 +69,15 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     cd wolfssl
     git checkout 4.3.0
     bash autogen.sh
-
     ```
-
+    * Modify the file `wolfssl/wolfcrypt/types.h`
     ```diff
    @@ -104,7 +104,7 @@
      /* These platforms have 64-bit CPU registers.  */
      #if (defined(__alpha__) || defined(__ia64__) || defined(_ARCH_PPC64) || \
           defined(__mips64)  || defined(__x86_64__) || defined(_M_X64)) || \
--         defined(__aarch64__) || defined(__sparc64__) || \
-+         defined(__aarch64__) || defined(__sparc64__) || defined(__s390x__ ) || \
+     -         defined(__aarch64__) || defined(__sparc64__) || \
+     +         defined(__aarch64__) || defined(__sparc64__) || defined(__s390x__ ) || \
          (defined(__riscv_xlen) && (__riscv_xlen == 64))
          typedef word64 wolfssl_word;
          #define WC_64BIT_CPU
