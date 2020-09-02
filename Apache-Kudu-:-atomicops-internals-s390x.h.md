@@ -1,3 +1,4 @@
+```
 // Protocol Buffers - Google's data interchange format
 // Copyright 2012 Google Inc.  All rights reserved.
 //
@@ -215,3 +216,4 @@ inline Atomic64 Release_Load(volatile const Atomic64* ptr) {
 }  // namespace base
 
 #endif  // GUTIL_ATOMICOPS_INTERNALS_S390X_GCC_H_
+```
