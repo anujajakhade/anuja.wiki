@@ -1,4 +1,9 @@
-aroot@ecos0046:/home/ecos/namrata/kudu# git diff
+```
+sudo apt-get install -y apt-get install llvm-9 llvm-9-dev libc++abi-9-dev libc++-9-dev
+sudo apt-get install -y protobuf-compiler
+```
+
+* Diff of the changes
 ```diff --git a/CMakeLists.txt b/CMakeLists.txt
 index b34c8b2e0..f994c8ebc 100644
 --- a/CMakeLists.txt
