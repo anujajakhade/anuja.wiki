@@ -1,5 +1,5 @@
 ```
-sudo apt-get install -y apt-get install llvm-9 llvm-9-dev libc++abi-9-dev libc++-9-dev
+sudo apt-get install llvm-9 llvm-9-dev libc++abi-9-dev libc++-9-dev
 sudo apt-get install -y protobuf-compiler
 ```
 
