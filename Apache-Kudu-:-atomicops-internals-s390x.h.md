@@ -1,5 +1,4 @@
-```
-// Protocol Buffers - Google's data interchange format
+```// Protocol Buffers - Google's data interchange format
 // Copyright 2012 Google Inc.  All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
@@ -129,6 +128,13 @@ inline Atomic32 Release_AtomicExchange(volatile Atomic32* ptr,
   return NoBarrier_AtomicExchange(ptr, new_value);
 }
 
+inline Atomic32 Acquire_AtomicExchange(volatile Atomic32* ptr,
+                                       Atomic32 new_value) {
+  Atomic32 value = NoBarrier_AtomicExchange(ptr, new_value);
+  MemoryBarrier();
+  return value;
+}
+
 
 inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
                                          Atomic64 old_value,
@@ -216,4 +222,3 @@ inline Atomic64 Release_Load(volatile const Atomic64* ptr) {
 }  // namespace base
 
 #endif  // GUTIL_ATOMICOPS_INTERNALS_S390X_GCC_H_
-```
