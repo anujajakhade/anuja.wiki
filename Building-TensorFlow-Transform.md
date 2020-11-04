@@ -35,13 +35,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   * Ubuntu (16.04, 18.04)
  ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential libjemalloc-dev libboost-dev libboost-filesystem-dev libboost-system-dev libboost-regex-dev autoconf flex bison
+  sudo apt-get install -y build-essential libffi-dev libjemalloc-dev libboost-dev libboost-filesystem-dev libboost-system-dev libboost-regex-dev autoconf flex bison
  ```
  
   * Ubuntu (20.04)
  ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential cmake libjemalloc-dev libboost-dev libboost-filesystem-dev libboost-system-dev libboost-regex-dev autoconf flex bison
+  sudo apt-get install -y build-essential cmake libffi-dev libjemalloc-dev libboost-dev libboost-filesystem-dev libboost-system-dev libboost-regex-dev autoconf flex bison
  ```
 
 #### 1.3)  Build and Install TensorFlow
@@ -119,7 +119,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 #### 1.6) Install TensorFlow Transform from binary
 
   ```shell
-    sudo pip3 install tensorflow-transform==2.2.0
+    sudo pip3 install tensorflow-transform==0.22.0
   ```
 
 #### 1.7)  Install TensorFlow Transform from source (optional)
