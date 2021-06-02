@@ -146,7 +146,6 @@ USER root
 #RUN if [ -f /etc/yum.repos.d/CentOS-Sources.repo ]; then sed -i 's/altarch/centos/g' /etc/yum.repos.d/CentOS-Sources.repo; fi
 RUN sudo zypper ref -s && sudo zypper install -y rpm-build rpmlint pkg-config libsystemd0 systemd-devel
 RUN sudo zypper install -y cmake device-mapper-devel git glibc-devel-static libseccomp-devel libtool selinux-policy-devel
-RUN curl -o slirp4netns --fail -L https://github.com/rootless-containers/slirp4netns/releases/download/v1.1.10/slirp4netns-$(uname -m) && chmod +x slirp4netns && pwd && wget https://github.com/containers/fuse-overlayfs/releases/download/v1.5.0/fuse-overlayfs-s390x && chmod +x fuse-overlayfs-s390x && pwd && cp slirp4netns /usr/local/bin && cp fuse-overlayfs-s390x fuse-overlayfs && cp fuse-overlayfs-s390x /usr/local/bin
 COPY SPECS /usr/src/packages/SPECS
 COPY rpmbuild/SOURCES/ /usr/src/packages/SOURCES/
 RUN ls /usr/src/packages/SPECS && sudo find / -iname plugin-installers.tgz && mkdir -p /root/rpmbuild/SPECS/ && cp -r /usr/src/packages/SPECS/* /root/rpmbuild/SPECS/
