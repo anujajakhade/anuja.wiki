@@ -212,3 +212,25 @@ COPY --from=golang /usr/local/go /usr/local/go
 WORKDIR /root/rpmbuild
 ENTRYPOINT ["/usr/bin/rpmbuild"]
 ```
+
+
+## Final Installation 
+```
+mkdir -p /home/test/repo/
+sudo chown -R root.root /home/test/repo/
+#copy all rpms to repo folder
+sudo cp * /home/test/repo/
+sudo zypper install createrepo
+sudo createrepo /home/test/repo/
+sudo chmod -R o-w+r /home/test/repo/
+sudo vi /etc/zypp/repos.d/myrepo.repo  #/etc/zypp/repos.d
+
+[local]
+name=Local Docker-ce Repo
+baseurl=file:///home/test/repo/
+enabled=1
+gpgcheck=0
+
+
+sudo zypper install docker-ce
+```
