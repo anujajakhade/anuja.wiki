@@ -232,4 +232,5 @@ gpgcheck=0
 
 
 sudo zypper install docker-ce
+#For SLES 15 need to enable the repo https://software.opensuse.org/ and copy policycoreutils inside the container/system where your are installing docker rpms.
 ```
