@@ -1,4 +1,4 @@
-## Build containerd binaries
+## Build 
 ```
 1. cd $SOURCE_ROOT/go/src/github.com/docker
 2. PACKAGE_VERSION="20.10.7"
