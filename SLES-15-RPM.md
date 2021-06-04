@@ -238,6 +238,9 @@ sudo make install
 ```
 rpmbuild -bb policycoreutils.spec
 rpmbuild -bb checkpolicy.spec
+cp /usr/src/packages/RPMS/s390x/policycoreutils-3.2-1.s390x.rpm /$SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm/sles-15
+cp /usr/src/packages/RPMS/s390x/checkpolicy-3.2.61.1-1.s390x.rpm /$SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm/sles-15
+
 ```
 
 ```
@@ -261,7 +264,9 @@ name=Local Docker-ce Repo
 baseurl=file:///home/test/repo/
 enabled=1
 gpgcheck=0
+
 zypper addrepo https://download.opensuse.org/repositories/security:SELinux/SLE_15_SP2/security:SELinux.repo
 zypper refresh
+cp  /usr/src/packages/RPMS/s390x/policycoreutils-3.2-1.s390x.rpm /home/test/repo/ 
 sudo zypper install -y docker-ce
 ```
