@@ -244,3 +244,24 @@ rpmbuild -bb checkpolicy.spec
 cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
 9.  make VERSION=$PACKAGE_VERSION sles
 ```
+
+# Installation
+```
+mkdir -p /home/test/repo/
+sudo chown -R root.root /home/test/repo/
+#copy all rpms to repo folder
+sudo cp * /home/test/repo/
+sudo zypper install createrepo
+sudo createrepo /home/test/repo/
+sudo chmod -R o-w+r /home/test/repo/
+sudo vi /etc/zypp/repos.d/myrepo.repo  #/etc/zypp/repos.d
+
+[local]
+name=Local Docker-ce Repo
+baseurl=file:///home/test/repo/
+enabled=1
+gpgcheck=0
+zypper addrepo https://download.opensuse.org/repositories/security:SELinux/SLE_15_SP2/security:SELinux.repo
+zypper refresh
+sudo zypper install -y docker-ce
+```
