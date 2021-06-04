@@ -1,6 +1,6 @@
-## Build 
 
-Build containerd RPMS
+
+* Build containerd RPMS
 
 ```
 1. cd $SOURCE_ROOT/go/src/github.com/docker
@@ -89,8 +89,8 @@ index 04caeeb..869a784 100644
 5. make REF=v1.5.2 BUILD_IMAGE=ecos0003:5000/jenkins_slave_sles:15-sp1 build
 ```
 
-```
 
+* Build DOCKER-CE RPMS
 
 ```bash
 1. cd $SOURCE_ROOT/go/src/github.com/docker
@@ -341,7 +341,7 @@ cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
 9.  make VERSION=$PACKAGE_VERSION sles
 ```
 
-# Installation
+* Installing the RPMS
 
 ```bash
 mkdir -p /home/test/repo/
