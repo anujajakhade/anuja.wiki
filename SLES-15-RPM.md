@@ -1,4 +1,97 @@
 ## Build 
+
+Build containerd RPMS
+
+```
+1. cd $SOURCE_ROOT/go/src/github.com/docker
+2. git clone https://github.com/docker/containerd-packaging
+3. cd containerd-packaging
+```
+
+4. Do the following changes 
+```diff
+diff --git a/Makefile b/Makefile
+index 201c10f..e8e9b84 100644
+--- a/Makefile
++++ b/Makefile
+@@ -14,7 +14,7 @@
+
+ include common/common.mk
+
+-BUILD_IMAGE=centos:7
++BUILD_IMAGE=ecos0003:5000/sles:12-sp5
+ BUILD_TYPE=$(shell ./scripts/deb-or-rpm $(BUILD_IMAGE))
+ BUILD_BASE=$(shell ./scripts/determine-base $(BUILD_IMAGE))
+
+@@ -89,13 +89,12 @@ build:
+        @echo "golang image : $(GOLANG_IMAGE)"
+        @echo "--------------------------------------------------------------------"
+
+       @docker pull "$(BUILD_IMAGE)"
+        @if [ -z "$(BUILD_BASE)" ]; then echo "Invalid build image $(BUILD_IMAGE) no build base found"; exit 1; fi
+        @if [ -z "$(BUILD_TYPE)" ]; then echo "Invalid build image $(BUILD_IMAGE) no build type found"; exit 1; fi
+
+        @set -x; DOCKER_BUILDKIT=1 docker build \
+-               --pull \
+                --build-arg GOLANG_IMAGE="$(GOLANG_IMAGE)" \
+                --build-arg BUILD_IMAGE="$(BUILD_IMAGE)" \
+                --build-arg BASE="$(BUILD_BASE)" \
+diff --git a/dockerfiles/rpm.dockerfile b/dockerfiles/rpm.dockerfile
+index 0382ae0..56cc4a2 100644
+--- a/dockerfiles/rpm.dockerfile
++++ b/dockerfiles/rpm.dockerfile
+@@ -15,7 +15,7 @@
+ #   See the License for the specific language governing permissions and
+ #   limitations under the License.
+
+-ARG BUILD_IMAGE=centos:7
++ARG BUILD_IMAGE=ecos0003:5000/jenkins_slave_sles:12-sp5
+ ARG BASE=centos
+ ARG GOLANG_IMAGE=golang:latest
+
+diff --git a/rpm/containerd.spec b/rpm/containerd.spec
+index 04caeeb..869a784 100644
+--- a/rpm/containerd.spec
++++ b/rpm/containerd.spec
+@@ -58,7 +58,7 @@ Source3: runc
+ %if "%{?dist}" != ".amzn2"
+ Requires: container-selinux >= 2:2.74
+ %endif
+-Requires: libseccomp
++Requires: libseccomp2=2.3.1
+ %endif
+ BuildRequires: make
+ BuildRequires: gcc
+@@ -66,13 +66,13 @@ BuildRequires: systemd
+ BuildRequires: libseccomp-devel
+
+ # Should only return true if `el8` (rhel8) is NOT defined
+-%if 0%{!?el8:1}
+-%if 0%{?suse_version}
+-BuildRequires: libbtrfs-devel
+-%else
+-BuildRequires: btrfs-progs-devel
+-%endif
+-%endif
++#%if 0%{!?el8:1}
++#%if 0%{?suse_version}
++#BuildRequires: libbtrfs-devel
++#%else
++#BuildRequires: btrfs-progs-devel
++#%endif
++#%endif
+
+ %{?systemd_requires}
+
+
+```
+```
+5. make REF=v1.5.2 BUILD_IMAGE=ecos0003:5000/jenkins_slave_sles:15-sp1 build
+```
+
+```
+
+
 ```bash
 1. cd $SOURCE_ROOT/go/src/github.com/docker
 2. PACKAGE_VERSION="20.10.7"
