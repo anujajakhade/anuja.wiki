@@ -78,7 +78,7 @@ index f4e60b1..ae081d9 100644
 
 6. Create a `docker-ce-packaging/rpm/sles-15/Dockerfile` with contents below
 
-```
+```bash
 ARG GO_IMAGE
 ARG DISTRO=sles
 ARG SUITE=15.2
@@ -125,7 +125,122 @@ COPY --from=golang /usr/local/go /usr/local/go
 WORKDIR /root/rpmbuild
 ENTRYPOINT ["/usr/bin/rpmbuild"]
 ```
+7.Generate rpm for policycoreutils and checkpolicy
 
 ```
-6.  make VERSION=$PACKAGE_VERSION sles
+sudo zypper install -y rpmbuild
+cd /usr/src/package/SPECS
+```
+**NOTE: While generating rpms make sure that all required tar files are in BUILD dir**
+
+* Create `checkpolicy.spec` in `/usr/src/package/SPECS`
+```bash
+# spec file for package slirp4netns
+#
+# Copyright (c) 2021 SUSE LINUX Products GmbH, Nuernberg, Germany.
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+# Please submit bugfixes or comments via http://bugs.opensuse.org/
+#
+
+Name:           checkpolicy
+Version:        3.2.61.1
+Release:        1%{?dist}
+Group:          System Environment/Base
+Summary:        policycoreutils package
+License:        GPLv3+
+%description
+
+%configure
+
+%install
+mkdir -p %{buildroot}/
+cp -r ./* %{buildroot}/
+sudo zypper install wget tar gcc7 make gzip bison libsepol-devel flex
+tar -xvf libsepol-3.2.tar.gz
+cd libsepol-3.2
+make CC=gcc
+cd ..
+tar -xvf checkpolicy-3.2.tar.gz
+cd checkpolicy-3.2
+make CC=gcc
+
+
+%clean
+%files
+/*
+```
+* Create `policycoreutils ` in `/usr/src/package/SPECS`
+```bash
+#
+# spec file for package slirp4netns
+#
+# Copyright (c) 2021 SUSE LINUX Products GmbH, Nuernberg, Germany.
+#
+# All modifications and additions to the file contributed by third parties
+# remain the property of their copyright owners, unless otherwise agreed
+# upon. The license for this file, and modifications and additions to the
+# file, is the same license as for the pristine package itself (unless the
+# license for the pristine package is not an Open Source License, in which
+# case the license is the MIT License). An "Open Source License" is a
+# license that conforms to the Open Source Definition (Version 1.9)
+# published by the Open Source Initiative.
+
+# Please submit bugfixes or comments via http://bugs.opensuse.org/
+#
+
+Name:           policycoreutils
+Version:        3.2
+Release:        1%{?dist}
+Group:          System Environment/Base
+Summary:        policycoreutils package
+License:        GPLv3+
+%description
+
+%configure
+
+%install
+mkdir -p %{buildroot}/
+cp -r ./* %{buildroot}/
+sudo zypper install -y gzip make gcc7 flex libbz2-devel libsemanage-devel gettext bison wget tar
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 7
+tar -xvf libsepol-3.2.tar.gz
+cd libsepol-3.2
+make CC=gcc
+sudo make install
+cd ..
+tar -xvf libselinux-3.2.tar.gz
+cd libselinux
+make CC=gcc
+sudo make install
+cd ..
+tar -xvf policycoreutils-3.2.tar.gz
+cd policycoreutils-3.2
+make CC=gcc
+sudo make install
+
+
+
+%clean
+%files
+/*
+
+```
+8. Build rpms using commmand
+```
+rpmbuild -bb policycoreutils.spec
+rpmbuild -bb checkpolicy.spec
+```
+
+```
+cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
+9.  make VERSION=$PACKAGE_VERSION sles
 ```
