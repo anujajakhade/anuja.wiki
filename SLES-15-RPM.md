@@ -341,7 +341,7 @@ cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
 9.  make VERSION=$PACKAGE_VERSION sles
 ```
 
-* Installing the RPMS
+* Installing the `docker-ce-*` RPMS
 
 ```bash
 mkdir -p /home/test/repo/
