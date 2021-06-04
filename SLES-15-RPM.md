@@ -1,5 +1,5 @@
 ## Build 
-```
+```bash
 1. cd $SOURCE_ROOT/go/src/github.com/docker
 2. PACKAGE_VERSION="20.10.7"
 3. git clone --depth 1 -b 20.10 https://github.com/docker/docker-ce-packaging
@@ -127,7 +127,7 @@ ENTRYPOINT ["/usr/bin/rpmbuild"]
 ```
 7.Generate rpm for policycoreutils and checkpolicy
 
-```
+```bash
 sudo zypper install -y rpmbuild
 cd /usr/src/package/SPECS
 ```
@@ -235,7 +235,7 @@ sudo make install
 
 ```
 8. Build rpms using commmand
-```
+```bash
 rpmbuild -bb policycoreutils.spec
 rpmbuild -bb checkpolicy.spec
 cp /usr/src/packages/RPMS/s390x/policycoreutils-3.2-1.s390x.rpm /$SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm/sles-15
@@ -243,13 +243,14 @@ cp /usr/src/packages/RPMS/s390x/checkpolicy-3.2.61.1-1.s390x.rpm /$SOURCE_ROOT/g
 
 ```
 
-```
+```bash
 cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
 9.  make VERSION=$PACKAGE_VERSION sles
 ```
 
 # Installation
-```
+
+```bash
 mkdir -p /home/test/repo/
 sudo chown -R root.root /home/test/repo/
 #copy all rpms to repo folder
