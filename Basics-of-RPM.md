@@ -67,6 +67,7 @@ You'll need the following components
 ### Sample SPEC file for creating a rpm from the existing binary 
 
 The spec file, short for specification file, defines all the actions the rpmbuild command should take to build your application, as well as all the actions necessary for the rpm command to install and remove the application. Each source RPM should have the necessary spec file for building a binary RPM.
+
 `policycoreutils.spec`
 ```bash
 # Copyright (c) 2021 SUSE LINUX Products GmbH, Nuernberg, Germany.
