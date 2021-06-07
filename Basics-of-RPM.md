@@ -43,7 +43,7 @@ eg. containerd.io-1.5.2-3.s390x.rpm
 `rpmbuild` command is used to build a rpm using the spec file. For that we need to do  yum / zypper  install rpm-build.
 rpm-build will automatically create the following directory structures that will be used during the RPM build.
 ```
-root@powder1:/root/rpmbuild/
+root@powder1:/$HOME/rpmbuild/
 ├── BUILD   - This is where the temporary files are stored, moved around, etc. It is used as a scratch space to actually compile the software.
 ├── RPMS    - Directory holds RPM packages built for different architectures
 ├── SOURCES - holds sources. This can be a simple script, a complex C project that needs to be compiled, a pre-compiled program, etc.Usually, the sources are compressed as .tar.gz or .tgz files.
@@ -53,6 +53,8 @@ root@powder1:/root/rpmbuild/
 _**Note:** The above directory structure is for both CentOS and RedHat. For SuSE Enterprise Linux, the same folders will be under /usr/src/packages directory._
 
 ### How to create a RPM package
+
+There are two types of RPM: a Source RPM, known as an SRPM, and a Binary RPM, which is the type of RPM that most people are familiar with. The Binary RPM does not have to include any binaries, or even any kind of executable code, it is only called Binary because RPM comes from a tradition of creating executable binaries from source code.
 
 You'll need the following components 
 ```bash
@@ -65,7 +67,7 @@ You'll need the following components
 ### Sample SPEC file for creating a rpm from the existing binary 
 
 The spec file, short for specification file, defines all the actions the rpmbuild command should take to build your application, as well as all the actions necessary for the rpm command to install and remove the application. Each source RPM should have the necessary spec file for building a binary RPM.
-
+`policycoreutils.spec`
 ```bash
 # Copyright (c) 2021 SUSE LINUX Products GmbH, Nuernberg, Germany.
 #
@@ -89,7 +91,7 @@ Summary:        policycoreutils package
 License:        GPLv3+
 Source0:        libsepol-3.2.tar.gz
 Source1:        policycoreutils-3.2.tar.gz
-%description
+%description SPEC file to create a policycoreutils rpm
 
 %configure
 
@@ -118,4 +120,9 @@ sudo make install
 %clean
 %files
 /*
+```
+
+Build the rpm using the command
+```
+rpmbuild -bb policycoreutils.spec
 ```
