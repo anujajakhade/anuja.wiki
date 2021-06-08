@@ -226,7 +226,7 @@ cd /usr/src/package/SPECS
 ```
 **NOTE: While generating rpms make sure that all required tar files are in BUILD dir**
 
-* Create `checkpolicy.spec` in `/usr/src/package/SPECS`
+* Create `checkpolicy.spec` in `/usr/src/packages/SPECS`
 ```bash
 # spec file for package slirp4netns
 #
@@ -271,7 +271,7 @@ make CC=gcc
 %files
 /*
 ```
-* Create `policycoreutils ` in `/usr/src/package/SPECS`
+* Create `policycoreutils ` in `/usr/src/packages/SPECS`
 ```bash
 #
 # spec file for package slirp4netns
