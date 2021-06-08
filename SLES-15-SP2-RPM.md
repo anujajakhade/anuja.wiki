@@ -311,7 +311,7 @@ make CC=gcc
 sudo make install
 cd ..
 tar -xvf libselinux-3.2.tar.gz
-cd libselinux
+cd libselinux-3.2
 make CC=gcc
 sudo make install
 cd ..
