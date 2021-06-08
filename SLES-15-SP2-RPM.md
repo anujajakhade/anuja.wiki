@@ -19,7 +19,7 @@ index 201c10f..e8e9b84 100644
  include common/common.mk
 
 -BUILD_IMAGE=centos:7
-+BUILD_IMAGE=ecos0003:5000/sles:12-sp5
++BUILD_IMAGE=ecos0003:5000/sles:15-sp2
  BUILD_TYPE=$(shell ./scripts/deb-or-rpm $(BUILD_IMAGE))
  BUILD_BASE=$(shell ./scripts/determine-base $(BUILD_IMAGE))
 
@@ -86,7 +86,7 @@ index 04caeeb..869a784 100644
 
 ```
 ```
-5. make REF=v1.5.2 BUILD_IMAGE=ecos0003:5000/jenkins_slave_sles:15-sp1 build
+5. make REF=v1.5.2 BUILD_IMAGE=ecos0003:5000/jenkins_slave_sles:15-sp2 build
 ```
 
 
