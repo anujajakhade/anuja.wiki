@@ -204,7 +204,7 @@ COPY sles-15/policycoreutils-3.2-1.s390x.rpm /root/
 COPY sles-15/checkpolicy-3.2.61.1-1.s390x.rpm /root/
 RUN rpm -i /root/policycoreutils-3.2-1.s390x.rpm && rpm -i /root/checkpolicy-3.2.61.1-1.s390x.rpm
 RUN zypper addrepo https://download.opensuse.org/repositories/security:SELinux/SLE_15_SP2/security:SELinux.repo \
-&& zypper --gpg-auto-import-keys refresh && sudo zypper install -y selinux-policy selinux-policy-devel
+&& zypper --gpg-auto-import-keys refresh && zypper install -y selinux-policy selinux-policy-devel
 #RUN wget https://download.opensuse.org/repositories/security:/SELinux/SLE_15_SP2/noarch/selinux-policy-20210419-105.1.noarch.rpm && rpm -i selinux-#policy-20210419-105.1.noarch.rpm
 #RUN wget https://download.opensuse.org/repositories/security:/SELinux/SLE_15_SP2/noarch/selinux-policy-devel-20210419-105.1.noarch.rpm && rpm -i #selinux-policy-devel-20210419-105.1.noarch.rpm
 RUN  mkdir -p /root/rpmbuild/SPECS/ && cp -r /usr/src/packages/SPECS/* /root/rpmbuild/SPECS/
