@@ -362,7 +362,7 @@ enabled=1
 gpgcheck=0
 
 zypper addrepo https://download.opensuse.org/repositories/security:SELinux/SLE_15_SP2/security:SELinux.repo
-zypper refresh
+zypper --gpg-auto-import-keys refresh 
 cp  /usr/src/packages/RPMS/s390x/policycoreutils-3.2-1.s390x.rpm /home/test/repo/ 
 sudo zypper install -y docker-ce
 ```
