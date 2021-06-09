@@ -341,6 +341,8 @@ cp /usr/src/packages/RPMS/s390x/checkpolicy-3.2.61.1-1.s390x.rpm /$SOURCE_ROOT/g
 ```bash
 cd $SOURCE_ROOT/go/src/github.com/docker/docker-ce-packaging/rpm
 9.  make VERSION=$PACKAGE_VERSION sles
+10  make VERSION=20.10.7 sles rpmbuild/bundles-ce-sles-15-s390x.tar.gz
+
 ```
 
 * Installing the `docker-ce-*` RPMS
