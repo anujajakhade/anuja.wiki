@@ -50,38 +50,23 @@ index 0382ae0..56cc4a2 100644
  ARG GOLANG_IMAGE=golang:latest
 
 diff --git a/rpm/containerd.spec b/rpm/containerd.spec
-index 04caeeb..869a784 100644
+index 04caeeb..985c0d9 100644
 --- a/rpm/containerd.spec
 +++ b/rpm/containerd.spec
-@@ -58,7 +58,7 @@ Source3: runc
+@@ -58,8 +58,12 @@ Source3: runc
  %if "%{?dist}" != ".amzn2"
  Requires: container-selinux >= 2:2.74
  %endif
--Requires: libseccomp
++%if 0%{?sles}
 +Requires: libseccomp2=2.3.1
++%else
+ Requires: libseccomp
  %endif
++%endif
  BuildRequires: make
  BuildRequires: gcc
-@@ -66,13 +66,13 @@ BuildRequires: systemd
- BuildRequires: libseccomp-devel
+ BuildRequires: systemd
 
- # Should only return true if `el8` (rhel8) is NOT defined
--%if 0%{!?el8:1}
--%if 0%{?suse_version}
--BuildRequires: libbtrfs-devel
--%else
--BuildRequires: btrfs-progs-devel
--%endif
--%endif
-+#%if 0%{!?el8:1}
-+#%if 0%{?suse_version}
-+#BuildRequires: libbtrfs-devel
-+#%else
-+#BuildRequires: btrfs-progs-devel
-+#%endif
-+#%endif
-
- %{?systemd_requires}
 
 
 ```
