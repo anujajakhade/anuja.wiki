@@ -198,7 +198,7 @@ RUN \
   if [ "$(uname -m)" = "x86" ]; then \
     rpmbuild /root/rpmbuild/SPECS/*.spec; \
   else \
-     rpmbuild --define '_without_btrfs 1' /usr/src/packages/SPECS/docker-c*.spec; \
+     rpmbuild  /usr/src/packages/SPECS/docker-c*.spec; \
   fi
 
 COPY --from=golang /usr/local/go /usr/local/go
